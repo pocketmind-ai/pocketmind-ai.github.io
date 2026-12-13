@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is It Safe to Paste Security Logs into DeepSeek?</title>
+  <meta name="description" content="Which log fields DeepSeek says not to submit, plus PRC storage of personal data and the training opt-out.">
+  <link rel="canonical" href="https://pocketmind-ai.github.io/blog/paste-security-logs-into-deepseek/">
+  <link rel="alternate" hreflang="en" href="https://pocketmind-ai.github.io/blog/paste-security-logs-into-deepseek/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="PocketMind">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Is It Safe to Paste Security Logs into DeepSeek?">
+  <meta property="og:description" content="Which log fields DeepSeek says not to submit, plus PRC storage of personal data and the training opt-out.">
+  <meta property="og:url" content="https://pocketmind-ai.github.io/blog/paste-security-logs-into-deepseek/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://pocketmind-ai.github.io/assets/og/paste-security-logs-into-deepseek.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketMind mark on a light background. Article: Is It Safe to Paste Security Logs into DeepSeek?">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Is It Safe to Paste Security Logs into DeepSeek?">
+  <meta name="twitter:description" content="Which log fields DeepSeek says not to submit, plus PRC storage of personal data and the training opt-out.">
+  <meta name="twitter:image" content="https://pocketmind-ai.github.io/assets/og/paste-security-logs-into-deepseek.png">
+  <meta name="twitter:image:alt" content="PocketMind mark on a light background. Article: Is It Safe to Paste Security Logs into DeepSeek?">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.707dbd26.css">
+  <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="https://pocketmind-ai.github.io/feed.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pocketmind-ai.github.io/#org","name":"PocketMind","url":"https://pocketmind-ai.github.io/","logo":{"@type":"ImageObject","url":"https://pocketmind-ai.github.io/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.linkedin.com/company/135146995/","https://x.com/noumanshakeil","https://www.youtube.com/@PocketMindHybridAI","https://bsky.app/profile/noumanshakeel.bsky.social"],"founder":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pocketmind-ai.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pocketmind-ai.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Is It Safe to Paste Security Logs into DeepSeek?","item":"https://pocketmind-ai.github.io/blog/paste-security-logs-into-deepseek/"}]},{"@type":"BlogPosting","headline":"Is It Safe to Paste Security Logs into DeepSeek?","description":"Which log fields DeepSeek says not to submit, plus PRC storage of personal data and the training opt-out.","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":1340,"keywords":"llm, security, data","articleSection":"data-handling","url":"https://pocketmind-ai.github.io/blog/paste-security-logs-into-deepseek/","mainEntityOfPage":"https://pocketmind-ai.github.io/blog/paste-security-logs-into-deepseek/","image":"https://pocketmind-ai.github.io/assets/og/paste-security-logs-into-deepseek.png","author":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"},"publisher":{"@id":"https://pocketmind-ai.github.io/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does DeepSeek's policy name fingerprint data?","acceptedAnswer":{"@type":"Answer","text":"It names biometric data among the sensitive personal data you should not provide. A fingerprint match on a gate log is biometric data. Leave it out."}},{"@type":"Question","name":"Are GPS coordinates allowed if I remove the employee's name?","acceptedAnswer":{"@type":"Answer","text":"Precise geolocation is its own example on the do-not-provide list. Removing the name does not remove the coordinates from that example. The policy says not to provide it."}},{"@type":"Question","name":"If I opt out of training, is storage still in China?","acceptedAnswer":{"@type":"Answer","text":"The policy says personal data is stored in the People's Republic of China. The training opt-out, including the \"Improve the model for everyone\" control on the terms page, is a separate statement. I am not claiming opt-out changes the storage location."}},{"@type":"Question","name":"Will this article describe a DeepSeek breach?","acceptedAnswer":{"@type":"Answer","text":"No. There is no incident narrative here. The source is the company's privacy policy and terms."}},{"@type":"Question","name":"Can I upload the log file instead of pasting the line?","acceptedAnswer":{"@type":"Answer","text":"The policy says uploaded files are collected. A file that contains a fingerprint result or precise coordinates is still providing those fields. Opt-out of training does not authorize the upload. PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on LinkedIn or X. Last reviewed: 13 December 2026. The linked DeepSeek policy is the source. Do not send sensitive personal data because a summary said so."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/mark-160.png" srcset="/assets/mark-160.png 160w, /assets/mark-320.png 320w" sizes="36px" width="36" height="36" alt="">
+        <span>PocketMind</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul><li><a href="/features/">Features</a></li><li><a href="/security/">Security</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/about/">About</a></li></ul>
+      </nav>
+      <a class="button header-cta" href="https://www.linkedin.com/company/135146995/">15-minute demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>Is It Safe to Paste Security Logs into DeepSeek?</li></ol></nav>
+      <h1>Is It Safe to Paste Security Logs into DeepSeek?</h1>
+      <p class="meta-row">
+        <span>By <a rel="author" href="/about/">Muhammad Nouman Shakeel</a></span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <span>7 min read</span>
+      </p>
+      <ul class="tags"><li><a class="tag" href="/blog/tag/llm/">llm</a></li><li><a class="tag" href="/blog/tag/security/">security</a></li><li><a class="tag" href="/blog/tag/data/">data</a></li></ul>
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol><li><a href="#which-fields-in-this-line-match-the-policy-39-s-do-not-provide-list">Which fields in this line match the policy&amp;#39;s do-not-provide list?</a></li><li><a href="#who-is-the-controller-and-where-is-personal-data-stored">Who is the controller, and where is personal data stored?</a></li><li><a href="#does-the-training-opt-out-change-that-storage-statement">Does the training opt-out change that storage statement?</a></li><li><a href="#what-should-the-depot-withhold-even-after-opting-out">What should the depot withhold even after opting out?</a></li><li><a href="#faq">FAQ</a><ol><li><a href="#does-deepseek-39-s-policy-name-fingerprint-data">Does DeepSeek&amp;#39;s policy name fingerprint data?</a></li><li><a href="#are-gps-coordinates-allowed-if-i-remove-the-employee-39-s-name">Are GPS coordinates allowed if I remove the employee&amp;#39;s name?</a></li><li><a href="#if-i-opt-out-of-training-is-storage-still-in-china">If I opt out of training, is storage still in China?</a></li><li><a href="#will-this-article-describe-a-deepseek-breach">Will this article describe a DeepSeek breach?</a></li><li><a href="#can-i-upload-the-log-file-instead-of-pasting-the-line">Can I upload the log file instead of pasting the line?</a></li></ol></li></ol></nav>
+    <article class="prose">
+      <p class="short-answer"><strong>Short answer:</strong> DeepSeek&#39;s privacy policy, as of Dec 2026, says the services are not designed for sensitive personal data and that you should not provide it. The policy&#39;s examples include health, biometric data, precise geolocation, data about children, and several other categories listed below. The controller is Hangzhou DeepSeek Artificial Intelligence Co., Ltd. in China, and the policy says personal data is stored in the People&#39;s Republic of China. Prompts, files, and chat history are collected and used to train and improve models. There is a right to opt out of training. This article does not describe an incident, a breach, or an outage. It walks one hypothetical logistics line.</p>
+<p><em>By Muhammad Nouman Shakeel, a BSAI student at NUST SEECS in Pakistan, building PocketMind. I am a student, not a SOC analyst, and I am not a lawyer. DeepSeek sentences are from the privacy policy and terms linked below, updated on the policy side 10 February 2026 and read for this note as of Dec 2026. I have no affiliation with DeepSeek. The policy lists a contact address. I am leaving that address out of this post.</em></p>
+<h2 id="which-fields-in-this-line-match-the-policy-39-s-do-not-provide-list">Which fields in this line match the policy&#39;s do-not-provide list?</h2>
+<p>A logistics firm runs a gate at a depot. The night operator wants a model to explain one acceptance. The line is hypothetical. The identifiers are placeholders.</p>
+<blockquote>
+<p>2026-08-19T06:41:02Z site=<code>depot-north</code> account=<code>&lt;employee-name&gt;</code> badge=<code>&lt;badge-id&gt;</code> method=<code>fingerprint</code> result=<code>match</code> lat=<code>&lt;degrees&gt;</code> lon=<code>&lt;degrees&gt;</code> shipment=<code>&lt;customer-ref&gt;</code></p>
+</blockquote>
+<p>As of Dec 2026, DeepSeek&#39;s <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html">privacy policy</a> says the services are not designed or intended to process sensitive personal data. The examples on that page include personal data revealing racial or ethnic origin, religious beliefs, health, or sexuality; citizenship or immigration status; genetic or biometric data; personal data of children; precise geolocation; and what the policy calls criminal membership. The policy says DeepSeek does not ask for this data, and you should not provide it, about yourself or about other people.</p>
+<p><code>method=fingerprint</code> and <code>result=match</code> are biometric data. The policy names biometric data. Those fields do not get pasted. <code>lat</code> and <code>lon</code> are precise geolocation, which the policy also names. The coordinates stay in the depot system.</p>
+<p>Free text can hide the other examples: a medical condition, a child&#39;s name, citizenship or immigration status, racial or ethnic origin, religious beliefs, or sexuality. Do not provide those because they arrived inside a scanner log.</p>
+<p><code>account</code> and <code>badge</code> are personal data. The &quot;should not provide&quot; sentence is aimed at the sensitive categories above. I will not pretend the page says &quot;never send a badge id&quot; in those exact words. The page does say it collects prompts and chat history, uses data to train models, and stores personal data in the People&#39;s Republic of China. A firm that has not accepted that storage does not paste the name or the badge. <code>&lt;customer-ref&gt;</code> may fall outside the sensitive examples and still be the customer&#39;s business. Leave it in the depot ticket.</p>
+<p>A longer reading of the same policy, without this gate line, is in <a href="/blog/deepseek-for-cybersecurity-risks/">DeepSeek for cybersecurity risks</a>. Where a team might run a model it operates itself is a separate decision, in <a href="/blog/local-vs-cloud-ai-for-security-teams/">local vs cloud AI for security teams</a>.</p>
+<h2 id="who-is-the-controller-and-where-is-personal-data-stored">Who is the controller, and where is personal data stored?</h2>
+<p>The privacy policy names the controller as Hangzhou DeepSeek Artificial Intelligence Co., Ltd., with its registered address in China. It says the company collects prompts, uploaded files, and chat history, among other inputs. It says it uses personal data to train and improve its models. In the section on where data is stored, it says DeepSeek collects, processes, and stores personal data in the People&#39;s Republic of China.</p>
+<p>I am not adding a city, a retention count of days, or a data-center name. This article does not describe a leak, a fine, or a compromise. The reason to hesitate is the published policy. Uploading the gate log is still providing the file. The policy lists uploaded files among what it collects. Renaming the file does not remove <code>method=fingerprint</code>.</p>
+<h2 id="does-the-training-opt-out-change-that-storage-statement">Does the training opt-out change that storage statement?</h2>
+<p>The privacy policy states a right to opt out of the use of personal data to train models. DeepSeek&#39;s <a href="https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html">terms of use</a> describe opting out through a control labeled &quot;Improve the model for everyone.&quot;</p>
+<p>Record the date the control was switched. Opt-out is about training. I am not claiming it moves storage out of the People&#39;s Republic of China, and it does not make biometric data acceptable to submit. I am not describing what opt-out does to a fingerprint result already sent, and I am not publishing the policy&#39;s contact address. Prompts and files are still collected. Collection and training are different. Leave the biometric field in the depot ticket.</p>
+<h2 id="what-should-the-depot-withhold-even-after-opting-out">What should the depot withhold even after opting out?</h2>
+<p>Withhold these, opt-out or not, because they match the policy&#39;s examples:</p>
+<ul>
+<li>Fingerprint, face, or other biometric match fields.</li>
+<li>Precise coordinates of a person, a vehicle tied to a person, or a gate.</li>
+<li>Health information in a shipment note or an account profile.</li>
+<li>A child&#39;s data, if a delivery record identifies a minor.</li>
+<li>Citizenship, immigration status, religious beliefs, sexuality, racial or ethnic origin, genetic data, or the policy&#39;s &quot;criminal membership&quot; category, if any free-text field contains them.</li>
+</ul>
+<p>Treat employee name and badge id as personal data you also keep in the depot system unless counsel has accepted the policy&#39;s storage and training terms in writing. Shipment references stay in the depot system for the same reason: customer confidentiality, which the DeepSeek page is not trying to solve.</p>
+<p>A prompt that can still be asked, if the firm allows the account at all, is public and generic: what a badge-scanner integration guide means by an accept event, using the vendor&#39;s public PDF, with no coordinates and no biometrics. If the question needs the live line, it is not a DeepSeek question.</p>
+<p>The general pattern of deciding this before any paste is in <a href="/blog/is-it-safe-to-use-llms-on-security-logs/">Is it safe to use LLMs on security logs?</a>. This article is only the DeepSeek policy applied to these fields.</p>
+<p>PocketMind is not DeepSeek. It is an early-access Windows desktop assistant. In local mode its model server is bound to 127.0.0.1. That bind is a property of the app, noted on the <a href="/security/#s-3">security page</a>, and it is not a statement about DeepSeek. Hybrid is the default mode, and cloud mode sends text to a provider whose terms you must read. PocketMind does not have SOC 2 or HIPAA certification. There is no public pricing. I am not claiming it is a substitute regulator or that it blocks a paste to DeepSeek.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="does-deepseek-39-s-policy-name-fingerprint-data">Does DeepSeek&#39;s policy name fingerprint data?</h3>
+<p>It names biometric data among the sensitive personal data you should not provide. A fingerprint match on a gate log is biometric data. Leave it out.</p>
+<h3 id="are-gps-coordinates-allowed-if-i-remove-the-employee-39-s-name">Are GPS coordinates allowed if I remove the employee&#39;s name?</h3>
+<p>Precise geolocation is its own example on the do-not-provide list. Removing the name does not remove the coordinates from that example. The policy says not to provide it.</p>
+<h3 id="if-i-opt-out-of-training-is-storage-still-in-china">If I opt out of training, is storage still in China?</h3>
+<p>The policy says personal data is stored in the People&#39;s Republic of China. The training opt-out, including the &quot;Improve the model for everyone&quot; control on the terms page, is a separate statement. I am not claiming opt-out changes the storage location.</p>
+<h3 id="will-this-article-describe-a-deepseek-breach">Will this article describe a DeepSeek breach?</h3>
+<p>No. There is no incident narrative here. The source is the company&#39;s privacy policy and terms.</p>
+<h3 id="can-i-upload-the-log-file-instead-of-pasting-the-line">Can I upload the log file instead of pasting the line?</h3>
+<p>The policy says uploaded files are collected. A file that contains a fingerprint result or precise coordinates is still providing those fields. Opt-out of training does not authorize the upload.</p>
+<p>PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on <a href="https://www.linkedin.com/company/135146995/">LinkedIn</a> or <a href="https://x.com/noumanshakeil">X</a>.</p>
+<p><em>Last reviewed: 13 December 2026. The linked DeepSeek policy is the source. Do not send sensitive personal data because a summary said so.</em></p>
+
+      <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul><li><a href="/blog/mistral-for-security-work/">Mistral for Security Work: Two Switches, Not One</a></li><li><a href="/blog/using-chatgpt-for-soc-analysis/">Using ChatGPT for SOC Analysis Without Mixing Contracts (2026)</a></li><li><a href="/blog/perplexity-for-threat-intelligence/">Perplexity for Threat Intelligence, Not for Your Logs</a></li></ul>
+  </aside>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>PocketMind</h2>
+        <p>An early-access hybrid AI SOC assistant for small security teams. Windows desktop app. Hybrid mode is the default.</p>
+        <p>Early access, DM to try. No public pricing. No SOC 2 or HIPAA certification.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>From the blog</h2>
+        <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-shift-handover/">SOC Shift Handover: The First Five Minutes</a></li><li><a href="/blog/">All articles</a></li></ul>
+        <h2>Find us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/135146995/">LinkedIn</a></li>
+          <li><a href="https://x.com/noumanshakeil">X</a></li>
+          <li><a href="https://www.youtube.com/@PocketMindHybridAI">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/noumanshakeel.bsky.social">Bluesky</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="colophon">Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan. Type set in Schibsted Grotesk. This site stores nothing and uses no analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mistral for Security Work: Two Switches, Not One</title>
+  <meta name="description" content="Training opt-out and zero data retention are separate Mistral controls, and the API toggle does not cover Vibe.">
+  <link rel="canonical" href="https://pocketmind-ai.github.io/blog/mistral-for-security-work/">
+  <link rel="alternate" hreflang="en" href="https://pocketmind-ai.github.io/blog/mistral-for-security-work/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="PocketMind">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Mistral for Security Work: Two Switches, Not One">
+  <meta property="og:description" content="Training opt-out and zero data retention are separate Mistral controls, and the API toggle does not cover Vibe.">
+  <meta property="og:url" content="https://pocketmind-ai.github.io/blog/mistral-for-security-work/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://pocketmind-ai.github.io/assets/og/mistral-for-security-work.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketMind mark on a light background. Article: Mistral for Security Work: Two Switches, Not One">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mistral for Security Work: Two Switches, Not One">
+  <meta name="twitter:description" content="Training opt-out and zero data retention are separate Mistral controls, and the API toggle does not cover Vibe.">
+  <meta name="twitter:image" content="https://pocketmind-ai.github.io/assets/og/mistral-for-security-work.png">
+  <meta name="twitter:image:alt" content="PocketMind mark on a light background. Article: Mistral for Security Work: Two Switches, Not One">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.707dbd26.css">
+  <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="https://pocketmind-ai.github.io/feed.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pocketmind-ai.github.io/#org","name":"PocketMind","url":"https://pocketmind-ai.github.io/","logo":{"@type":"ImageObject","url":"https://pocketmind-ai.github.io/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.linkedin.com/company/135146995/","https://x.com/noumanshakeil","https://www.youtube.com/@PocketMindHybridAI","https://bsky.app/profile/noumanshakeel.bsky.social"],"founder":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pocketmind-ai.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pocketmind-ai.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Mistral for Security Work: Two Switches, Not One","item":"https://pocketmind-ai.github.io/blog/mistral-for-security-work/"}]},{"@type":"BlogPosting","headline":"Mistral for Security Work: Two Switches, Not One","description":"Training opt-out and zero data retention are separate Mistral controls, and the API toggle does not cover Vibe.","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":1481,"keywords":"llm, security, data","articleSection":"data-handling","url":"https://pocketmind-ai.github.io/blog/mistral-for-security-work/","mainEntityOfPage":"https://pocketmind-ai.github.io/blog/mistral-for-security-work/","image":"https://pocketmind-ai.github.io/assets/og/mistral-for-security-work.png","author":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"},"publisher":{"@id":"https://pocketmind-ai.github.io/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"If I disable Anonymous improvement data, is Vibe covered?","acceptedAnswer":{"@type":"Answer","text":"The API path on Mistral's help page is Admin panel, Privacy, disable \"Anonymous improvement data\". Vibe has its own toggle. Vibe consumer is not opted out by default. Vibe Enterprise is opted out by default."}},{"@type":"Question","name":"Is zero data retention the same as opting out of training?","acceptedAnswer":{"@type":"Answer","text":"Mistral's zero data retention page says they are not the same. Training opt-out is about use for training. Zero data retention is requested separately, can be denied, and applies to supported stateless endpoints on pay-as-you-go."}},{"@type":"Question","name":"Does zero data retention cover Mistral Chat?","acceptedAnswer":{"@type":"Answer","text":"The page says zero data retention does not cover agents, files, conversations, Vibe Work, or Chat. A paste into Chat stays outside that control."}},{"@type":"Question","name":"Will Mistral approve zero data retention if I ask?","acceptedAnswer":{"@type":"Answer","text":"The page says you must request it and that the request can be denied. Keep the written outcome. A request alone is not an approval."}},{"@type":"Question","name":"Can I paste a customer's tenant id into Vibe consumer because the API is opted out?","acceptedAnswer":{"@type":"Answer","text":"The API opt-out does not change Vibe consumer's default. Vibe consumer is not opted out of training by default. Treat the tenant id as customer data and use the product whose setting you have actually checked. PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on LinkedIn or X. Last reviewed: 13 December 2026. Use the linked Mistral pages; they are the source."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/mark-160.png" srcset="/assets/mark-160.png 160w, /assets/mark-320.png 320w" sizes="36px" width="36" height="36" alt="">
+        <span>PocketMind</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul><li><a href="/features/">Features</a></li><li><a href="/security/">Security</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/about/">About</a></li></ul>
+      </nav>
+      <a class="button header-cta" href="https://www.linkedin.com/company/135146995/">15-minute demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>Mistral for Security Work: Two Switches, Not One</li></ol></nav>
+      <h1>Mistral for Security Work: Two Switches, Not One</h1>
+      <p class="meta-row">
+        <span>By <a rel="author" href="/about/">Muhammad Nouman Shakeel</a></span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <span>7 min read</span>
+      </p>
+      <ul class="tags"><li><a class="tag" href="/blog/tag/llm/">llm</a></li><li><a class="tag" href="/blog/tag/security/">security</a></li><li><a class="tag" href="/blog/tag/data/">data</a></li></ul>
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol><li><a href="#which-switch-did-the-startup-actually-flip">Which switch did the startup actually flip?</a></li><li><a href="#what-does-mistral-say-about-training-on-input-and-output">What does Mistral say about training on input and output?</a></li><li><a href="#how-do-the-api-opt-out-and-the-vibe-opt-out-differ">How do the API opt-out and the Vibe opt-out differ?</a></li><li><a href="#what-is-zero-data-retention-if-it-is-not-the-opt-out">What is zero data retention, if it is not the opt-out?</a></li><li><a href="#which-mistral-products-does-zero-data-retention-leave-out">Which Mistral products does zero data retention leave out?</a></li><li><a href="#what-should-a-friday-security-person-do-before-the-next-paste">What should a Friday security person do before the next paste?</a></li><li><a href="#faq">FAQ</a><ol><li><a href="#if-i-disable-anonymous-improvement-data-is-vibe-covered">If I disable Anonymous improvement data, is Vibe covered?</a></li><li><a href="#is-zero-data-retention-the-same-as-opting-out-of-training">Is zero data retention the same as opting out of training?</a></li><li><a href="#does-zero-data-retention-cover-mistral-chat">Does zero data retention cover Mistral Chat?</a></li><li><a href="#will-mistral-approve-zero-data-retention-if-i-ask">Will Mistral approve zero data retention if I ask?</a></li><li><a href="#can-i-paste-a-customer-39-s-tenant-id-into-vibe-consumer-because-the-api-is-opted-out">Can I paste a customer&amp;#39;s tenant id into Vibe consumer because the API is opted out?</a></li></ol></li></ol></nav>
+    <article class="prose">
+      <p class="short-answer"><strong>Short answer:</strong> On Mistral&#39;s own pages, as of Dec 2026, training opt-out and zero data retention are separate controls. Input and output may be used for training, and the API opt-out does not move the Vibe opt-out. Vibe consumer is not opted out by default. Vibe Enterprise is opted out by default. Zero data retention is something you request for supported stateless API endpoints on pay-as-you-go. It can be denied, and the zero-data-retention page says it does not cover agents, files, conversations, Vibe Work, or Chat.</p>
+<p><em>By Muhammad Nouman Shakeel, a BSAI student at NUST SEECS in Pakistan, building PocketMind. I am a student, not a SOC analyst, and I am not a lawyer. Mistral facts are from the help and docs pages linked below, as of Dec 2026. I have no affiliation with Mistral. This is a reading of those pages, not a contract review.</em></p>
+<h2 id="which-switch-did-the-startup-actually-flip">Which switch did the startup actually flip?</h2>
+<p>Picture a small SaaS company. One engineer owns security on Fridays. In the afternoon they paste a single hypothetical line into a chat window because a customer tenant is noisy:</p>
+<blockquote>
+<p>2026-12-01T16:04:11Z tenant=<code>&lt;customer-tenant&gt;</code> account=<code>&lt;user&gt;</code> src=<code>&lt;address&gt;</code> outcome=mfa-fail count=6</p>
+</blockquote>
+<p>Last month they opened the API admin panel, went to Privacy, and disabled &quot;Anonymous improvement data&quot;. They believe the Friday paste is covered. It is not, if the window they pasted into is Vibe consumer. Mistral&#39;s training help page says the API toggle and the Vibe toggle are separate. The line above contains a customer tenant token and an account token. Those are the customer&#39;s identifiers, even after you remove the raw address. Which product received them is the whole question.</p>
+<p>The rest of this note maps that one line onto the two pages. It is not a general checklist for every model. A broader habit for logs is in <a href="/blog/is-it-safe-to-use-llms-on-security-logs/">Is it safe to use LLMs on security logs?</a>. A license that people mistake for a control is a different mistake, described in <a href="/blog/llama-local-models-for-a-soc/">Llama local models for a SOC</a>.</p>
+<h2 id="what-does-mistral-say-about-training-on-input-and-output">What does Mistral say about training on input and output?</h2>
+<p>As of Dec 2026, Mistral&#39;s help article <a href="https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training">Can I opt out of my input or output data being used for training?</a> says input and output may be used for training. Opting out is possible, and the article treats the API and Vibe as separate toggles.</p>
+<p>On the Friday line, the input includes <code>&lt;customer-tenant&gt;</code>, <code>&lt;user&gt;</code>, and the failure count. The output is the reply. If training use is still on for the product they opened, both sides sit under that statement. I am not adding a retention period for Vibe. A number of days is not in the help article I am citing. If you are unsure which product you opened, assume it is the one that is not opted out, and stop.</p>
+<h2 id="how-do-the-api-opt-out-and-the-vibe-opt-out-differ">How do the API opt-out and the Vibe opt-out differ?</h2>
+<p>The same help article describes the API path: Admin panel, Privacy, disable &quot;Anonymous improvement data&quot;. That is the API opt-out. It does not flip Vibe.</p>
+<p>Vibe consumer is not opted out by default. Vibe Enterprise is opted out by default. A startup that has an API key and a personal Vibe login has two defaults. The API can be opted out while Vibe consumer is still in the default &quot;may be used for training&quot; state. Vibe Enterprise&#39;s default is the other way around. If the company bought Vibe Enterprise, confirm that the seat they are typing in is that enterprise seat, not a consumer login with the same email-shaped username. I am not repeating an address. I am saying the account type is the fact that matters.</p>
+<p>Write the product name in the ticket before you discuss the MFA line. &quot;Pasted into the API workspace after Anonymous improvement data was disabled&quot; can be checked. &quot;Pasted into Mistral&quot; cannot. Note the API opt-out date and the Vibe edition beside the admin login so the next Friday person does not rediscover them.</p>
+<h2 id="what-is-zero-data-retention-if-it-is-not-the-opt-out">What is zero data retention, if it is not the opt-out?</h2>
+<p>As of Dec 2026, Mistral&#39;s <a href="https://docs.mistral.ai/admin/monitor-comply/zero-data-retention/">zero data retention</a> page says zero data retention is not the same as training opt-out. Training opt-out is about whether input and output may be used to train. Zero data retention is about a tighter handling of data on specific API calls, and only after Mistral approves it.</p>
+<p>The page describes zero data retention on pay-as-you-go for supported stateless endpoints. You must request it. The request can be denied. Training opt-out can be on, and zero data retention can still be absent. A request is not an approval. Keep the written outcome next to the API project name. A price is not on the page I am using, so I will not state one. A conversation is outside that offer. Do not rename a chat &quot;API&quot; in the ticket.</p>
+<h2 id="which-mistral-products-does-zero-data-retention-leave-out">Which Mistral products does zero data retention leave out?</h2>
+<p>The zero data retention page says it does not cover agents, files, conversations, Vibe Work, or Chat. Read that list against the way a security person actually works.</p>
+<p>The MFA line in a chat is a conversation. An uploaded auth export is a file. A follow-up agent is an agent. Vibe Work and Chat are named on the exclusion list. Disabling &quot;Anonymous improvement data&quot; does not move them onto zero data retention, and an approved stateless endpoint does not include them silently. If the question needs a second turn, the control you can check is that product&#39;s training toggle. If it is one approved stateless call, say so in the ticket, including the model id. The page does not say every route qualifies.</p>
+<h2 id="what-should-a-friday-security-person-do-before-the-next-paste">What should a Friday security person do before the next paste?</h2>
+<p>Use the MFA line as the rehearsal, with fake tokens, before a real tenant name is involved.</p>
+<ol>
+<li>Name the product. API, Vibe consumer, or Vibe Enterprise. If you cannot tell, do not paste.</li>
+<li>If it is the API, confirm &quot;Anonymous improvement data&quot; is disabled in Admin panel, Privacy. Save a screenshot in the internal security folder with the date.</li>
+<li>If it is Vibe consumer, assume training use is on until you opt that product out. The API screenshot does not count.</li>
+<li>If it is Vibe Enterprise, the help page says training opt-out is the default. Confirm the seat is enterprise before you rely on the default.</li>
+<li>Ask whether this call is an approved zero-data-retention stateless endpoint. If the work is chat, a file, an agent, Vibe Work, or a conversation, the answer on that page is that zero data retention does not cover it.</li>
+<li>Replace <code>&lt;customer-tenant&gt;</code> and <code>&lt;user&gt;</code> with tokens you can map back in your own ticket system. The help page is about Mistral&#39;s use. Your customer contract may be stricter than Mistral&#39;s default. I am not interpreting that contract.</li>
+</ol>
+<p>Keep the reply in the ticket with the product name. A later questionnaire has to match step 2 or step 4, not the logo on the tab.</p>
+<p>PocketMind is a separate early-access Windows desktop app, not a Mistral product. I am not claiming it sends data to Mistral or inherits Mistral&#39;s toggles. Modes are local, hybrid, and cloud, and hybrid is the default. If you choose a cloud model, the text goes to that provider. See <a href="/features/#modes">modes</a>. There is no public pricing, and PocketMind does not have SOC 2 or HIPAA certification.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="if-i-disable-anonymous-improvement-data-is-vibe-covered">If I disable Anonymous improvement data, is Vibe covered?</h3>
+<p>The API path on Mistral&#39;s help page is Admin panel, Privacy, disable &quot;Anonymous improvement data&quot;. Vibe has its own toggle. Vibe consumer is not opted out by default. Vibe Enterprise is opted out by default.</p>
+<h3 id="is-zero-data-retention-the-same-as-opting-out-of-training">Is zero data retention the same as opting out of training?</h3>
+<p>Mistral&#39;s zero data retention page says they are not the same. Training opt-out is about use for training. Zero data retention is requested separately, can be denied, and applies to supported stateless endpoints on pay-as-you-go.</p>
+<h3 id="does-zero-data-retention-cover-mistral-chat">Does zero data retention cover Mistral Chat?</h3>
+<p>The page says zero data retention does not cover agents, files, conversations, Vibe Work, or Chat. A paste into Chat stays outside that control.</p>
+<h3 id="will-mistral-approve-zero-data-retention-if-i-ask">Will Mistral approve zero data retention if I ask?</h3>
+<p>The page says you must request it and that the request can be denied. Keep the written outcome. A request alone is not an approval.</p>
+<h3 id="can-i-paste-a-customer-39-s-tenant-id-into-vibe-consumer-because-the-api-is-opted-out">Can I paste a customer&#39;s tenant id into Vibe consumer because the API is opted out?</h3>
+<p>The API opt-out does not change Vibe consumer&#39;s default. Vibe consumer is not opted out of training by default. Treat the tenant id as customer data and use the product whose setting you have actually checked.</p>
+<p>PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on <a href="https://www.linkedin.com/company/135146995/">LinkedIn</a> or <a href="https://x.com/noumanshakeil">X</a>.</p>
+<p><em>Last reviewed: 13 December 2026. Use the linked Mistral pages; they are the source.</em></p>
+
+      <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul><li><a href="/blog/perplexity-for-threat-intelligence/">Perplexity for Threat Intelligence, Not for Your Logs</a></li><li><a href="/blog/claude-for-security-log-analysis/">Claude for Security Log Analysis and Anthropic's Terms (2026)</a></li><li><a href="/blog/paste-security-logs-into-deepseek/">Is It Safe to Paste Security Logs into DeepSeek?</a></li></ul>
+  </aside>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>PocketMind</h2>
+        <p>An early-access hybrid AI SOC assistant for small security teams. Windows desktop app. Hybrid mode is the default.</p>
+        <p>Early access, DM to try. No public pricing. No SOC 2 or HIPAA certification.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>From the blog</h2>
+        <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-shift-handover/">SOC Shift Handover: The First Five Minutes</a></li><li><a href="/blog/">All articles</a></li></ul>
+        <h2>Find us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/135146995/">LinkedIn</a></li>
+          <li><a href="https://x.com/noumanshakeil">X</a></li>
+          <li><a href="https://www.youtube.com/@PocketMindHybridAI">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/noumanshakeel.bsky.social">Bluesky</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="colophon">Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan. Type set in Schibsted Grotesk. This site stores nothing and uses no analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

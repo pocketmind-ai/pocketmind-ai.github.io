@@ -845,6 +845,79 @@ th {
   margin: 1.2rem 0 0;
 }
 
+.topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.4rem 0 0;
+}
+
+.topics a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-height: 100%;
+  padding: 1rem 1.05rem 1.1rem;
+  background: var(--lime-soft);
+  border-radius: 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.topics a:hover {
+  background: var(--lime);
+}
+
+.topics h2 {
+  font-size: 1.35rem;
+}
+
+.topics p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0 0 3.5rem;
+}
+
+.pager ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pager a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.75rem;
+  text-decoration: none;
+  font-weight: 620;
+}
+
+.pager a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--lime);
+}
+
+.pager a:not([aria-current="page"]) {
+  background: var(--lime-soft);
+  color: var(--ink);
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   padding: 2.2rem 0 2.6rem;
@@ -936,6 +1009,10 @@ th {
     margin-bottom: 0.15rem;
   }
 
+  .topics {
+    grid-template-columns: 1fr;
+  }
+
   .lines li {
     grid-template-columns: 1fr;
     gap: 0.15rem;
@@ -956,7 +1033,8 @@ th {
   .button,
   .wait,
   .tag,
-  .nav a[aria-current="page"] {
+  .nav a[aria-current="page"],
+  .pager a[aria-current="page"] {
     border: 1px solid ButtonText;
   }
 }

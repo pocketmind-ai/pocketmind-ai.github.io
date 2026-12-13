@@ -8,25 +8,361 @@
     <lastBuildDate>Sun, 13 Dec 2026 08:00:00 GMT</lastBuildDate>
     <atom:link href="https://pocketmind-ai.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Microsoft Security Copilot Alternatives for Small SOC Teams (2026)</title>
-      <link>https://pocketmind-ai.github.io/blog/microsoft-security-copilot-alternatives-small-soc-teams/</link>
-      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/microsoft-security-copilot-alternatives-small-soc-teams/</guid>
+      <title>Stop an AI from Inventing Indicators</title>
+      <link>https://pocketmind-ai.github.io/blog/stop-ai-inventing-indicators/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/stop-ai-inventing-indicators/</guid>
       <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
-      <description>Looking for a Microsoft Security Copilot alternative? A fair comparison of six AI assistants for small SOC teams, with sourced facts and honest limits.</description>
+      <description>Ask for the log lines behind an AI verdict before anyone blocks an address.</description>
     </item>
     <item>
-      <title>FortiAI Alternatives: AI Assistants for SOC Teams (2026)</title>
-      <link>https://pocketmind-ai.github.io/blog/fortiai-alternatives-ai-assistants-soc-teams/</link>
-      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/fortiai-alternatives-ai-assistants-soc-teams/</guid>
+      <title>What Is a False Positive in a SOC?</title>
+      <link>https://pocketmind-ai.github.io/blog/what-is-a-false-positive-in-a-soc/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/what-is-a-false-positive-in-a-soc/</guid>
       <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
-      <description>FortiAI alternatives for SOC teams: six AI assistants compared, with what each depends on, what is publicly priced and where each fits a small team.</description>
+      <description>False positive, benign true positive, and noise mean different things in a SOC queue.</description>
     </item>
     <item>
-      <title>Charlotte AI vs Purple AI (and Alternatives to Both) for 2026</title>
-      <link>https://pocketmind-ai.github.io/blog/charlotte-ai-vs-purple-ai-and-alternatives/</link>
-      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/charlotte-ai-vs-purple-ai-and-alternatives/</guid>
+      <title>How to Brief a Manager During an Incident</title>
+      <link>https://pocketmind-ai.github.io/blog/brief-a-manager-during-an-incident/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/brief-a-manager-during-an-incident/</guid>
       <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
-      <description>CrowdStrike Charlotte AI vs SentinelOne Purple AI, plus four alternatives: what each depends on, what is publicly priced and who it fits.</description>
+      <description>A spoken incident update for a manager that reports observations and leaves impact open.</description>
+    </item>
+    <item>
+      <title>When to Retire a Detection Rule</title>
+      <link>https://pocketmind-ai.github.io/blog/when-to-retire-a-detection-rule/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/when-to-retire-a-detection-rule/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Write a decision before you turn a detection rule off, including what you will miss.</description>
+    </item>
+    <item>
+      <title>How to Write a Security Incident Timeline</title>
+      <link>https://pocketmind-ai.github.io/blog/security-incident-timeline/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/security-incident-timeline/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Write a security incident timeline that marks each time as observed or guessed.</description>
+    </item>
+    <item>
+      <title>SOC Shift Handover: The First Five Minutes</title>
+      <link>https://pocketmind-ai.github.io/blog/soc-shift-handover/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/soc-shift-handover/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>What the next SOC shift needs in five minutes, with a handover note a small team can copy.</description>
+    </item>
+    <item>
+      <title>Human in the Loop for Security Automation</title>
+      <link>https://pocketmind-ai.github.io/blog/human-in-the-loop-security-automation/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/human-in-the-loop-security-automation/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Suggestion, approval, and exception: where a person sits in security automation.</description>
+    </item>
+    <item>
+      <title>SOC KPIs: How a Two-Person Team Uses MTTD and MTTR</title>
+      <link>https://pocketmind-ai.github.io/blog/soc-kpis-mttd-mttr/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/soc-kpis-mttd-mttr/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>MTTD and MTTR for a two-person team: how to start the clock and when to stop it.</description>
+    </item>
+    <item>
+      <title>AI for a Small Security Provider: What Not to Automate Across Clients</title>
+      <link>https://pocketmind-ai.github.io/blog/ai-soc-for-mssps/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/ai-soc-for-mssps/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>What a small provider should not let a model do across client environments.</description>
+    </item>
+    <item>
+      <title>Local vs Cloud AI for Security Teams</title>
+      <link>https://pocketmind-ai.github.io/blog/local-vs-cloud-ai-for-security-teams/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/local-vs-cloud-ai-for-security-teams/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Pick local, hybrid, or cloud AI by data class before security text goes to a model.</description>
+    </item>
+    <item>
+      <title>Prompt Injection in Security Logs</title>
+      <link>https://pocketmind-ai.github.io/blog/prompt-injection-in-security-logs/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/prompt-injection-in-security-logs/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>A worked hostile log line, OWASP indirect prompt injection, and a warning line that is only a reminder.</description>
+    </item>
+    <item>
+      <title>How to Use SOC Playbooks with Retrieval Safely</title>
+      <link>https://pocketmind-ai.github.io/blog/playbooks-with-ai-rag-safely/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/playbooks-with-ai-rag-safely/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>What to put in a SOC playbook knowledge base, how to check a citation, and what to leave out.</description>
+    </item>
+    <item>
+      <title>SOC Tools for a 1-3 Person Team</title>
+      <link>https://pocketmind-ai.github.io/blog/soc-tools-for-a-small-team/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/soc-tools-for-a-small-team/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Tool categories a 1-3 person team has to choose: tickets, log search, endpoint, and an assistant.</description>
+    </item>
+    <item>
+      <title>How to Summarize Windows Event Logs into an Incident Note</title>
+      <link>https://pocketmind-ai.github.io/blog/summarize-windows-event-logs/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/summarize-windows-event-logs/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>How to turn Windows event time, event ID, account, process, and outcome into an incident note.</description>
+    </item>
+    <item>
+      <title>How to Write an Incident Response Playbook a Small Team Will Open</title>
+      <link>https://pocketmind-ai.github.io/blog/how-to-write-an-incident-response-playbook/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/how-to-write-an-incident-response-playbook/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>How a small team finishes a one-page incident response playbook and tests that people can open it.</description>
+    </item>
+    <item>
+      <title>A SOC Triage Checklist for a Small Team</title>
+      <link>https://pocketmind-ai.github.io/blog/soc-triage-checklist-small-team/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/soc-triage-checklist-small-team/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>A per-alert triage checklist for a small team. The alert-fatigue program lives in a separate article.</description>
+    </item>
+    <item>
+      <title>What Is an AI SOC Analyst?</title>
+      <link>https://pocketmind-ai.github.io/blog/what-is-an-ai-soc-analyst/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/what-is-an-ai-soc-analyst/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>What an AI SOC analyst means as a human job and as a software label, and who still closes the case.</description>
+    </item>
+    <item>
+      <title>Is It Safe to Paste Security Logs into DeepSeek?</title>
+      <link>https://pocketmind-ai.github.io/blog/paste-security-logs-into-deepseek/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/paste-security-logs-into-deepseek/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Which log fields DeepSeek says not to submit, plus PRC storage of personal data and the training opt-out.</description>
+    </item>
+    <item>
+      <title>Is It Safe to Paste Security Logs into Microsoft Copilot?</title>
+      <link>https://pocketmind-ai.github.io/blog/paste-security-logs-into-microsoft-copilot/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/paste-security-logs-into-microsoft-copilot/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Consumer Copilot, Microsoft 365 Copilot, and Security Copilot follow different published rules for pasted logs.</description>
+    </item>
+    <item>
+      <title>Is It Safe to Paste Security Logs into Gemini?</title>
+      <link>https://pocketmind-ai.github.io/blog/paste-security-logs-into-gemini/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/paste-security-logs-into-gemini/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Gemini Apps history defaults to 18 months, human review can last 3 years, and SecOps is a different product.</description>
+    </item>
+    <item>
+      <title>Is It Safe to Paste Security Logs into Claude?</title>
+      <link>https://pocketmind-ai.github.io/blog/paste-security-logs-into-claude/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/paste-security-logs-into-claude/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>One redacted log line, consumer Claude versus commercial terms, and the safety-review exception after opt-out.</description>
+    </item>
+    <item>
+      <title>ChatGPT, Claude, and Gemini for Incident Response Writing</title>
+      <link>https://pocketmind-ai.github.io/blog/chatgpt-claude-gemini-incident-response-writing/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/chatgpt-claude-gemini-incident-response-writing/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>What ChatGPT, Claude, and Gemini terms imply when an incident draft still contains host names.</description>
+    </item>
+    <item>
+      <title>Perplexity for Threat Intelligence, Not for Your Logs</title>
+      <link>https://pocketmind-ai.github.io/blog/perplexity-for-threat-intelligence/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/perplexity-for-threat-intelligence/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Perplexity fits cited public threat research. This note uses the API privacy page and skips consumer retention.</description>
+    </item>
+    <item>
+      <title>Mistral for Security Work: Two Switches, Not One</title>
+      <link>https://pocketmind-ai.github.io/blog/mistral-for-security-work/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/mistral-for-security-work/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Training opt-out and zero data retention are separate Mistral controls, and the API toggle does not cover Vibe.</description>
+    </item>
+    <item>
+      <title>Llama Local Models for a SOC: What the License Does Not Control</title>
+      <link>https://pocketmind-ai.github.io/blog/llama-local-models-for-a-soc/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/llama-local-models-for-a-soc/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>What the Llama 4 license and use policy mean for a campus SOC, and why that license is not a security control.</description>
+    </item>
+    <item>
+      <title>DeepSeek for Cybersecurity: What Its Privacy Policy Says (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/deepseek-for-cybersecurity-risks/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/deepseek-for-cybersecurity-risks/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>DeepSeek privacy policy facts for security work: a China controller, PRC storage, training use, an opt-out control, and a limit on sensitive data.</description>
+    </item>
+    <item>
+      <title>Microsoft Copilot vs ChatGPT for Security Teams (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/microsoft-copilot-vs-chatgpt-for-security-teams/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/microsoft-copilot-vs-chatgpt-for-security-teams/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Data boundaries for consumer Copilot, Microsoft 365 Copilot, and Security Copilot, set beside ChatGPT consumer and ChatGPT business terms.</description>
+    </item>
+    <item>
+      <title>Gemini for Threat Hunting Without Pasting Internal Logs (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/gemini-for-threat-hunting/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/gemini-for-threat-hunting/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Threat-hunting questions for Gemini Apps that stay on public techniques, plus retention rules and how that differs from Gemini in Google SecOps.</description>
+    </item>
+    <item>
+      <title>Claude for Security Log Analysis and Anthropic's Terms (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/claude-for-security-log-analysis/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/claude-for-security-log-analysis/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Claude for security log analysis under Anthropic consumer privacy versus commercial terms, including the opt-out exception for safety review.</description>
+    </item>
+    <item>
+      <title>Using ChatGPT for SOC Analysis Without Mixing Contracts (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/using-chatgpt-for-soc-analysis/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/using-chatgpt-for-soc-analysis/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>A SOC case-note workflow for ChatGPT that follows OpenAI consumer, business, and API training defaults, including Temporary Chat and retention.</description>
+    </item>
+    <item>
+      <title>Rapid7 Incident Command vs Microsoft Sentinel (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/rapid7-incident-command-vs-microsoft-sentinel/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/rapid7-incident-command-vs-microsoft-sentinel/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Rapid7 Incident Command vs Microsoft Sentinel: what each vendor page attaches AI to, which package adds it, and which prices are public.</description>
+    </item>
+    <item>
+      <title>How Microsoft Sentinel and Security Copilot Fit (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/microsoft-sentinel-and-security-copilot/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/microsoft-sentinel-and-security-copilot/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>How Microsoft Sentinel and Security Copilot fit: preview plugins, incident summary limits, and SCU prices Microsoft calls estimates that may vary.</description>
+    </item>
+    <item>
+      <title>Sophos AI Assistant vs Trend Companion (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/sophos-ai-assistant-vs-trend-companion/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/sophos-ai-assistant-vs-trend-companion/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Sophos AI Assistant vs Trend Companion: case notebooks and named assistants versus Trend Vision One prompt filters and a no-training statement.</description>
+    </item>
+    <item>
+      <title>QRadar Investigation Assistant vs Elastic for a SOC (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/qradar-investigation-assistant-vs-elastic/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/qradar-investigation-assistant-vs-elastic/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>QRadar Investigation Assistant vs Elastic for a SOC: watsonx offense summaries versus Agent Builder after the security assistant deprecation.</description>
+    </item>
+    <item>
+      <title>How Purple AI Works, From SentinelOne's Page (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/how-purple-ai-works/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/how-purple-ai-works/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>How Purple AI works in the SentinelOne description: questions, Auto-Triage, notebooks, training limits, and an unlisted separate price.</description>
+    </item>
+    <item>
+      <title>How Charlotte AI Works, From CrowdStrike's FAQ (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/how-charlotte-ai-works/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/how-charlotte-ai-works/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>How Charlotte AI works on the CrowdStrike FAQ: informational defaults, role-based actions, and 50 monthly credits for qualifying access.</description>
+    </item>
+    <item>
+      <title>Darktrace vs Arctic Wolf for a Small Team (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/darktrace-vs-arctic-wolf-small-team/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/darktrace-vs-arctic-wolf-small-team/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Darktrace vs Arctic Wolf for a small team: a platform you operate versus a managed SOC partner, with public prices unlisted.</description>
+    </item>
+    <item>
+      <title>Cortex Agentic Assistant vs Splunk AI Assistant (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/cortex-agentic-assistant-vs-splunk-ai-assistant/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/cortex-agentic-assistant-vs-splunk-ai-assistant/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Cortex Agentic Assistant builds a plan and can hold sensitive actions for review. Splunk Agent Mode still needs a person to permit a search.</description>
+    </item>
+    <item>
+      <title>Google SecOps Gemini vs Microsoft Security Copilot (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/google-secops-gemini-vs-security-copilot/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/google-secops-gemini-vs-security-copilot/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Google SecOps bills ingestion packages. Security Copilot bills security compute units. The public pages do not convert one price into the other.</description>
+    </item>
+    <item>
+      <title>Splunk AI Assistant vs Elastic Security AI (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/splunk-ai-assistant-vs-elastic-security-ai/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/splunk-ai-assistant-vs-elastic-security-ai/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Splunk AI Assistant speaks SPL and waits for search permission. Elastic security chat generates ES|QL through a connector you choose.</description>
+    </item>
+    <item>
+      <title>Arctic Wolf Alternatives for an In-House SOC (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/arctic-wolf-alternatives-in-house-soc/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/arctic-wolf-alternatives-in-house-soc/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Arctic Wolf MDR is a 24x7 concierge team with humans in the loop. Keeping a factory queue in-house is a staffing choice.</description>
+    </item>
+    <item>
+      <title>Rapid7 Incident Command AI Alternatives (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/rapid7-incident-command-ai-alternatives/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/rapid7-incident-command-ai-alternatives/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Incident Command splits Essentials, Advanced, and Ultimate. A retailer that wants to keep its current SIEM should ask before it moves collection.</description>
+    </item>
+    <item>
+      <title>Darktrace Cyber AI Analyst Alternatives (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/darktrace-cyber-ai-analyst-alternatives/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/darktrace-cyber-ai-analyst-alternatives/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Cyber AI Analyst investigates alerts inside Darktrace, including third-party alerts. A file on a desk is a different starting point.</description>
+    </item>
+    <item>
+      <title>Trend Companion Alternatives for Small Teams (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/trend-companion-alternatives-small-teams/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/trend-companion-alternatives-small-teams/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Trend Companion filters common personal data and says your data is not used to train it. The assistant still lives inside Vision One.</description>
+    </item>
+    <item>
+      <title>Sophos AI Assistant Alternatives for a Small SOC (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/sophos-ai-assistant-alternatives-small-soc/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/sophos-ai-assistant-alternatives-small-soc/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Sophos lists three XDR assistants that use its data lake. What a school district can do when that lake is not theirs.</description>
+    </item>
+    <item>
+      <title>Elastic AI Assistant Alternatives (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/elastic-ai-assistant-alternatives/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/elastic-ai-assistant-alternatives/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Elastic docs say AI Assistant for Security is deprecated and Agent Builder replaced it. What that means for a small team.</description>
+    </item>
+    <item>
+      <title>IBM QRadar Investigation Assistant Alternatives (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/ibm-qradar-investigation-assistant-alternatives/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/ibm-qradar-investigation-assistant-alternatives/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>QRadar Investigation Assistant needs SaaS watsonx and is not Advisor with Watson. What a hospital team should confirm before a trial.</description>
+    </item>
+    <item>
+      <title>Palo Alto Cortex Agentic Assistant Alternatives (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/palo-alto-cortex-agentic-assistant-alternatives/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/palo-alto-cortex-agentic-assistant-alternatives/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Cortex Agentic Assistant replaces the older assistant inside XSIAM. What that switch means, and what to use if you are not a Cortex tenant.</description>
+    </item>
+    <item>
+      <title>Google Security Operations Gemini Alternatives for Small Teams (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/google-secops-gemini-alternatives-small-teams/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/google-secops-gemini-alternatives-small-teams/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Gemini in Google SecOps is an Enterprise package feature. What Standard includes, and what a small team can do when logs sit elsewhere.</description>
+    </item>
+    <item>
+      <title>Splunk AI Assistant Alternatives for Small SOC Teams (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/splunk-ai-assistant-alternatives-small-soc/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/splunk-ai-assistant-alternatives-small-soc/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Splunk AI Assistant alternatives for a small SOC: what Agent Mode needs, what is not priced in public, and when an export is enough.</description>
+    </item>
+    <item>
+      <title>Is It Safe to Use ChatGPT or Other LLMs on Security Logs?</title>
+      <link>https://pocketmind-ai.github.io/blog/is-it-safe-to-use-llms-on-security-logs/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/is-it-safe-to-use-llms-on-security-logs/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>How to use ChatGPT or other LLMs on security logs more safely: what to redact, local vs cloud models, prompt injection, human approval and a checklist.</description>
     </item>
     <item>
       <title>How to Reduce SOC Alert Fatigue: A Practical Guide for Small Teams</title>
@@ -36,11 +372,25 @@
       <description>What alert fatigue is, what published surveys say, and eight practical steps a small SOC team can take to cut noise, plus where AI helps and where it doesn't.</description>
     </item>
     <item>
-      <title>Is It Safe to Use ChatGPT or Other LLMs on Security Logs?</title>
-      <link>https://pocketmind-ai.github.io/blog/is-it-safe-to-use-llms-on-security-logs/</link>
-      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/is-it-safe-to-use-llms-on-security-logs/</guid>
+      <title>Charlotte AI vs Purple AI (and Alternatives to Both) for 2026</title>
+      <link>https://pocketmind-ai.github.io/blog/charlotte-ai-vs-purple-ai-and-alternatives/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/charlotte-ai-vs-purple-ai-and-alternatives/</guid>
       <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
-      <description>How to use ChatGPT or other LLMs on security logs more safely: what to redact, local vs cloud models, prompt injection, human approval and a checklist.</description>
+      <description>CrowdStrike Charlotte AI vs SentinelOne Purple AI, plus four alternatives: what each depends on, what is publicly priced and who it fits.</description>
+    </item>
+    <item>
+      <title>FortiAI Alternatives: AI Assistants for SOC Teams (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/fortiai-alternatives-ai-assistants-soc-teams/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/fortiai-alternatives-ai-assistants-soc-teams/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>FortiAI alternatives for SOC teams: six AI assistants compared, with what each depends on, what is publicly priced and where each fits a small team.</description>
+    </item>
+    <item>
+      <title>Microsoft Security Copilot Alternatives for Small SOC Teams (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/microsoft-security-copilot-alternatives-small-soc-teams/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/microsoft-security-copilot-alternatives-small-soc-teams/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Looking for a Microsoft Security Copilot alternative? A fair comparison of six AI assistants for small SOC teams, with sourced facts and honest limits.</description>
     </item>
   </channel>
 </rss>

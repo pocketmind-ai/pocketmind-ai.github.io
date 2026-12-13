@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Write a Security Incident Timeline</title>
+  <meta name="description" content="Write a security incident timeline that marks each time as observed or guessed.">
+  <link rel="canonical" href="https://pocketmind-ai.github.io/blog/security-incident-timeline/">
+  <link rel="alternate" hreflang="en" href="https://pocketmind-ai.github.io/blog/security-incident-timeline/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="PocketMind">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="How to Write a Security Incident Timeline">
+  <meta property="og:description" content="Write a security incident timeline that marks each time as observed or guessed.">
+  <meta property="og:url" content="https://pocketmind-ai.github.io/blog/security-incident-timeline/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://pocketmind-ai.github.io/assets/og/security-incident-timeline.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketMind mark on a light background. Article: How to Write a Security Incident Timeline">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Write a Security Incident Timeline">
+  <meta name="twitter:description" content="Write a security incident timeline that marks each time as observed or guessed.">
+  <meta name="twitter:image" content="https://pocketmind-ai.github.io/assets/og/security-incident-timeline.png">
+  <meta name="twitter:image:alt" content="PocketMind mark on a light background. Article: How to Write a Security Incident Timeline">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.707dbd26.css">
+  <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="https://pocketmind-ai.github.io/feed.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pocketmind-ai.github.io/#org","name":"PocketMind","url":"https://pocketmind-ai.github.io/","logo":{"@type":"ImageObject","url":"https://pocketmind-ai.github.io/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.linkedin.com/company/135146995/","https://x.com/noumanshakeil","https://www.youtube.com/@PocketMindHybridAI","https://bsky.app/profile/noumanshakeel.bsky.social"],"founder":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pocketmind-ai.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pocketmind-ai.github.io/blog/"},{"@type":"ListItem","position":3,"name":"How to Write a Security Incident Timeline","item":"https://pocketmind-ai.github.io/blog/security-incident-timeline/"}]},{"@type":"BlogPosting","headline":"How to Write a Security Incident Timeline","description":"Write a security incident timeline that marks each time as observed or guessed.","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":1499,"keywords":"soc, cybersecurity, practice","articleSection":"practice","url":"https://pocketmind-ai.github.io/blog/security-incident-timeline/","mainEntityOfPage":"https://pocketmind-ai.github.io/blog/security-incident-timeline/","image":"https://pocketmind-ai.github.io/assets/og/security-incident-timeline.png","author":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"},"publisher":{"@id":"https://pocketmind-ai.github.io/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What if two logs disagree on the time?","acceptedAnswer":{"@type":"Answer","text":"Keep both rows, with both sources, and add a gap that says the clocks disagree. Do not average them into a third time you did not observe. Fixing the clocks is a follow-up. Hiding the disagreement is a bad timeline."}},{"@type":"Question","name":"Can I include a time a person remembers?","acceptedAnswer":{"@type":"Answer","text":"Yes, as a note of a recollection, marked as such, with the person named and the time they told you. It is weaker than a log. It can sit in the fact table only if you would be willing to say \"Sam recalls\" in the what-column. If you need it to look like a console timestamp, it is not ready."}},{"@type":"Question","name":"Where do containment and recovery sit?","acceptedAnswer":{"@type":"Answer","text":"In the during block if they are actions you took, and in the after block if they are checks that the action held. The disable is during. The register sale after the disable is after. The labels matter less than not mixing a check of one store with a claim about every store."}},{"@type":"Question","name":"Who is the audience?","acceptedAnswer":{"@type":"Answer","text":"Write the fact table for the next analyst first. A manager's spoken update is a selection from it, not a second timeline with upgraded adjectives. If the two diverge, the fact table wins, and the update gets corrected. PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on LinkedIn or X. Last reviewed: 13 December 2026."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/mark-160.png" srcset="/assets/mark-160.png 160w, /assets/mark-320.png 320w" sizes="36px" width="36" height="36" alt="">
+        <span>PocketMind</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul><li><a href="/features/">Features</a></li><li><a href="/security/">Security</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/about/">About</a></li></ul>
+      </nav>
+      <a class="button header-cta" href="https://www.linkedin.com/company/135146995/">15-minute demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>How to Write a Security Incident Timeline</li></ol></nav>
+      <h1>How to Write a Security Incident Timeline</h1>
+      <p class="meta-row">
+        <span>By <a rel="author" href="/about/">Muhammad Nouman Shakeel</a></span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <span>7 min read</span>
+      </p>
+      <ul class="tags"><li><a class="tag" href="/blog/tag/soc/">soc</a></li><li><a class="tag" href="/blog/tag/cybersecurity/">cybersecurity</a></li><li><a class="tag" href="/blog/tag/practice/">practice</a></li></ul>
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol><li><a href="#which-times-in-this-timeline-were-observed">Which times in this timeline were observed?</a></li><li><a href="#what-goes-in-the-before-block">What goes in the before block?</a></li><li><a href="#what-goes-in-the-during-block">What goes in the during block?</a></li><li><a href="#what-goes-in-the-after-block">What goes in the after block?</a></li><li><a href="#how-do-you-keep-a-guess-from-becoming-a-timestamp">How do you keep a guess from becoming a timestamp?</a></li><li><a href="#faq">FAQ</a><ol><li><a href="#what-if-two-logs-disagree-on-the-time">What if two logs disagree on the time?</a></li><li><a href="#can-i-include-a-time-a-person-remembers">Can I include a time a person remembers?</a></li><li><a href="#where-do-containment-and-recovery-sit">Where do containment and recovery sit?</a></li><li><a href="#who-is-the-audience">Who is the audience?</a></li></ol></li></ol></nav>
+    <article class="prose">
+      <p class="short-answer"><strong>Short answer:</strong> Write one row per event, and mark every row as observed or guessed. Observed means you can point at a log, a console, or a person&#39;s note made at the time. Guessed means someone inferred it. Keep guesses in their own list so they cannot migrate into the fact timeline. Split the fact rows into before, during, and after the response.</p>
+<p><em>By Muhammad Nouman Shakeel, a BSAI student at NUST SEECS in Pakistan, building PocketMind. I am a student, not a SOC analyst. The retailer below is an example I built so the columns have rows. It is not a case I handled.</em></p>
+<h2 id="which-times-in-this-timeline-were-observed">Which times in this timeline were observed?</h2>
+<p>The ones with a source you can open. Take a regional retailer, two people in IT, and a vendor account used for the point-of-sale support tunnel. Here is the fact table I would want on the ticket. Every time in it was observed. The guessed material is not in this table, on purpose.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th scope="col">When</th>
+<th scope="col">What</th>
+<th scope="col">Source</th>
+<th scope="col">Who</th>
+<th scope="col">Phase</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>02:11</td>
+<td>VPN accept for the vendor account</td>
+<td>Firewall log</td>
+<td>—</td>
+<td>Before</td>
+</tr>
+<tr>
+<td>09:04</td>
+<td>Ticket opened, condition named</td>
+<td>Ticket system</td>
+<td>Day analyst</td>
+<td>During</td>
+</tr>
+<tr>
+<td>09:27</td>
+<td>Vendor account disabled</td>
+<td>Identity console</td>
+<td>Day analyst</td>
+<td>During</td>
+</tr>
+<tr>
+<td>09:40</td>
+<td>Support tunnel shows disconnected</td>
+<td>Firewall log</td>
+<td>Day analyst</td>
+<td>During</td>
+</tr>
+<tr>
+<td>11:05</td>
+<td>Front-desk register completes a sale</td>
+<td>Register check, noted by store lead</td>
+<td>Store lead</td>
+<td>After</td>
+</tr>
+</tbody></table></div>
+<p>If a row has no source, it does not go in this table. &quot;The attacker was inside since Monday&quot; has no source. It is a guess, and it lives in the hypothesis list: one line, a name, and the fact that it is unconfirmed. The moment someone finds a Monday log, they add a new observed row. They do not edit the guess into the table and leave it sounding like it was always known.</p>
+<p>The 02:11 accept is observed. Whether it was planned vendor work stays open until the vendor confirms it. You can write that question under the row. You cannot upgrade 02:11 into &quot;intrusion began&quot; without a new source.</p>
+<p>This is also why the clock in a monthly mean needs a defined start. A detect time and a recover time are two of these rows, chosen in advance. How a two-person team picks them is in <a href="/blog/soc-kpis-mttd-mttr/">MTTD and MTTR</a>. The timeline holds all the rows. The mean uses the two you named.</p>
+<h2 id="what-goes-in-the-before-block">What goes in the before block?</h2>
+<p>The before block is activity that predates your response, and only the part you observed.</p>
+<p>Before starts at the earliest suspicious event you can point at. If you did not search for earlier accepts, you do not write &quot;this was their first time.&quot; An absence you did not check is a gap, and gaps go in the after block.</p>
+<p>Include:</p>
+<ul>
+<li>The timestamp, copied from the log, with the timezone written once at the top of the page.</li>
+<li>The identifier you actually saw: account, source address, host. Use the spelling in the log.</li>
+<li>The source system, so a later reader can pull the same line.</li>
+</ul>
+<p>Leave out:</p>
+<ul>
+<li>Motive, attribution, and &quot;they must have.&quot;</li>
+<li>Impact on stores you have not called.</li>
+<li>A start time chosen because it makes the story neat.</li>
+</ul>
+<p>A clean before block for this case is short. One accept at 02:11. A note that a wider search has not been done yet, if it has not. Short is a virtue. A long before block is usually a guess wearing a table.</p>
+<p>Put the timezone in the header once, such as &quot;times in local store time.&quot; An observed row with no zone can still be wrong by hours.</p>
+<h2 id="what-goes-in-the-during-block">What goes in the during block?</h2>
+<p>The during block is what your team did, each action with the person who did it and the time the console recorded.</p>
+<p>For the retailer, during is the ticket at 09:04, the disable at 09:27, and the tunnel drop at 09:40. Those are different kinds of events, and the table should show that. Opening a ticket changes your records. Disabling an account changes the identity system. The tunnel drop is something you observed after the disable, and it may be the effect of that disable, which you can note as a link between rows. The link is still an inference. Phrase it as &quot;09:40 disconnect observed after the 09:27 disable,&quot; which reports two observations and their order. Phrase it that way rather than &quot;we kicked them out at 09:27&quot; unless the console says the session ended then.</p>
+<p>If a change required an approver, put their name on that row. A verbal yes remembered later is a recollection. Mark it as one, or paste the chat where the yes actually appears.</p>
+<p>If nobody looked at the firewall until 09:15, write both facts: the accept at 02:11, and the team&#39;s knowledge at 09:15. Collapsing them claims you detected the accept while everyone was asleep. The handover carries the open rows. The note shape is in <a href="/blog/soc-shift-handover/">SOC shift handover</a>.</p>
+<h2 id="what-goes-in-the-after-block">What goes in the after block?</h2>
+<p>The after block is what you have checked since the change, what remains undone, and the guesses you are refusing to promote.</p>
+<p>For the retailer:</p>
+<ul>
+<li>Checked: one register completed a sale at 11:05, source is the store lead&#39;s note. That is a check of one register, not a statement that all stores are fine.</li>
+<li>Unchecked: the other stores, the vendor&#39;s own log, and whether the account was used between 02:11 and 09:27. Each unchecked item is a gap with an owner and a next time.</li>
+<li>Hypothesis, parked: &quot;the session was the vendor&#39;s planned patch.&quot; Status: unconfirmed. Owner: day analyst, waiting on the vendor&#39;s reply. This line is not a row in the fact table.</li>
+</ul>
+<p>A timeline that ends at the disable, with no list of what you did not look at, reads as closure. The <a href="/blog/brief-a-manager-during-an-incident/">brief to a manager</a> should be able to point at this block and say impact is still open. When a gap closes, add an observed row and leave the old gap visible, struck through. Deleting it makes the afternoon look as if you knew everything in the morning.</p>
+<h2 id="how-do-you-keep-a-guess-from-becoming-a-timestamp">How do you keep a guess from becoming a timestamp?</h2>
+<p>Give the guess a label it cannot lose, and make the fact table mechanically unable to hold it.</p>
+<p>A workable pair of lists:</p>
+<ul>
+<li>Facts. Columns: when, what, source, who, phase. No row without a source.</li>
+<li>Hypotheses. Columns: statement, who suggested it, what observation would confirm it, status. No when column at all. A hypothesis list with a when column will be copied into the fact table by a tired person.</li>
+</ul>
+<p>Before any external note, read each when-cell and ask what you would open to see it. If the answer is &quot;the vendor will probably say so,&quot; move the row to the hypothesis list. A model summary can collapse the 02:11 accept and the Monday guess into one sentence. Split them again before a manager hears it.</p>
+<p>PocketMind sums up logs you upload and shows the lines behind its verdict. Those lines are candidates for the source column. You still mark each time observed or guessed, and you still type the table. See the <a href="/features/#logs">features page</a>. No public pricing, and no SOC 2 or HIPAA certification.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="what-if-two-logs-disagree-on-the-time">What if two logs disagree on the time?</h3>
+<p>Keep both rows, with both sources, and add a gap that says the clocks disagree. Do not average them into a third time you did not observe. Fixing the clocks is a follow-up. Hiding the disagreement is a bad timeline.</p>
+<h3 id="can-i-include-a-time-a-person-remembers">Can I include a time a person remembers?</h3>
+<p>Yes, as a note of a recollection, marked as such, with the person named and the time they told you. It is weaker than a log. It can sit in the fact table only if you would be willing to say &quot;Sam recalls&quot; in the what-column. If you need it to look like a console timestamp, it is not ready.</p>
+<h3 id="where-do-containment-and-recovery-sit">Where do containment and recovery sit?</h3>
+<p>In the during block if they are actions you took, and in the after block if they are checks that the action held. The disable is during. The register sale after the disable is after. The labels matter less than not mixing a check of one store with a claim about every store.</p>
+<h3 id="who-is-the-audience">Who is the audience?</h3>
+<p>Write the fact table for the next analyst first. A manager&#39;s spoken update is a selection from it, not a second timeline with upgraded adjectives. If the two diverge, the fact table wins, and the update gets corrected.</p>
+<p>PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on <a href="https://www.linkedin.com/company/135146995/">LinkedIn</a> or <a href="https://x.com/noumanshakeil">X</a>.</p>
+<p><em>Last reviewed: 13 December 2026.</em></p>
+
+      <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul><li><a href="/blog/how-to-write-an-incident-response-playbook/">How to Write an Incident Response Playbook a Small Team Will Open</a></li><li><a href="/blog/soc-tools-for-a-small-team/">SOC Tools for a 1-3 Person Team</a></li><li><a href="/blog/soc-kpis-mttd-mttr/">SOC KPIs: How a Two-Person Team Uses MTTD and MTTR</a></li></ul>
+  </aside>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>PocketMind</h2>
+        <p>An early-access hybrid AI SOC assistant for small security teams. Windows desktop app. Hybrid mode is the default.</p>
+        <p>Early access, DM to try. No public pricing. No SOC 2 or HIPAA certification.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>From the blog</h2>
+        <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-shift-handover/">SOC Shift Handover: The First Five Minutes</a></li><li><a href="/blog/">All articles</a></li></ul>
+        <h2>Find us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/135146995/">LinkedIn</a></li>
+          <li><a href="https://x.com/noumanshakeil">X</a></li>
+          <li><a href="https://www.youtube.com/@PocketMindHybridAI">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/noumanshakeel.bsky.social">Bluesky</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="colophon">Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan. Type set in Schibsted Grotesk. This site stores nothing and uses no analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

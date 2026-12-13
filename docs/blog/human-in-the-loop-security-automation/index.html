@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Human in the Loop for Security Automation</title>
+  <meta name="description" content="Suggestion, approval, and exception: where a person sits in security automation.">
+  <link rel="canonical" href="https://pocketmind-ai.github.io/blog/human-in-the-loop-security-automation/">
+  <link rel="alternate" hreflang="en" href="https://pocketmind-ai.github.io/blog/human-in-the-loop-security-automation/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="PocketMind">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Human in the Loop for Security Automation">
+  <meta property="og:description" content="Suggestion, approval, and exception: where a person sits in security automation.">
+  <meta property="og:url" content="https://pocketmind-ai.github.io/blog/human-in-the-loop-security-automation/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://pocketmind-ai.github.io/assets/og/human-in-the-loop-security-automation.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketMind mark on a light background. Article: Human in the Loop for Security Automation">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Human in the Loop for Security Automation">
+  <meta name="twitter:description" content="Suggestion, approval, and exception: where a person sits in security automation.">
+  <meta name="twitter:image" content="https://pocketmind-ai.github.io/assets/og/human-in-the-loop-security-automation.png">
+  <meta name="twitter:image:alt" content="PocketMind mark on a light background. Article: Human in the Loop for Security Automation">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.707dbd26.css">
+  <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="https://pocketmind-ai.github.io/feed.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pocketmind-ai.github.io/#org","name":"PocketMind","url":"https://pocketmind-ai.github.io/","logo":{"@type":"ImageObject","url":"https://pocketmind-ai.github.io/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.linkedin.com/company/135146995/","https://x.com/noumanshakeil","https://www.youtube.com/@PocketMindHybridAI","https://bsky.app/profile/noumanshakeel.bsky.social"],"founder":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pocketmind-ai.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pocketmind-ai.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Human in the Loop for Security Automation","item":"https://pocketmind-ai.github.io/blog/human-in-the-loop-security-automation/"}]},{"@type":"BlogPosting","headline":"Human in the Loop for Security Automation","description":"Suggestion, approval, and exception: where a person sits in security automation.","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":1472,"keywords":"soc, ai, practice","articleSection":"practice","url":"https://pocketmind-ai.github.io/blog/human-in-the-loop-security-automation/","mainEntityOfPage":"https://pocketmind-ai.github.io/blog/human-in-the-loop-security-automation/","image":"https://pocketmind-ai.github.io/assets/og/human-in-the-loop-security-automation.png","author":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"},"publisher":{"@id":"https://pocketmind-ai.github.io/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can a suggestion skip ahead to the change if the confidence is high?","acceptedAnswer":{"@type":"Answer","text":"Confidence is a property of the draft. The change still needs the approval stop, unless an exception you already wrote says this specific change may proceed. High confidence is a reason to read carefully. It is not a different stop."}},{"@type":"Question","name":"Is a chat reply an approval?","acceptedAnswer":{"@type":"Answer","text":"A chat reply is an approval only when it comes from the named approver, names the change, and is copied onto the ticket. A thumbs-up on a different host is not an approval for this host. If your tool can run a command, the OK has to be the OK that tool asked for, on that command."}},{"@type":"Question","name":"What if the procedure and the suggestion disagree?","acceptedAnswer":{"@type":"Answer","text":"Follow the procedure. Then fix whichever of the two is stale, on a workday. Disagreement is a documentation event. It is not a reason to let the draft win because it is newer."}},{"@type":"Question","name":"Who writes the exception list?","acceptedAnswer":{"@type":"Answer","text":"The person who owns the process being protected, together with the person who will be on call. At the factory, that is the safety lead and the on-call tech. Both names are on the page. One person typing it alone is a draft."}},{"@type":"Question","name":"Does human in the loop mean a person watches every alert?","acceptedAnswer":{"@type":"Answer","text":"It means a person sits at the three stops above for changes to systems. Lots of alerts can be grouped, queued, or left for the morning. The loop is about the change, not about proving that a human glanced at every row. PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on LinkedIn or X. Last reviewed: 13 December 2026."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/mark-160.png" srcset="/assets/mark-160.png 160w, /assets/mark-320.png 320w" sizes="36px" width="36" height="36" alt="">
+        <span>PocketMind</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul><li><a href="/features/">Features</a></li><li><a href="/security/">Security</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/about/">About</a></li></ul>
+      </nav>
+      <a class="button header-cta" href="https://www.linkedin.com/company/135146995/">15-minute demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>Human in the Loop for Security Automation</li></ol></nav>
+      <h1>Human in the Loop for Security Automation</h1>
+      <p class="meta-row">
+        <span>By <a rel="author" href="/about/">Muhammad Nouman Shakeel</a></span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <span>7 min read</span>
+      </p>
+      <ul class="tags"><li><a class="tag" href="/blog/tag/soc/">soc</a></li><li><a class="tag" href="/blog/tag/ai/">ai</a></li><li><a class="tag" href="/blog/tag/practice/">practice</a></li></ul>
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol><li><a href="#how-does-one-factory-alert-pass-suggestion-approval-and-exception">How does one factory alert pass suggestion, approval, and exception?</a></li><li><a href="#what-may-a-suggestion-change-on-the-network">What may a suggestion change on the network?</a></li><li><a href="#what-has-to-be-true-before-an-approval-is-real">What has to be true before an approval is real?</a></li><li><a href="#when-does-an-exception-replace-the-usual-approval">When does an exception replace the usual approval?</a></li><li><a href="#faq">FAQ</a><ol><li><a href="#can-a-suggestion-skip-ahead-to-the-change-if-the-confidence-is-high">Can a suggestion skip ahead to the change if the confidence is high?</a></li><li><a href="#is-a-chat-reply-an-approval">Is a chat reply an approval?</a></li><li><a href="#what-if-the-procedure-and-the-suggestion-disagree">What if the procedure and the suggestion disagree?</a></li><li><a href="#who-writes-the-exception-list">Who writes the exception list?</a></li><li><a href="#does-human-in-the-loop-mean-a-person-watches-every-alert">Does human in the loop mean a person watches every alert?</a></li></ol></li></ol></nav>
+    <article class="prose">
+      <p class="short-answer"><strong>Short answer:</strong> Put a person in three places: where a suggestion is made, where a change is approved, and where a written exception replaces the usual approval. A suggestion may draft, rank, and point at a host. An approval is a person who can see the plant and the procedure, agreeing to a named change. An exception is a rule you wrote down before the hurry, with an end time.</p>
+<p><em>By Muhammad Nouman Shakeel, a BSAI student at NUST SEECS in Pakistan, building PocketMind. I am a student, not a SOC analyst. The factory shift below is a worked example, not a deployment I ran.</em></p>
+<h2 id="how-does-one-factory-alert-pass-suggestion-approval-and-exception">How does one factory alert pass suggestion, approval, and exception?</h2>
+<p>It passes them in that order, and it can stop at any one of them. Walk a packaging line. Between batches, a maintenance account on <code>pack-pc-04</code> starts a remote tool the day shift did not expect. A model, or a script, reads the alert and produces a suggestion: isolate <code>pack-pc-04</code>. Nothing on the network has changed because a sentence was produced. The suggestion is words, plus the host name, plus the lines the tool shows for them. The plant is unchanged at that moment. A sentence is not an isolate.</p>
+<p>The supervisor looks at the line. The batch has ended. The procedure page says this PC may be isolated between batches, and the supervisor is the named approver. The supervisor approves that isolate. If the tool is going to run the isolate as a command, the approval is the OK on that command. The change happens after that OK, and the ticket records who gave it and when.</p>
+<p>Now move the same alert ten minutes earlier, while a batch is live. The procedure says <code>pack-pc-04</code> stays up during a live batch unless the safety lead says otherwise. That sentence is the exception. The suggestion can still say isolate. The approval the supervisor would normally give is replaced by the exception: they do not isolate, they watch, they record the account, and they wait for the batch or for the safety lead. The exception was written on a quiet day. The shift did not invent it while the line was moving.</p>
+<p>Three stops, one alert, two possible endings. The rest of this article is what each stop is allowed to do.</p>
+<h2 id="what-may-a-suggestion-change-on-the-network">What may a suggestion change on the network?</h2>
+<p>A suggestion changes the draft in front of a person. It does not change the plant.</p>
+<p>A suggestion may:</p>
+<ul>
+<li>Name the host, the account, and the time the alert was created.</li>
+<li>Rank this alert above another one, as a reading of the queue, which a person may ignore.</li>
+<li>Draft the ticket note, including a proposed next step, in words.</li>
+<li>Point at the procedure passage it used, if the tool cites one. You still open the passage, the way <a href="/blog/playbooks-with-ai-rag-safely/">playbooks with retrieval</a> describes.</li>
+</ul>
+<p>A suggestion may not, by itself:</p>
+<ul>
+<li>Isolate a PC, disable an account, delete a file, or push a block.</li>
+<li>Close the ticket.</li>
+<li>Declare the activity expected because a string in the log said so. Log text can carry instructions. That failure has its own walkthrough in <a href="/blog/prompt-injection-in-security-logs/">prompt injection in security logs</a>.</li>
+</ul>
+<p>If you cannot tell whether the tool only drafted the isolate or also sent it, you do not have a suggestion. You have an action with a narrator. Fix the tool&#39;s permissions until a draft is observably a draft: the PC is still on the network after the sentence appears.</p>
+<p>Keep the suggestion in the ticket when you decline it. The next shift needs the proposal and the reason it stopped.</p>
+<h2 id="what-has-to-be-true-before-an-approval-is-real">What has to be true before an approval is real?</h2>
+<p>An approval is real when a named person, looking at this host and this procedure, agrees to this change, and the agreement is recorded.</p>
+<p>For the packaging PC, all of these are part of the approval:</p>
+<ul>
+<li>The person is the approver the procedure names. A model is not the approver. A passerby from the office is not the approver.</li>
+<li>The change is specific. &quot;Isolate <code>pack-pc-04</code> now&quot; is specific. &quot;Do what it says&quot; is not.</li>
+<li>The person can tell whether a batch is live. If they cannot see the line, they are approving blind, and the procedure should send them to someone who can see it.</li>
+<li>The procedure passage they are relying on is the current page, opened and read, not a summary of the page.</li>
+<li>The ticket gets the name and the time. If the tool runs a command, the OK and the command are the same moment, and both are in the record.</li>
+</ul>
+<p>PocketMind&#39;s agent follows that pattern for two kinds of change. Deletes and commands wait for your OK. It asks before it deletes or runs a command. The rest of what the app does is on the <a href="/features/#agent">agent section of the features page</a>. An OK on a command is the approval stop for that command. It does not approve the next command, and it does not rewrite the factory&#39;s exception for a live batch. You still bring the procedure.</p>
+<p>Prefer a change the same shift can reverse. If you are both the person who produced the suggestion and the named approver, say so on the ticket. One person wearing both hats is normal on a small team.</p>
+<h2 id="when-does-an-exception-replace-the-usual-approval">When does an exception replace the usual approval?</h2>
+<p>An exception replaces the usual approval when a written rule says this situation takes a different path, and the situation in front of you matches that rule.</p>
+<p>A usable exception has four fields:</p>
+<ul>
+<li>The situation. &quot;Live batch on line 2&quot; is a situation. &quot;When it feels risky&quot; is not.</li>
+<li>The different path. &quot;Do not isolate <code>pack-pc-04</code>. Record the account. Call the safety lead if the tool is still running when the batch ends.&quot;</li>
+<li>The owner. The safety lead, or whoever may lift the exception.</li>
+<li>The end. A time, or a condition such as &quot;batch complete.&quot; An exception with no end becomes the new normal, and the original approval path quietly dies.</li>
+</ul>
+<p>The supervisor in the live-batch version is not ignoring the suggestion. They are following a rule that outranks it. They write &quot;exception: live batch, isolate deferred, safety lead paged&quot; on the ticket. The suggestion remains visible above that sentence.</p>
+<p>Exceptions are edited on a quiet day. If the live batch reveals that the rule is wrong, the supervisor follows the rule they have, keeps the line safe, and files a change for tomorrow. Mid-incident invention, even by a senior person, should be labeled as a one-time decision with a name on it, not slipped into the exception list as if it had always been there. Tomorrow&#39;s edit is a calm sentence. Tonight&#39;s decision stays marked as tonight&#39;s.</p>
+<p>Retiring a detection that cries wolf is a different paper. It is not an exception, and it should not be done by declining the same suggestion every day until everyone stops reading. That paper is <a href="/blog/when-to-retire-a-detection-rule/">when to retire a detection rule</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-a-suggestion-skip-ahead-to-the-change-if-the-confidence-is-high">Can a suggestion skip ahead to the change if the confidence is high?</h3>
+<p>Confidence is a property of the draft. The change still needs the approval stop, unless an exception you already wrote says this specific change may proceed. High confidence is a reason to read carefully. It is not a different stop.</p>
+<h3 id="is-a-chat-reply-an-approval">Is a chat reply an approval?</h3>
+<p>A chat reply is an approval only when it comes from the named approver, names the change, and is copied onto the ticket. A thumbs-up on a different host is not an approval for this host. If your tool can run a command, the OK has to be the OK that tool asked for, on that command.</p>
+<h3 id="what-if-the-procedure-and-the-suggestion-disagree">What if the procedure and the suggestion disagree?</h3>
+<p>Follow the procedure. Then fix whichever of the two is stale, on a workday. Disagreement is a documentation event. It is not a reason to let the draft win because it is newer.</p>
+<h3 id="who-writes-the-exception-list">Who writes the exception list?</h3>
+<p>The person who owns the process being protected, together with the person who will be on call. At the factory, that is the safety lead and the on-call tech. Both names are on the page. One person typing it alone is a draft.</p>
+<h3 id="does-human-in-the-loop-mean-a-person-watches-every-alert">Does human in the loop mean a person watches every alert?</h3>
+<p>It means a person sits at the three stops above for changes to systems. Lots of alerts can be grouped, queued, or left for the morning. The loop is about the change, not about proving that a human glanced at every row.</p>
+<p>PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on <a href="https://www.linkedin.com/company/135146995/">LinkedIn</a> or <a href="https://x.com/noumanshakeil">X</a>.</p>
+<p><em>Last reviewed: 13 December 2026.</em></p>
+
+      <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul><li><a href="/blog/what-is-an-ai-soc-analyst/">What Is an AI SOC Analyst?</a></li><li><a href="/blog/playbooks-with-ai-rag-safely/">How to Use SOC Playbooks with Retrieval Safely</a></li><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li></ul>
+  </aside>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>PocketMind</h2>
+        <p>An early-access hybrid AI SOC assistant for small security teams. Windows desktop app. Hybrid mode is the default.</p>
+        <p>Early access, DM to try. No public pricing. No SOC 2 or HIPAA certification.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>From the blog</h2>
+        <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-shift-handover/">SOC Shift Handover: The First Five Minutes</a></li><li><a href="/blog/">All articles</a></li></ul>
+        <h2>Find us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/135146995/">LinkedIn</a></li>
+          <li><a href="https://x.com/noumanshakeil">X</a></li>
+          <li><a href="https://www.youtube.com/@PocketMindHybridAI">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/noumanshakeel.bsky.social">Bluesky</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="colophon">Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan. Type set in Schibsted Grotesk. This site stores nothing and uses no analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

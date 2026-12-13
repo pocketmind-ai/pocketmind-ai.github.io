@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Summarize Windows Event Logs into an Incident Note</title>
+  <meta name="description" content="How to turn Windows event time, event ID, account, process, and outcome into an incident note.">
+  <link rel="canonical" href="https://pocketmind-ai.github.io/blog/summarize-windows-event-logs/">
+  <link rel="alternate" hreflang="en" href="https://pocketmind-ai.github.io/blog/summarize-windows-event-logs/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="PocketMind">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="How to Summarize Windows Event Logs into an Incident Note">
+  <meta property="og:description" content="How to turn Windows event time, event ID, account, process, and outcome into an incident note.">
+  <meta property="og:url" content="https://pocketmind-ai.github.io/blog/summarize-windows-event-logs/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://pocketmind-ai.github.io/assets/og/summarize-windows-event-logs.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketMind mark on a light background. Article: How to Summarize Windows Event Logs into an Incident Note">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Summarize Windows Event Logs into an Incident Note">
+  <meta name="twitter:description" content="How to turn Windows event time, event ID, account, process, and outcome into an incident note.">
+  <meta name="twitter:image" content="https://pocketmind-ai.github.io/assets/og/summarize-windows-event-logs.png">
+  <meta name="twitter:image:alt" content="PocketMind mark on a light background. Article: How to Summarize Windows Event Logs into an Incident Note">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.707dbd26.css">
+  <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="https://pocketmind-ai.github.io/feed.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pocketmind-ai.github.io/#org","name":"PocketMind","url":"https://pocketmind-ai.github.io/","logo":{"@type":"ImageObject","url":"https://pocketmind-ai.github.io/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.linkedin.com/company/135146995/","https://x.com/noumanshakeil","https://www.youtube.com/@PocketMindHybridAI","https://bsky.app/profile/noumanshakeel.bsky.social"],"founder":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pocketmind-ai.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pocketmind-ai.github.io/blog/"},{"@type":"ListItem","position":3,"name":"How to Summarize Windows Event Logs into an Incident Note","item":"https://pocketmind-ai.github.io/blog/summarize-windows-event-logs/"}]},{"@type":"BlogPosting","headline":"How to Summarize Windows Event Logs into an Incident Note","description":"How to turn Windows event time, event ID, account, process, and outcome into an incident note.","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":1499,"keywords":"soc, cybersecurity, practice","articleSection":"practice","url":"https://pocketmind-ai.github.io/blog/summarize-windows-event-logs/","mainEntityOfPage":"https://pocketmind-ai.github.io/blog/summarize-windows-event-logs/","image":"https://pocketmind-ai.github.io/assets/og/summarize-windows-event-logs.png","author":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"},"publisher":{"@id":"https://pocketmind-ai.github.io/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should a Windows event summary include?","acceptedAnswer":{"@type":"Answer","text":"The event time, the event ID and channel, the account, the process or an explicit \"field empty,\" and the outcome recorded on the event. Add your conclusion only after those are copied, and label it as a conclusion."}},{"@type":"Question","name":"Is 4625 always a failed logon?","acceptedAnswer":{"@type":"Answer","text":"4625 is the usual Security-channel ID for a failed logon. Match it to the text on the event in front of you, and to Microsoft's document for that ID. If your collector shows a different number, copy the number you see."}},{"@type":"Question","name":"What if the process field is blank?","acceptedAnswer":{"@type":"Answer","text":"Write that it is blank. Do not fill it from memory or from a nearby event you did not open. A later 4688 gets its own line if you find one."}},{"@type":"Question","name":"Should I translate the failure code from memory?","acceptedAnswer":{"@type":"Answer","text":"Copy Status and Sub Status as printed. Translate them only after you look them up, and keep the translation in the conclusion. A wrong translation sends the next person to the wrong account state."}},{"@type":"Question","name":"Does this mean a tool accepts Windows log files of a particular type?","acceptedAnswer":{"@type":"Answer","text":"This article is about the note. It does not describe a supported file type for PocketMind or for any other product. The fields are what the next person needs, whatever viewer you used to read them. PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on LinkedIn or X. Last reviewed: 13 December 2026."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/mark-160.png" srcset="/assets/mark-160.png 160w, /assets/mark-320.png 320w" sizes="36px" width="36" height="36" alt="">
+        <span>PocketMind</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul><li><a href="/features/">Features</a></li><li><a href="/security/">Security</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/about/">About</a></li></ul>
+      </nav>
+      <a class="button header-cta" href="https://www.linkedin.com/company/135146995/">15-minute demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>How to Summarize Windows Event Logs into an Incident Note</li></ol></nav>
+      <h1>How to Summarize Windows Event Logs into an Incident Note</h1>
+      <p class="meta-row">
+        <span>By <a rel="author" href="/about/">Muhammad Nouman Shakeel</a></span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <span>7 min read</span>
+      </p>
+      <ul class="tags"><li><a class="tag" href="/blog/tag/soc/">soc</a></li><li><a class="tag" href="/blog/tag/cybersecurity/">cybersecurity</a></li><li><a class="tag" href="/blog/tag/practice/">practice</a></li></ul>
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol><li><a href="#which-five-fields-belong-in-the-note">Which five fields belong in the note?</a></li><li><a href="#how-do-you-write-the-time">How do you write the time?</a></li><li><a href="#how-do-you-write-the-event-id">How do you write the event ID?</a></li><li><a href="#how-do-you-write-the-account-and-the-process">How do you write the account and the process?</a></li><li><a href="#how-do-you-separate-the-outcome-from-your-conclusion">How do you separate the outcome from your conclusion?</a></li><li><a href="#what-does-an-assistant-change-about-this-note">What does an assistant change about this note?</a></li><li><a href="#faq">FAQ</a><ol><li><a href="#what-should-a-windows-event-summary-include">What should a Windows event summary include?</a></li><li><a href="#is-4625-always-a-failed-logon">Is 4625 always a failed logon?</a></li><li><a href="#what-if-the-process-field-is-blank">What if the process field is blank?</a></li><li><a href="#should-i-translate-the-failure-code-from-memory">Should I translate the failure code from memory?</a></li><li><a href="#does-this-mean-a-tool-accepts-windows-log-files-of-a-particular-type">Does this mean a tool accepts Windows log files of a particular type?</a></li></ol></li></ol></nav>
+    <article class="prose">
+      <p class="short-answer"><strong>Short answer:</strong> A useful summary of a Windows event is five fields in a note: when it happened, the event ID, the account, the process, and the outcome the event recorded. A conclusion is a sixth sentence, labeled as your conclusion, written only after those five are copied. The note is the record. A paragraph that says &quot;suspicious logon&quot; without the ID and the account is not a summary. This article is about that note. It does not describe a file format for any product.</p>
+<p><em>By Muhammad Nouman Shakeel, a BSAI student at NUST SEECS in Pakistan, building PocketMind. I am a student, not a SOC analyst. The library example is hypothetical. Event IDs below are the usual Security-channel numbers I expect you to match against the text on your own screen, because a collector can show you something else.</em></p>
+<h2 id="which-five-fields-belong-in-the-note">Which five fields belong in the note?</h2>
+<p>A regional library has one IT person in the morning and a circulation desk that is supposed to be dark at night. They find a failed sign-in on a desk PC. The note they should write is short enough to read at the next handover.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th scope="col">Field</th>
+<th scope="col">What you copy</th>
+<th scope="col">Library example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Time</td>
+<td>The event&#39;s own timestamp, plus when you wrote the note</td>
+<td>Event 2026-12-02 02:14:06 local. Note written 08:05 by the morning person</td>
+</tr>
+<tr>
+<td>Event ID</td>
+<td>The number, the channel, and a short gloss you looked up</td>
+<td>4625, Security channel. Failed logon</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>The account the event names, and what kind of account it is</td>
+<td><code>&lt;front-desk&gt;</code> on <code>circ-desk-01</code>. A staff account, not a service account, as far as the directory says</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>The process field if the event has one. If it is empty, say so</td>
+<td>Caller process field empty on this 4625</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>What the event recorded, not what you fear</td>
+<td>Failure. Status and substatus copied as printed</td>
+</tr>
+</tbody></table></div>
+<p>Everything else is optional until these five are filled. Source address, logon type, and workstation name are worth adding when the event has them, and they do not replace the five. A handover that starts from this table is faster than a handover that starts from a screenshot nobody can search. What the next person needs in the first minutes is also covered in <a href="/blog/soc-shift-handover/">SOC shift handover</a>.</p>
+<p>Windows can store a channel as a file on an admin workstation. This article never treats that file, or any other named type, as an input a product accepts. The work product is the note.</p>
+<h2 id="how-do-you-write-the-time">How do you write the time?</h2>
+<p>Write two times, because they answer two questions.</p>
+<p>The event time is when Windows recorded it. Copy 2026-12-02 02:14:06 local from the event, including the zone. Do not replace it with the time you think it &quot;really&quot; was. If the clock is skewed, add that only with the evidence. The note time is when a person wrote this down: 08:05, morning person. <a href="/blog/security-incident-timeline/">How to write a security incident timeline</a> is the longer habit. If several 4625 events cluster, write the earliest, the latest, and the count before you say &quot;around 2 a.m.&quot;</p>
+<h2 id="how-do-you-write-the-event-id">How do you write the event ID?</h2>
+<p>The number is the point. &quot;A logon event&quot; could be a success, a failure, or a process start. 4625 is the Security event for a failed account logon. 4624 is the Security event for a successful logon. 4688 is the Security event for a new process. Those are the usual IDs on a Windows Security channel. Your screen wins if it disagrees. Copy the number you see, then look up the gloss in Microsoft&#39;s documentation for that ID, and name the document in the note if the gloss affects a decision.</p>
+<p>Copy the channel too. Security, System, and Application are different locators. Channel plus ID plus time is how the next person finds the event.</p>
+<p>Logon type is a field on 4624 and 4625. Copy the number. Type 3 is a network logon. Type 10 is a remote interactive logon. If you are unsure of the name, write the number only. One note has one primary ID. A related 4688 gets its own line, or you write &quot;no 4688 in this window&quot; and say which PC and channel you checked.</p>
+<h2 id="how-do-you-write-the-account-and-the-process">How do you write the account and the process?</h2>
+<p>A 4625 has more than one account box. Copy the account that failed, its domain or computer, and the workstation. Say which box you read: &quot;<code>&lt;front-desk&gt;</code> in the account-for-which-logon-failed field, domain <code>&lt;library-domain&gt;</code>.&quot; After you check the directory, say staff, service, or local. If you did not check, write &quot;kind not checked.&quot;</p>
+<p>On many 4625 events the caller process is empty. Write &quot;caller process empty.&quot; Do not borrow a process from a 4688 you have not opened. When you have a 4688, copy the new process and the parent as printed. If an argument looks like a secret, write &quot;command line contained a credential-looking string; stored in the ticket, not repeated here.&quot;</p>
+<h2 id="how-do-you-separate-the-outcome-from-your-conclusion">How do you separate the outcome from your conclusion?</h2>
+<p>The outcome is the event&#39;s result. For this 4625, the outcome is failure. Copy Status and Sub Status exactly as printed. Look up the codes in Microsoft&#39;s documentation before you translate them into &quot;bad password&quot; or &quot;no such user.&quot; Put the translation in the conclusion, with the page you used. If you have not looked them up, the outcome line is the codes alone.</p>
+<p>A conclusion is allowed. It is a different sentence, and it is labeled.</p>
+<blockquote>
+<p>Outcome: failure. Status <code>&lt;code&gt;</code>, substatus <code>&lt;code&gt;</code>, copied from the event.
+Conclusion (morning person, 08:20, after checking the schedule): the circulation desk is closed at 02:14, and <code>&lt;front-desk&gt;</code> is not a scheduled overnight account. I have not found a success event for this account between 02:14 and 08:00 on this PC. Next check: does any other PC show 4624 for <code>&lt;front-desk&gt;</code> in that window.</p>
+</blockquote>
+<p>That conclusion can be wrong. It says what was checked. It does not say &quot;breach,&quot; and it does not tell anyone to wipe the PC. If a model phrased it, the five fields still have to match the event. Demand the lines behind a verdict before you repeat it. That is the point of <a href="/blog/stop-ai-inventing-indicators/">stopping invented indicators</a>. Put the note in the ticket. A screenshot is only a backup for a field you might have miscopied.</p>
+<h2 id="what-does-an-assistant-change-about-this-note">What does an assistant change about this note?</h2>
+<p>An assistant can help turn a long stretch of events into a shorter reading, if you can still see the lines it used. PocketMind is an early-access Windows desktop assistant that sums up logs you upload and shows the lines behind its verdict. That is a reading aid. The five fields in the ticket remain the record, because a verdict is not a substitute for the event time, the ID, the account, the process, and the outcome. Details are on the <a href="/features/#logs">log report section of the features page</a>.</p>
+<p>This article does not name a file type PocketMind accepts. I am not describing an extension or a viewer format as a supported input. You still copy the five fields into the ticket. Hybrid mode is the default. A cloud model means the text you send leaves the machine. There is no public pricing. PocketMind does not have SOC 2 or HIPAA certification. The morning person closes the ticket.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="what-should-a-windows-event-summary-include">What should a Windows event summary include?</h3>
+<p>The event time, the event ID and channel, the account, the process or an explicit &quot;field empty,&quot; and the outcome recorded on the event. Add your conclusion only after those are copied, and label it as a conclusion.</p>
+<h3 id="is-4625-always-a-failed-logon">Is 4625 always a failed logon?</h3>
+<p>4625 is the usual Security-channel ID for a failed logon. Match it to the text on the event in front of you, and to Microsoft&#39;s document for that ID. If your collector shows a different number, copy the number you see.</p>
+<h3 id="what-if-the-process-field-is-blank">What if the process field is blank?</h3>
+<p>Write that it is blank. Do not fill it from memory or from a nearby event you did not open. A later 4688 gets its own line if you find one.</p>
+<h3 id="should-i-translate-the-failure-code-from-memory">Should I translate the failure code from memory?</h3>
+<p>Copy Status and Sub Status as printed. Translate them only after you look them up, and keep the translation in the conclusion. A wrong translation sends the next person to the wrong account state.</p>
+<h3 id="does-this-mean-a-tool-accepts-windows-log-files-of-a-particular-type">Does this mean a tool accepts Windows log files of a particular type?</h3>
+<p>This article is about the note. It does not describe a supported file type for PocketMind or for any other product. The fields are what the next person needs, whatever viewer you used to read them.</p>
+<p>PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on <a href="https://www.linkedin.com/company/135146995/">LinkedIn</a> or <a href="https://x.com/noumanshakeil">X</a>.</p>
+<p><em>Last reviewed: 13 December 2026.</em></p>
+
+      <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/soc-triage-checklist-small-team/">A SOC Triage Checklist for a Small Team</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li></ul>
+  </aside>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>PocketMind</h2>
+        <p>An early-access hybrid AI SOC assistant for small security teams. Windows desktop app. Hybrid mode is the default.</p>
+        <p>Early access, DM to try. No public pricing. No SOC 2 or HIPAA certification.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>From the blog</h2>
+        <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-shift-handover/">SOC Shift Handover: The First Five Minutes</a></li><li><a href="/blog/">All articles</a></li></ul>
+        <h2>Find us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/135146995/">LinkedIn</a></li>
+          <li><a href="https://x.com/noumanshakeil">X</a></li>
+          <li><a href="https://www.youtube.com/@PocketMindHybridAI">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/noumanshakeel.bsky.social">Bluesky</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="colophon">Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan. Type set in Schibsted Grotesk. This site stores nothing and uses no analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

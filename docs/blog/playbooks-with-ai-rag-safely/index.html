@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Use SOC Playbooks with Retrieval Safely</title>
+  <meta name="description" content="What to put in a SOC playbook knowledge base, how to check a citation, and what to leave out.">
+  <link rel="canonical" href="https://pocketmind-ai.github.io/blog/playbooks-with-ai-rag-safely/">
+  <link rel="alternate" hreflang="en" href="https://pocketmind-ai.github.io/blog/playbooks-with-ai-rag-safely/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="PocketMind">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="How to Use SOC Playbooks with Retrieval Safely">
+  <meta property="og:description" content="What to put in a SOC playbook knowledge base, how to check a citation, and what to leave out.">
+  <meta property="og:url" content="https://pocketmind-ai.github.io/blog/playbooks-with-ai-rag-safely/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://pocketmind-ai.github.io/assets/og/playbooks-with-ai-rag-safely.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketMind mark on a light background. Article: How to Use SOC Playbooks with Retrieval Safely">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Use SOC Playbooks with Retrieval Safely">
+  <meta name="twitter:description" content="What to put in a SOC playbook knowledge base, how to check a citation, and what to leave out.">
+  <meta name="twitter:image" content="https://pocketmind-ai.github.io/assets/og/playbooks-with-ai-rag-safely.png">
+  <meta name="twitter:image:alt" content="PocketMind mark on a light background. Article: How to Use SOC Playbooks with Retrieval Safely">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.707dbd26.css">
+  <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="https://pocketmind-ai.github.io/feed.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pocketmind-ai.github.io/#org","name":"PocketMind","url":"https://pocketmind-ai.github.io/","logo":{"@type":"ImageObject","url":"https://pocketmind-ai.github.io/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.linkedin.com/company/135146995/","https://x.com/noumanshakeil","https://www.youtube.com/@PocketMindHybridAI","https://bsky.app/profile/noumanshakeel.bsky.social"],"founder":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pocketmind-ai.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pocketmind-ai.github.io/blog/"},{"@type":"ListItem","position":3,"name":"How to Use SOC Playbooks with Retrieval Safely","item":"https://pocketmind-ai.github.io/blog/playbooks-with-ai-rag-safely/"}]},{"@type":"BlogPosting","headline":"How to Use SOC Playbooks with Retrieval Safely","description":"What to put in a SOC playbook knowledge base, how to check a citation, and what to leave out.","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":1487,"keywords":"soc, ai, practice","articleSection":"practice","url":"https://pocketmind-ai.github.io/blog/playbooks-with-ai-rag-safely/","mainEntityOfPage":"https://pocketmind-ai.github.io/blog/playbooks-with-ai-rag-safely/","image":"https://pocketmind-ai.github.io/assets/og/playbooks-with-ai-rag-safely.png","author":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"},"publisher":{"@id":"https://pocketmind-ai.github.io/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a shared drive already a knowledge base?","acceptedAnswer":{"@type":"Answer","text":"It is a pile of files. It becomes a corpus when every file in the retrieval set has an owner, a date, and an action a person is allowed to take. Move drafts to a folder the assistant is not pointed at."}},{"@type":"Question","name":"What if the cited page is missing the action we need?","acceptedAnswer":{"@type":"Answer","text":"Do the human escalation the page already names, or do nothing until the owner writes the action. An answer that invents the missing step is unsupported. Unsupported is a reason to edit the page on a workday, not a reason to improvise at night."}},{"@type":"Question","name":"Can we retrieve last year's incident report?","acceptedAnswer":{"@type":"Answer","text":"Only after it has been turned into a procedure with the fields above, and after names and host details you would not repeat have been removed. The raw report stays in the case folder."}},{"@type":"Question","name":"Does retrieval mean the model agrees with our policy?","acceptedAnswer":{"@type":"Answer","text":"It means the model was pointed at pages you supplied and showed you a passage. Agreement is your check: the passage contains the action, the page is current, and the page is one you intended to supply. PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on LinkedIn or X. Last reviewed: 13 December 2026."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/mark-160.png" srcset="/assets/mark-160.png 160w, /assets/mark-320.png 320w" sizes="36px" width="36" height="36" alt="">
+        <span>PocketMind</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul><li><a href="/features/">Features</a></li><li><a href="/security/">Security</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/about/">About</a></li></ul>
+      </nav>
+      <a class="button header-cta" href="https://www.linkedin.com/company/135146995/">15-minute demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>How to Use SOC Playbooks with Retrieval Safely</li></ol></nav>
+      <h1>How to Use SOC Playbooks with Retrieval Safely</h1>
+      <p class="meta-row">
+        <span>By <a rel="author" href="/about/">Muhammad Nouman Shakeel</a></span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <span>7 min read</span>
+      </p>
+      <ul class="tags"><li><a class="tag" href="/blog/tag/soc/">soc</a></li><li><a class="tag" href="/blog/tag/ai/">ai</a></li><li><a class="tag" href="/blog/tag/practice/">practice</a></li></ul>
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol><li><a href="#which-fields-belong-on-a-playbook-page-you-will-retrieve">Which fields belong on a playbook page you will retrieve?</a></li><li><a href="#how-do-you-check-a-citation-before-you-follow-it">How do you check a citation before you follow it?</a></li><li><a href="#what-should-stay-out-of-the-knowledge-base">What should stay out of the knowledge base?</a></li><li><a href="#what-does-a-school-district-do-with-a-lockout-page-on-a-sunday">What does a school district do with a lockout page on a Sunday?</a></li><li><a href="#faq">FAQ</a><ol><li><a href="#is-a-shared-drive-already-a-knowledge-base">Is a shared drive already a knowledge base?</a></li><li><a href="#what-if-the-cited-page-is-missing-the-action-we-need">What if the cited page is missing the action we need?</a></li><li><a href="#can-we-retrieve-last-year-39-s-incident-report">Can we retrieve last year&amp;#39;s incident report?</a></li><li><a href="#does-retrieval-mean-the-model-agrees-with-our-policy">Does retrieval mean the model agrees with our policy?</a></li></ol></li></ol></nav>
+    <article class="prose">
+      <p class="short-answer"><strong>Short answer:</strong> Put finished, owned, dated procedures in the knowledge base, and leave raw logs, secrets, and unapproved drafts out. When an answer cites a passage, open that passage and see whether it actually authorizes the action. A citation is a pointer. The page it points at is the procedure.</p>
+<p><em>By Muhammad Nouman Shakeel, a BSAI student at NUST SEECS in Pakistan, building PocketMind. I am a student, not a SOC analyst. Retrieval here means the assistant searches documents you supplied and shows you which passage it used. I am describing that habit, not a claim that any model has read a whole library.</em></p>
+<h2 id="which-fields-belong-on-a-playbook-page-you-will-retrieve">Which fields belong on a playbook page you will retrieve?</h2>
+<p>A page is ready to retrieve when a new person can act from it without a meeting. For a school district, the page I would want on a Sunday night is the staff-account lockout procedure. It earns a place in the corpus when these fields are filled:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th scope="col">Field</th>
+<th scope="col">What the Sunday caller needs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Title</td>
+<td>The alert or request this page is for, in the words the ticket uses</td>
+</tr>
+<tr>
+<td>Owner</td>
+<td>A living role, such as district IT on-call, not a person who left in June</td>
+</tr>
+<tr>
+<td>Updated</td>
+<td>A date in the last year, or an explicit statement that the page was re-read</td>
+</tr>
+<tr>
+<td>Condition</td>
+<td>What must be true before any change: who is calling, which account, which system</td>
+</tr>
+<tr>
+<td>Checks</td>
+<td>The two or three lookups that confirm the condition</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>The change you may make, and the change you may not make</td>
+</tr>
+<tr>
+<td>Done</td>
+<td>The sentence that closes the ticket</td>
+</tr>
+<tr>
+<td>Escalate</td>
+<td>Who to wake, and the condition that wakes them</td>
+</tr>
+</tbody></table></div>
+<p>The lockout page, written to those fields, might say: the caller is a staff member, the callback uses the number on the staff contact card, the on-call tech may clear a lock after that callback, and the on-call tech may not reset a password because a voicemail asked for it. &quot;Done&quot; means the account can sign in and the ticket names the callback time. &quot;Escalate&quot; means a principal&#39;s account, or any account that can change payroll, waits for the identity owner.</p>
+<p>Short pages beat a binder. A one-page procedure the district will actually open is the whole goal of <a href="/blog/how-to-write-an-incident-response-playbook/">how to write an incident response playbook</a>. If the fields above are empty, leave the file out until someone fills them. Write the action as a permitted change: &quot;clear the lock after a callback to the contact card.&quot; &quot;Use judgment&quot; is not a field the on-call person can follow.</p>
+<h2 id="how-do-you-check-a-citation-before-you-follow-it">How do you check a citation before you follow it?</h2>
+<p>Open the cited passage before you change an account. The model&#39;s sentence is a claim about the page. The page is the thing you follow.</p>
+<p>Use this check, in order:</p>
+<ol>
+<li>Open the passage the answer names. Read it yourself. A citation that you cannot open is a citation you cannot use.</li>
+<li>Read the owner and the updated date. A page with no owner is a draft that slipped in. A page last touched three years ago is a history note.</li>
+<li>Mark what the passage does. A condition (&quot;confirm the caller&quot;) is different from an action (&quot;clear the lock&quot;). A description of an attack is different from permission to disable an account.</li>
+<li>Compare the proposed action to the action field only. If the action is not in the passage, the answer is unsupported, however tidy the sentence is.</li>
+<li>If two passages disagree, follow the one with the later date and a named owner, and fix the older page on the next workday. Do not average them.</li>
+</ol>
+<p>Here is the failure I would expect on that lockout page. The answer says &quot;reset the password and close the ticket,&quot; and it cites the paragraph that says &quot;confirm the caller using the contact card.&quot; The citation is real. The paragraph does not say to reset a password. The check stops the reset. You clear a lock only if that is the action field, and only after the callback the condition field requires.</p>
+<p>Treat a missing passage as a stop. If the tool cannot show the page, use the document the district already keeps. Retrieval also sits next to untrusted text. A playbook search does not wash instructions that arrived inside a log. That problem has its own walkthrough in <a href="/blog/prompt-injection-in-security-logs/">prompt injection in security logs</a>. The citation check still applies: a procedure page and a log line are different sources, and only the procedure page can authorize a change.</p>
+<h2 id="what-should-stay-out-of-the-knowledge-base">What should stay out of the knowledge base?</h2>
+<p>Leave out anything you would not want quoted back into a ticket six months from now.</p>
+<ul>
+<li>Raw logs and alert exports. Those are evidence for a case. They are not a procedure. Searching them is a different job, covered in general terms in <a href="/blog/is-it-safe-to-use-llms-on-security-logs/">whether it is safe to use LLMs on security logs</a>.</li>
+<li>Passwords, recovery codes, tokens, and private keys. A procedure can say where a secret is stored. It should not contain the secret.</li>
+<li>Student names, student identifiers, and health notes. A staff lockout page can live in the corpus. A page that names a student should not.</li>
+<li>Unapproved drafts, meeting notes, and arguments. If the district has not adopted the page, retrieval will still adopt it for you the moment someone asks.</li>
+<li>Copies of another organization&#39;s procedures with the letterhead stripped. If you use an external description, label it as external and keep your own action field.</li>
+<li>Old incident narratives. They contain host names, staff names, and guesses. A lessons note belongs only after someone has removed those and written a procedure with the fields above.</li>
+</ul>
+<p>Keep one canonical file. When you replace a page, remove the old file from the corpus the same day, or retrieval will quote the stale copy.</p>
+<p>If you are unsure, apply one question: would a new hire be right to act on this text at 22:00? If the answer is &quot;only with more context,&quot; the text is a source for a procedure, not a procedure yet.</p>
+<h2 id="what-does-a-school-district-do-with-a-lockout-page-on-a-sunday">What does a school district do with a lockout page on a Sunday?</h2>
+<p>The on-call tech asks the assistant what to do with a locked staff account. The answer comes back with a citation to the lockout page. The tech opens the passage, checks the date, and sees that the action is &quot;clear the lock after callback,&quot; not &quot;reset the password.&quot; They call the number on the contact card, clear the lock, and write the callback time in the ticket. The escalate field says a payroll account waits. This account is a library clerk, so they do not wake anyone. The ticket&#39;s done sentence matches the page&#39;s done sentence.</p>
+<p>That is the success condition. The assistant shortened the search for the page. The page still set the action. The person still placed the call. On Monday, if the page was ambiguous, fix the action field. The next retrieval will quote whatever you leave there.</p>
+<p>PocketMind is built for that shape of question. It is an early-access Windows desktop app, and it answers from the company&#39;s own knowledge base — policies, playbooks, and response procedures — with citations. You still open the passage. Scope and limits are on the <a href="/features/#knowledge">knowledge section of the features page</a>. There is no public pricing, and it does not have SOC 2 or HIPAA certification.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-a-shared-drive-already-a-knowledge-base">Is a shared drive already a knowledge base?</h3>
+<p>It is a pile of files. It becomes a corpus when every file in the retrieval set has an owner, a date, and an action a person is allowed to take. Move drafts to a folder the assistant is not pointed at.</p>
+<h3 id="what-if-the-cited-page-is-missing-the-action-we-need">What if the cited page is missing the action we need?</h3>
+<p>Do the human escalation the page already names, or do nothing until the owner writes the action. An answer that invents the missing step is unsupported. Unsupported is a reason to edit the page on a workday, not a reason to improvise at night.</p>
+<h3 id="can-we-retrieve-last-year-39-s-incident-report">Can we retrieve last year&#39;s incident report?</h3>
+<p>Only after it has been turned into a procedure with the fields above, and after names and host details you would not repeat have been removed. The raw report stays in the case folder.</p>
+<h3 id="does-retrieval-mean-the-model-agrees-with-our-policy">Does retrieval mean the model agrees with our policy?</h3>
+<p>It means the model was pointed at pages you supplied and showed you a passage. Agreement is your check: the passage contains the action, the page is current, and the page is one you intended to supply.</p>
+<p>PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on <a href="https://www.linkedin.com/company/135146995/">LinkedIn</a> or <a href="https://x.com/noumanshakeil">X</a>.</p>
+<p><em>Last reviewed: 13 December 2026.</em></p>
+
+      <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/ai-soc-for-mssps/">AI for a Small Security Provider: What Not to Automate Across Clients</a></li><li><a href="/blog/what-is-an-ai-soc-analyst/">What Is an AI SOC Analyst?</a></li></ul>
+  </aside>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>PocketMind</h2>
+        <p>An early-access hybrid AI SOC assistant for small security teams. Windows desktop app. Hybrid mode is the default.</p>
+        <p>Early access, DM to try. No public pricing. No SOC 2 or HIPAA certification.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>From the blog</h2>
+        <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-shift-handover/">SOC Shift Handover: The First Five Minutes</a></li><li><a href="/blog/">All articles</a></li></ul>
+        <h2>Find us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/135146995/">LinkedIn</a></li>
+          <li><a href="https://x.com/noumanshakeil">X</a></li>
+          <li><a href="https://www.youtube.com/@PocketMindHybridAI">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/noumanshakeel.bsky.social">Bluesky</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="colophon">Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan. Type set in Schibsted Grotesk. This site stores nothing and uses no analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

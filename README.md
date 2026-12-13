@@ -12,7 +12,7 @@ npm run build
 npm run check
 ```
 
-`npm run build` reads `content/blog/*.md` and `src/`, writes a static site to `/docs` (including `/docs/.nojekyll`), and replaces whatever is already in `/docs`. Commit `/docs` after a build. `npm run check` verifies internal links, required files, and banned phrases.
+`npm run build` reads `content/blog/*.md` and `src/`, writes a static site to `/docs` (including `/docs/.nojekyll`), and replaces whatever is already in `/docs`. Files in `static/` are copied into `/docs` on every build, including the Google Search Console verification file. Commit `/docs` after a build. `npm run check` verifies internal links, required files, and banned phrases. The blog index paginates 12 posts per page and groups articles into vendor assistants, models and data handling, and SOC practice.
 
 ## Add an article
 

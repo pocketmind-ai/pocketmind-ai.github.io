@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOC KPIs: How a Two-Person Team Uses MTTD and MTTR</title>
+  <meta name="description" content="MTTD and MTTR for a two-person team: how to start the clock and when to stop it.">
+  <link rel="canonical" href="https://pocketmind-ai.github.io/blog/soc-kpis-mttd-mttr/">
+  <link rel="alternate" hreflang="en" href="https://pocketmind-ai.github.io/blog/soc-kpis-mttd-mttr/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="PocketMind">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="SOC KPIs: How a Two-Person Team Uses MTTD and MTTR">
+  <meta property="og:description" content="MTTD and MTTR for a two-person team: how to start the clock and when to stop it.">
+  <meta property="og:url" content="https://pocketmind-ai.github.io/blog/soc-kpis-mttd-mttr/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://pocketmind-ai.github.io/assets/og/soc-kpis-mttd-mttr.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketMind mark on a light background. Article: SOC KPIs: How a Two-Person Team Uses MTTD and MTTR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SOC KPIs: How a Two-Person Team Uses MTTD and MTTR">
+  <meta name="twitter:description" content="MTTD and MTTR for a two-person team: how to start the clock and when to stop it.">
+  <meta name="twitter:image" content="https://pocketmind-ai.github.io/assets/og/soc-kpis-mttd-mttr.png">
+  <meta name="twitter:image:alt" content="PocketMind mark on a light background. Article: SOC KPIs: How a Two-Person Team Uses MTTD and MTTR">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.707dbd26.css">
+  <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="https://pocketmind-ai.github.io/feed.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pocketmind-ai.github.io/#org","name":"PocketMind","url":"https://pocketmind-ai.github.io/","logo":{"@type":"ImageObject","url":"https://pocketmind-ai.github.io/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.linkedin.com/company/135146995/","https://x.com/noumanshakeil","https://www.youtube.com/@PocketMindHybridAI","https://bsky.app/profile/noumanshakeel.bsky.social"],"founder":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pocketmind-ai.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pocketmind-ai.github.io/blog/"},{"@type":"ListItem","position":3,"name":"SOC KPIs: How a Two-Person Team Uses MTTD and MTTR","item":"https://pocketmind-ai.github.io/blog/soc-kpis-mttd-mttr/"}]},{"@type":"BlogPosting","headline":"SOC KPIs: How a Two-Person Team Uses MTTD and MTTR","description":"MTTD and MTTR for a two-person team: how to start the clock and when to stop it.","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":1498,"keywords":"soc, cybersecurity, practice","articleSection":"practice","url":"https://pocketmind-ai.github.io/blog/soc-kpis-mttd-mttr/","mainEntityOfPage":"https://pocketmind-ai.github.io/blog/soc-kpis-mttd-mttr/","image":"https://pocketmind-ai.github.io/assets/og/soc-kpis-mttd-mttr.png","author":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"},"publisher":{"@id":"https://pocketmind-ai.github.io/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is MTTD the time from the attacker's entry?","acceptedAnswer":{"@type":"Answer","text":"Only if you have an observed timestamp for that entry and you have chosen it as the start, on purpose, for every ticket. A suspected entry time is a guess. Leave it off the mean."}},{"@type":"Question","name":"Do we need a dashboard before we start?","acceptedAnswer":{"@type":"Answer","text":"No. A month of tickets with humanopened and endat filled is the start. A dashboard that graphs an undefined duration will graph it with great confidence. Fill the stamps first."}},{"@type":"Question","name":"Should MTTR include the time to write the report?","acceptedAnswer":{"@type":"Answer","text":"Not if you defined the end as the condition being true. Keep reportsent as its own stamp if you want to see writing time. Mixing it into MTTR makes a slow editor look like a slow recovery."}},{"@type":"Question","name":"How many tickets make a mean worth showing?","acceptedAnswer":{"@type":"Answer","text":"Show the list from the first month. Show the mean when you can say the set rule was followed on every row you included. If you cannot say that, show the list and skip the mean. A short list with a stable rule is a better monthly note than a confident average over mixed stamps. PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on LinkedIn or X. Last reviewed: 13 December 2026."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/mark-160.png" srcset="/assets/mark-160.png 160w, /assets/mark-320.png 320w" sizes="36px" width="36" height="36" alt="">
+        <span>PocketMind</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul><li><a href="/features/">Features</a></li><li><a href="/security/">Security</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/about/">About</a></li></ul>
+      </nav>
+      <a class="button header-cta" href="https://www.linkedin.com/company/135146995/">15-minute demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>SOC KPIs: How a Two-Person Team Uses MTTD and MTTR</li></ol></nav>
+      <h1>SOC KPIs: How a Two-Person Team Uses MTTD and MTTR</h1>
+      <p class="meta-row">
+        <span>By <a rel="author" href="/about/">Muhammad Nouman Shakeel</a></span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <span>7 min read</span>
+      </p>
+      <ul class="tags"><li><a class="tag" href="/blog/tag/soc/">soc</a></li><li><a class="tag" href="/blog/tag/cybersecurity/">cybersecurity</a></li><li><a class="tag" href="/blog/tag/practice/">practice</a></li></ul>
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol><li><a href="#what-is-mttd-when-a-two-person-team-defines-it">What is MTTD when a two-person team defines it?</a></li><li><a href="#what-is-mttr-and-which-moment-stops-the-clock">What is MTTR, and which moment stops the clock?</a></li><li><a href="#how-do-you-start-the-clock-on-a-city-it-ticket">How do you start the clock on a city IT ticket?</a></li><li><a href="#which-timestamps-do-you-keep-even-before-you-compute-a-mean">Which timestamps do you keep even before you compute a mean?</a></li><li><a href="#what-do-you-compare-once-the-definition-is-stable">What do you compare, once the definition is stable?</a></li><li><a href="#faq">FAQ</a><ol><li><a href="#is-mttd-the-time-from-the-attacker-39-s-entry">Is MTTD the time from the attacker&amp;#39;s entry?</a></li><li><a href="#do-we-need-a-dashboard-before-we-start">Do we need a dashboard before we start?</a></li><li><a href="#should-mttr-include-the-time-to-write-the-report">Should MTTR include the time to write the report?</a></li><li><a href="#how-many-tickets-make-a-mean-worth-showing">How many tickets make a mean worth showing?</a></li></ol></li></ol></nav>
+    <article class="prose">
+      <p class="short-answer"><strong>Short answer:</strong> MTTD is the mean time from a start event you define to the moment you call the condition detected. MTTR is the mean time from that same start, or from detection, to an end event you define. A two-person team picks those events in writing, stamps them on every ticket, and only then computes a mean. A number without the start rule is not a measurement.</p>
+<p><em>By Muhammad Nouman Shakeel, a BSAI student at NUST SEECS in Pakistan, building PocketMind. I am a student, not a SOC analyst. I am not giving you a figure from a survey to chase. Published means mix different start lines. Use one start line of your own, and compare this month with your last month.</em></p>
+<h2 id="what-is-mttd-when-a-two-person-team-defines-it">What is MTTD when a two-person team defines it?</h2>
+<p>MTTD means mean time to detect. &quot;Detect&quot; has to be an event you can point at on a ticket, or the mean is a mood.</p>
+<p>For a two-person city IT team — the people who also run the library network, the permit desk, and the VPN — I would define detect as the moment a person has a ticket that names the suspicious condition. The timestamp of that moment is <code>human_opened</code> if they write the ticket when they first read the alert, or <code>ticket_created</code> if the tool creates the ticket on its own. Pick one, write it on the ticket template, and use it every time.</p>
+<p>Two other moments get confused with detect:</p>
+<ul>
+<li>The time the alert record was born, which may be hours before anyone was in the building.</li>
+<li>The time the activity &quot;probably started,&quot; which is often a guess. Guesses belong in a hypothesis list. How to keep them off the fact timeline is in <a href="/blog/security-incident-timeline/">how to write a security incident timeline</a>.</li>
+</ul>
+<p>Record the alert-born time as well. Call it <code>alert_created</code>. It is not your MTTD start unless you said it was. A city team that starts the clock at <code>alert_created</code> will carry every night and weekend when nobody was there. A city team that starts at <code>human_opened</code> will show a short detect time and hide the wait. Both are honest if the definition is on the page. Mixing them inside one month is how a council packet lies by accident.</p>
+<p>&quot;Mean&quot; is the average of those durations across the tickets you included. Write the set next to the definition: everything you opened, or only what you later called an incident. Change the set only at a month boundary.</p>
+<h2 id="what-is-mttr-and-which-moment-stops-the-clock">What is MTTR, and which moment stops the clock?</h2>
+<p>MTTR is used in the wild for respond, repair, recover, and resolve. Those are different end events. A two-person team picks one and prints it under the acronym so nobody has to remember which expansion was in the slide.</p>
+<p>For the city team, I would pick recover, and I would define the end event as a sentence a person wrote on the ticket: the agreed condition is true. Examples of a condition, chosen per case, not as a universal law:</p>
+<ul>
+<li>The VPN account is disabled, and the disable is confirmed in the identity console.</li>
+<li>The library catalog is reachable from the front desk again.</li>
+<li>The permit-desk PC is back on the network after an isolate, and the person who isolated it is the person who put it back.</li>
+</ul>
+<p>The clock stops when that sentence is saved, not when the write-up looks polished. If you want &quot;time until the report was sent,&quot; give it a separate field. Start MTTR at the same detect event you used for MTTD. One start, one stop, every ticket. If the condition is never met, the ticket stays open and stays out of the mean. Label the mean &quot;closed tickets this month.&quot;</p>
+<h2 id="how-do-you-start-the-clock-on-a-city-it-ticket">How do you start the clock on a city IT ticket?</h2>
+<p>You start it by filling three stamps before you fill the narrative. Take a real shape of day. The VPN alert is timestamped 06:40. The two people start at 08:00. One of them opens the alert at 08:15 and creates the ticket.</p>
+<p>On the ticket, before any theory:</p>
+<ul>
+<li><code>alert_created</code>: 06:40, source = VPN console.</li>
+<li><code>human_opened</code>: 08:15, source = the analyst&#39;s note.</li>
+<li><code>detect_for_mean</code>: 08:15, because the template says detect means <code>human_opened</code> this year.</li>
+<li><code>end_condition</code>: &quot;VPN account disabled and confirmed,&quot; left blank until it is true.</li>
+<li><code>end_at</code>: blank until the confirmation is on the ticket.</li>
+</ul>
+<p>Suppose the account is disabled at 08:40 and the console confirmation is written at 08:47. <code>end_at</code> is 08:47. The duration for this ticket, under the team&#39;s rule, is 08:15 to 08:47. The wait from 06:40 to 08:15 is visible in the two earlier stamps. It is not inside the mean, because the template said so. If the council asks about nights, you answer with the gap between <code>alert_created</code> and <code>human_opened</code>, which you can list without pretending it is MTTD.</p>
+<p>Write the source next to each stamp. &quot;VPN console&quot; is a source. &quot;I think&quot; is not. The first month is a list of these stamps. The mean is a second step, at the month boundary, over the closed tickets. A spreadsheet is enough.</p>
+<h2 id="which-timestamps-do-you-keep-even-before-you-compute-a-mean">Which timestamps do you keep even before you compute a mean?</h2>
+<p>Keep the stamps that stop a later argument, even if this month&#39;s mean uses only two of them.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th scope="col">Stamp</th>
+<th scope="col">What it is</th>
+<th scope="col">Used in the mean this year?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>alert_created</code></td>
+<td>When the alerting tool recorded the condition</td>
+<td>No, recorded so the wait is visible</td>
+</tr>
+<tr>
+<td><code>human_opened</code></td>
+<td>When a person first read it</td>
+<td>Yes, this is detect</td>
+</tr>
+<tr>
+<td><code>containment_started</code></td>
+<td>When a person began a change, such as a disable</td>
+<td>Recorded, not in the mean</td>
+</tr>
+<tr>
+<td><code>end_at</code></td>
+<td>When the end-condition sentence was saved</td>
+<td>Yes, this stops MTTR</td>
+</tr>
+<tr>
+<td><code>report_sent</code></td>
+<td>When a written update left the team</td>
+<td>Its own list, not MTTR</td>
+</tr>
+</tbody></table></div>
+<p>A handover between the two people should copy the open stamps, not retell them. What the next person needs in the first minutes is in <a href="/blog/soc-shift-handover/">SOC shift handover</a>. The stamps are the part of the ticket that must survive that handoff unchanged.</p>
+<p>If you exclude a ticket, write the reason. &quot;Duplicate of ticket 12&quot; is a reason. The words for false alarm versus real condition are in <a href="/blog/what-is-a-false-positive-in-a-soc/">what a false positive is</a>. The label changes which set the ticket joins. It does not change the clock rule.</p>
+<h2 id="what-do-you-compare-once-the-definition-is-stable">What do you compare, once the definition is stable?</h2>
+<p>Compare this month&#39;s mean to last month&#39;s mean, under the same start, the same stop, and the same set rule. That is the comparison a two-person team can defend. If you change the definition in March, March starts a new series. Put both series on the page. Do not splice them into one line.</p>
+<p>I am not offering a target from outside your city. A figure from a slide was computed on someone else&#39;s start line. Chasing it invites the team to move their own start line. Keep the start line put.</p>
+<p>If the mean gets shorter, read the tickets. The cause may be easier alerts, faster work, or excluded hard tickets. The exclusion reasons tell those apart. If the mean gets longer, read the gap from <code>alert_created</code> to <code>human_opened</code>. A long gap is a coverage fact, and it belongs as a sentence in the monthly note.</p>
+<p>PocketMind does not compute these stamps. A report on logs you upload is a reading aid, and the clock is still a field you type. What a report contains is on the <a href="/features/#logs">features page</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-mttd-the-time-from-the-attacker-39-s-entry">Is MTTD the time from the attacker&#39;s entry?</h3>
+<p>Only if you have an observed timestamp for that entry and you have chosen it as the start, on purpose, for every ticket. A suspected entry time is a guess. Leave it off the mean.</p>
+<h3 id="do-we-need-a-dashboard-before-we-start">Do we need a dashboard before we start?</h3>
+<p>No. A month of tickets with <code>human_opened</code> and <code>end_at</code> filled is the start. A dashboard that graphs an undefined duration will graph it with great confidence. Fill the stamps first.</p>
+<h3 id="should-mttr-include-the-time-to-write-the-report">Should MTTR include the time to write the report?</h3>
+<p>Not if you defined the end as the condition being true. Keep <code>report_sent</code> as its own stamp if you want to see writing time. Mixing it into MTTR makes a slow editor look like a slow recovery.</p>
+<h3 id="how-many-tickets-make-a-mean-worth-showing">How many tickets make a mean worth showing?</h3>
+<p>Show the list from the first month. Show the mean when you can say the set rule was followed on every row you included. If you cannot say that, show the list and skip the mean. A short list with a stable rule is a better monthly note than a confident average over mixed stamps.</p>
+<p>PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on <a href="https://www.linkedin.com/company/135146995/">LinkedIn</a> or <a href="https://x.com/noumanshakeil">X</a>.</p>
+<p><em>Last reviewed: 13 December 2026.</em></p>
+
+      <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/soc-triage-checklist-small-team/">A SOC Triage Checklist for a Small Team</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li></ul>
+  </aside>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>PocketMind</h2>
+        <p>An early-access hybrid AI SOC assistant for small security teams. Windows desktop app. Hybrid mode is the default.</p>
+        <p>Early access, DM to try. No public pricing. No SOC 2 or HIPAA certification.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>From the blog</h2>
+        <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-shift-handover/">SOC Shift Handover: The First Five Minutes</a></li><li><a href="/blog/">All articles</a></li></ul>
+        <h2>Find us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/135146995/">LinkedIn</a></li>
+          <li><a href="https://x.com/noumanshakeil">X</a></li>
+          <li><a href="https://www.youtube.com/@PocketMindHybridAI">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/noumanshakeel.bsky.social">Bluesky</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="colophon">Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan. Type set in Schibsted Grotesk. This site stores nothing and uses no analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

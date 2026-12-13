@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Is a False Positive in a SOC?</title>
+  <meta name="description" content="False positive, benign true positive, and noise mean different things in a SOC queue.">
+  <link rel="canonical" href="https://pocketmind-ai.github.io/blog/what-is-a-false-positive-in-a-soc/">
+  <link rel="alternate" hreflang="en" href="https://pocketmind-ai.github.io/blog/what-is-a-false-positive-in-a-soc/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="PocketMind">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="What Is a False Positive in a SOC?">
+  <meta property="og:description" content="False positive, benign true positive, and noise mean different things in a SOC queue.">
+  <meta property="og:url" content="https://pocketmind-ai.github.io/blog/what-is-a-false-positive-in-a-soc/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://pocketmind-ai.github.io/assets/og/what-is-a-false-positive-in-a-soc.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketMind mark on a light background. Article: What Is a False Positive in a SOC?">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Is a False Positive in a SOC?">
+  <meta name="twitter:description" content="False positive, benign true positive, and noise mean different things in a SOC queue.">
+  <meta name="twitter:image" content="https://pocketmind-ai.github.io/assets/og/what-is-a-false-positive-in-a-soc.png">
+  <meta name="twitter:image:alt" content="PocketMind mark on a light background. Article: What Is a False Positive in a SOC?">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.707dbd26.css">
+  <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="https://pocketmind-ai.github.io/feed.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pocketmind-ai.github.io/#org","name":"PocketMind","url":"https://pocketmind-ai.github.io/","logo":{"@type":"ImageObject","url":"https://pocketmind-ai.github.io/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.linkedin.com/company/135146995/","https://x.com/noumanshakeil","https://www.youtube.com/@PocketMindHybridAI","https://bsky.app/profile/noumanshakeel.bsky.social"],"founder":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pocketmind-ai.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pocketmind-ai.github.io/blog/"},{"@type":"ListItem","position":3,"name":"What Is a False Positive in a SOC?","item":"https://pocketmind-ai.github.io/blog/what-is-a-false-positive-in-a-soc/"}]},{"@type":"BlogPosting","headline":"What Is a False Positive in a SOC?","description":"False positive, benign true positive, and noise mean different things in a SOC queue.","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":1470,"keywords":"soc, cybersecurity, practice","articleSection":"practice","url":"https://pocketmind-ai.github.io/blog/what-is-a-false-positive-in-a-soc/","mainEntityOfPage":"https://pocketmind-ai.github.io/blog/what-is-a-false-positive-in-a-soc/","image":"https://pocketmind-ai.github.io/assets/og/what-is-a-false-positive-in-a-soc.png","author":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"},"publisher":{"@id":"https://pocketmind-ai.github.io/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a benign true positive just a nicer name for a false positive?","acceptedAnswer":{"@type":"Answer","text":"No. The rule is wrong in a false positive and right in a benign true positive. The response can be \"no further action\" in both cases, which is why people collapse the words. The reason you keep them apart is the next edit to the rule. You change logic for the first. You do not silently delete the rule because of the second."}},{"@type":"Question","name":"What do I write if I never checked?","acceptedAnswer":{"@type":"Answer","text":"Write \"unreviewed.\" That is an honest state. It is not a false positive. Calling unreviewed alerts false positives, so the queue looks handled, is how a real new country disappears into a bulk close."}},{"@type":"Question","name":"Are duplicates false positives?","acceptedAnswer":{"@type":"Answer","text":"They are duplicates. If you have labeled the first one, the rest are the same label, merged so you do not count them as new work. A duplicate of a true positive is still a true positive. Closing it as a false positive rewrites the first investigation."}},{"@type":"Question","name":"Where does the survey number go in our report?","acceptedAnswer":{"@type":"Answer","text":"In a footnote, if you cite it at all, with the link and the year. It does not go in the cell next to Tuesday's facilities ticket. That cell gets \"false positive\" because the country field was empty, which you can show from the log. PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on LinkedIn or X. Last reviewed: 13 December 2026."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/mark-160.png" srcset="/assets/mark-160.png 160w, /assets/mark-320.png 320w" sizes="36px" width="36" height="36" alt="">
+        <span>PocketMind</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul><li><a href="/features/">Features</a></li><li><a href="/security/">Security</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/about/">About</a></li></ul>
+      </nav>
+      <a class="button header-cta" href="https://www.linkedin.com/company/135146995/">15-minute demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>What Is a False Positive in a SOC?</li></ol></nav>
+      <h1>What Is a False Positive in a SOC?</h1>
+      <p class="meta-row">
+        <span>By <a rel="author" href="/about/">Muhammad Nouman Shakeel</a></span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <span>7 min read</span>
+      </p>
+      <ul class="tags"><li><a class="tag" href="/blog/tag/soc/">soc</a></li><li><a class="tag" href="/blog/tag/cybersecurity/">cybersecurity</a></li><li><a class="tag" href="/blog/tag/practice/">practice</a></li></ul>
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol><li><a href="#what-is-a-false-positive-on-this-campus-rule">What is a false positive on this campus rule?</a></li><li><a href="#what-is-a-benign-true-positive-on-the-same-rule">What is a benign true positive on the same rule?</a></li><li><a href="#what-is-noise-if-it-is-not-a-label-for-one-alert">What is noise, if it is not a label for one alert?</a></li><li><a href="#how-should-the-ticket-be-labeled-before-anyone-edits-the-rule">How should the ticket be labeled before anyone edits the rule?</a></li><li><a href="#faq">FAQ</a><ol><li><a href="#is-a-benign-true-positive-just-a-nicer-name-for-a-false-positive">Is a benign true positive just a nicer name for a false positive?</a></li><li><a href="#what-do-i-write-if-i-never-checked">What do I write if I never checked?</a></li><li><a href="#are-duplicates-false-positives">Are duplicates false positives?</a></li><li><a href="#where-does-the-survey-number-go-in-our-report">Where does the survey number go in our report?</a></li></ol></li></ol></nav>
+    <article class="prose">
+      <p class="short-answer"><strong>Short answer:</strong> A false positive is an alert whose claimed condition is not true. A benign true positive is an alert whose claimed condition is true, and the activity is allowed. Noise is what happens to the queue when there are more alerts than the people on shift will actually inspect, whatever each alert&#39;s label would have been. Use the first two as labels on a ticket. Use the third as a description of the pile.</p>
+<p><em>By Muhammad Nouman Shakeel, a BSAI student at NUST SEECS in Pakistan, building PocketMind. I am a student, not a SOC analyst. The campus cases below use one imaginary rule so the three words stay easy to tell apart. A survey figure appears once, as a survey figure, not as a label for your ticket.</em></p>
+<h2 id="what-is-a-false-positive-on-this-campus-rule">What is a false positive on this campus rule?</h2>
+<p>It is an alert that says something happened which did not happen.</p>
+<p>The rule, for a campus IT desk of two people, is: alert when an account signs in from a country not seen for that account in the last month. On Tuesday the rule fires for a facilities account. The country field in the log is empty. The sign-in itself is from a campus address the desk recognizes, and the empty field was filled in by the rule as if it were a new country.</p>
+<p>The condition the rule claims — a country that is new for this account — is false. The country was not new. The country was missing, and the logic treated missing as foreign. Label the ticket false positive. The activity may still be worth a glance, because a broken field is a broken field, but the glance is not a confirmation of travel.</p>
+<p>Write the label with the reason, in one line: &quot;False positive. Country field empty; sign-in source is the campus address we already know; rule treated empty as a new country.&quot; A label with no reason will be reused on the next alert, which may not be the same situation.</p>
+<p>This is a logic problem. Fixing it means changing the rule so an empty country does not count as a new one, or so the alert says &quot;country missing&quot; and means that. How a small team works through noisy detections, including when to change a rule and when to group duplicates, is the program in <a href="/blog/how-to-reduce-soc-alert-fatigue/">how to reduce SOC alert fatigue</a>. I am not repeating those steps. The only decision this section requires is the label, made before anyone edits the detection.</p>
+<p>If you are tempted to call every unwanted alert a false positive, you will &quot;fix&quot; rules that were telling the truth. The next section is the case that temptation mislabels.</p>
+<h2 id="what-is-a-benign-true-positive-on-the-same-rule">What is a benign true positive on the same rule?</h2>
+<p>It is an alert that is right about its condition, about activity you are willing to allow.</p>
+<p>On Wednesday the same rule fires for a professor. The country field is a country that really has not appeared for that account in the last month. You reach the professor through the callback on the contact card. They are at a conference. They confirm the sign-in. The time matches the log.</p>
+<p>The rule did what it was written to do. It saw a new country. The new country was the professor, traveling, on purpose. Label the ticket benign true positive. Add the reason: &quot;Benign true positive. New country is real. Professor confirmed the conference sign-in by callback at 16:10.&quot;</p>
+<p>Do not relabel this as a false positive to make a count look cleaner. The rule was right. A dated exception for the conference week is a separate choice, and turning the rule off is a retirement that needs the miss written down first, in <a href="/blog/when-to-retire-a-detection-rule/">when to retire a detection rule</a>. If the professor says the sign-in was not theirs, the label is a true positive, and you follow the response procedure.</p>
+<h2 id="what-is-noise-if-it-is-not-a-label-for-one-alert">What is noise, if it is not a label for one alert?</h2>
+<p>Noise is a property of the queue. It means the desk will not inspect the alerts one by one, because of how many there are or how repetitive they are.</p>
+<p>On Monday a study-abroad group lands. The same rule fires for each student account that signs in from the host country. Some rows will be benign true positives if anyone confirms the travel. One might be a real compromise. The pile is noise because two people will not call each student before lunch, not because each row already has a verdict.</p>
+<p>So you do not stamp &quot;noise&quot; on a single ticket in place of the other labels. You describe the pile: &quot;Monday, study-abroad sign-ins, too many to confirm one by one, handled as a group.&quot; Then you handle them as a group, on purpose. A group plan might be: confirm the flight with the abroad office once, sample a few accounts, and look harder at any sign-in that is not from the host country on the itinerary. Alerts outside the group keep their individual path.</p>
+<p>Ten alerts for the same professor, same country, same hour, are one investigation. Merging them does not change the label.</p>
+<p>A published survey is sometimes quoted as if it labeled your Monday. Vectra&#39;s 2023 State of Threat Detection report says analysts report that 83% of alerts are false positives (<a href="https://www.vectra.ai/resources/2023-state-of-threat-detection">Vectra, 2023</a>). That is a self-reported share from that survey. It does not tell you whether the facilities account&#39;s empty country field, or the professor&#39;s conference, is what you have in front of you. Your ticket still needs one of the labels above, written from the log and the callback, not from the survey.</p>
+<h2 id="how-should-the-ticket-be-labeled-before-anyone-edits-the-rule">How should the ticket be labeled before anyone edits the rule?</h2>
+<p>Label first, edit later, and only edit when the label says the rule is wrong or the written retirement says to turn it off.</p>
+<p>A short way to choose:</p>
+<ul>
+<li>Claimed condition false, as with the empty country field: false positive. The rule&#39;s logic is a candidate for a change, later, in the fatigue article&#39;s tuning work.</li>
+<li>Claimed condition true, activity allowed, as with the conference: benign true positive. Prefer a dated exception or a shrug you can live with. Retirement is the heavy option, and it has its own page.</li>
+<li>Claimed condition true, activity not allowed: true positive. Respond. Do not tune the rule in the same hour you are responding.</li>
+<li>Many alerts, inspection not going to happen one by one: say that about the group. Label any member you actually inspect.</li>
+</ul>
+<p>Put the label in a field the next person can filter. Agree on the full words, or &quot;FP&quot; and &quot;false positive&quot; will hide from each other. The per-alert questions are in <a href="/blog/soc-triage-checklist-small-team/">SOC triage for a small team</a>.</p>
+<p>PocketMind will not choose the word for you. It can sum up logs you upload and show the lines behind its verdict, which helps when you are checking whether a country field was empty. The label is still typed by the desk. Scope is on the <a href="/features/">features page</a>. Early access, no public pricing, no SOC 2 or HIPAA certification. Keep the facilities ticket and the professor ticket under different labels even if a chart would look calmer with one word.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-a-benign-true-positive-just-a-nicer-name-for-a-false-positive">Is a benign true positive just a nicer name for a false positive?</h3>
+<p>No. The rule is wrong in a false positive and right in a benign true positive. The response can be &quot;no further action&quot; in both cases, which is why people collapse the words. The reason you keep them apart is the next edit to the rule. You change logic for the first. You do not silently delete the rule because of the second.</p>
+<h3 id="what-do-i-write-if-i-never-checked">What do I write if I never checked?</h3>
+<p>Write &quot;unreviewed.&quot; That is an honest state. It is not a false positive. Calling unreviewed alerts false positives, so the queue looks handled, is how a real new country disappears into a bulk close.</p>
+<h3 id="are-duplicates-false-positives">Are duplicates false positives?</h3>
+<p>They are duplicates. If you have labeled the first one, the rest are the same label, merged so you do not count them as new work. A duplicate of a true positive is still a true positive. Closing it as a false positive rewrites the first investigation.</p>
+<h3 id="where-does-the-survey-number-go-in-our-report">Where does the survey number go in our report?</h3>
+<p>In a footnote, if you cite it at all, with the link and the year. It does not go in the cell next to Tuesday&#39;s facilities ticket. That cell gets &quot;false positive&quot; because the country field was empty, which you can show from the log.</p>
+<p>PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on <a href="https://www.linkedin.com/company/135146995/">LinkedIn</a> or <a href="https://x.com/noumanshakeil">X</a>.</p>
+<p><em>Last reviewed: 13 December 2026.</em></p>
+
+      <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul><li><a href="/blog/how-to-write-an-incident-response-playbook/">How to Write an Incident Response Playbook a Small Team Will Open</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-tools-for-a-small-team/">SOC Tools for a 1-3 Person Team</a></li></ul>
+  </aside>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>PocketMind</h2>
+        <p>An early-access hybrid AI SOC assistant for small security teams. Windows desktop app. Hybrid mode is the default.</p>
+        <p>Early access, DM to try. No public pricing. No SOC 2 or HIPAA certification.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>From the blog</h2>
+        <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-shift-handover/">SOC Shift Handover: The First Five Minutes</a></li><li><a href="/blog/">All articles</a></li></ul>
+        <h2>Find us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/135146995/">LinkedIn</a></li>
+          <li><a href="https://x.com/noumanshakeil">X</a></li>
+          <li><a href="https://www.youtube.com/@PocketMindHybridAI">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/noumanshakeel.bsky.social">Bluesky</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="colophon">Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan. Type set in Schibsted Grotesk. This site stores nothing and uses no analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>
