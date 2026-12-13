@@ -115,7 +115,7 @@ for (const file of htmlFiles) {
   const text = await readFile(file, "utf8");
   const rel = path.relative(DOCS, file);
   const refs = [
-    ...text.matchAll(/\s(?:href|src)="([^"]+)"/g),
+    ...text.matchAll(/\s(?:href|src|poster)="([^"]+)"/g),
   ].map((match) => match[1]);
   for (const href of refs) {
     if (href.startsWith("mailto:") || href.startsWith("http://") || href.startsWith("https://") || href.startsWith("data:")) {

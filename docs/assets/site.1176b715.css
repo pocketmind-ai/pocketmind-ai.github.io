@@ -419,8 +419,89 @@ a:hover {
   margin-top: 0.85rem;
 }
 
-.band-lime {
+.band-lime,
+.band-watch {
   background: linear-gradient(180deg, var(--lime-soft) 0%, var(--lime) 100%);
+}
+
+.band-watch .wrap > h2 {
+  max-width: 16em;
+  font-size: clamp(2rem, 4.2vw, 3.15rem);
+}
+
+.stage {
+  margin: 1.15rem 0 0.35rem;
+}
+
+.stage figcaption {
+  max-width: 46rem;
+  margin: 0 0 0.9rem;
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.label-dramatization {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  vertical-align: 0.08em;
+}
+
+.stage-frame {
+  border-radius: 1.2rem;
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.stage-frame video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: var(--ink);
+}
+
+.band-watch .stage-frame {
+  padding: 0.45rem;
+  background: var(--paper);
+}
+
+.band-watch .stage-frame video {
+  border-radius: 0.85rem;
+  background: var(--lime-soft);
+}
+
+.stage-frame:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.stage-frame video:focus-visible {
+  outline: none;
+}
+
+.stage-summary {
+  max-width: var(--measure);
+  margin-top: 1.05rem;
+}
+
+.media-file {
+  margin-top: 0.15rem;
+}
+
+.media-file a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 620;
 }
 
 .stats {
@@ -1034,8 +1115,13 @@ th {
   .wait,
   .tag,
   .nav a[aria-current="page"],
-  .pager a[aria-current="page"] {
+  .pager a[aria-current="page"],
+  .label-dramatization {
     border: 1px solid ButtonText;
+  }
+
+  .stage-frame:focus-within {
+    outline-color: Highlight;
   }
 }
 
@@ -1065,6 +1151,7 @@ th {
   .sheet,
   .page-hero,
   .band-lime,
+  .band-watch,
   .posts .lead,
   .short-answer,
   .report {

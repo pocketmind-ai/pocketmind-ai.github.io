@@ -71,6 +71,10 @@ PocketMind does not have SOC 2 or HIPAA certification. There is no public pricin
 - [FortiAI Alternatives: AI Assistants for SOC Teams (2026)](https://pocketmind-ai.github.io/blog/fortiai-alternatives-ai-assistants-soc-teams/): FortiAI alternatives for SOC teams: six AI assistants compared, with what each depends on, what is publicly priced and where each fits a small team.
 - [Microsoft Security Copilot Alternatives for Small SOC Teams (2026)](https://pocketmind-ai.github.io/blog/microsoft-security-copilot-alternatives-small-soc-teams/): Looking for a Microsoft Security Copilot alternative? A fair comparison of six AI assistants for small SOC teams, with sourced facts and honest limits.
 
+## Video
+- [The problem](https://pocketmind-ai.github.io/media/pocketmind-pain.mp4): A one-minute dramatization of a shift spent on alerts that are not incidents. It is not a PocketMind measurement. Published survey findings on alert fatigue are cited on the PocketMind home page. Poster: https://pocketmind-ai.github.io/media/pain-poster.jpg. Duration PT1M1.504S. Uploaded 2026-12-13.
+- [See PocketMind in action](https://pocketmind-ai.github.io/media/pocketmind-demo.mp4): Early-access recording of the PocketMind Windows desktop app. It answers from the company’s own knowledge base with citations, sums up uploaded logs and shows the lines behind its verdict, and asks before it deletes or runs a command. Hybrid mode is the default. It is not a SIEM, an EDR, or a certified service. Poster: https://pocketmind-ai.github.io/media/demo-poster.jpg. Duration PT3M55.6S. Uploaded 2026-12-13.
+
 ## Also
 - [Blog](https://pocketmind-ai.github.io/blog/)
 - [RSS](https://pocketmind-ai.github.io/feed.xml)

@@ -409,6 +409,45 @@ const homeFaq = [
   },
 ];
 
+// Durations are the ffprobe format.duration values (235.600 s and 61.504 s).
+const homeVideos = [
+  {
+    id: "problem",
+    name: "The problem",
+    description:
+      "A one-minute dramatization of a shift spent on alerts that are not incidents. It is not a PocketMind measurement. Published survey findings on alert fatigue are cited on the PocketMind home page.",
+    file: "pocketmind-pain.mp4",
+    poster: "pain-poster.jpg",
+    duration: "PT1M1.504S",
+    uploadDate: PUBLISHED,
+  },
+  {
+    id: "demo",
+    name: "See PocketMind in action",
+    description:
+      "Early-access recording of the PocketMind Windows desktop app. It answers from the company’s own knowledge base with citations, sums up uploaded logs and shows the lines behind its verdict, and asks before it deletes or runs a command. Hybrid mode is the default. It is not a SIEM, an EDR, or a certified service.",
+    file: "pocketmind-demo.mp4",
+    poster: "demo-poster.jpg",
+    duration: "PT3M55.6S",
+    uploadDate: PUBLISHED,
+  },
+];
+
+function videoNode(video) {
+  return {
+    "@type": "VideoObject",
+    "@id": `${SITE}/#video-${video.id}`,
+    name: video.name,
+    description: video.description,
+    thumbnailUrl: `${SITE}/media/${video.poster}`,
+    contentUrl: `${SITE}/media/${video.file}`,
+    uploadDate: video.uploadDate,
+    duration: video.duration,
+    inLanguage: "en",
+    publisher: { "@id": `${SITE}/#org` },
+  };
+}
+
 function homeBody() {
   return `<section class="hero">
     <div class="wrap">
@@ -431,6 +470,38 @@ function homeBody() {
           <div class="approval rise"><span>Delete the staged copy</span><span class="wait">Waiting for your OK</span></div>
         </figure>
       </div>
+    </div>
+  </section>
+  <section class="band" id="the-problem" aria-labelledby="the-problem-heading">
+    <div class="wrap">
+      <h2 id="the-problem-heading">The problem</h2>
+      <figure class="stage">
+        <figcaption id="pain-caption"><span class="label-dramatization">Dramatization</span> A one-minute piece about a shift spent on alerts that are not incidents.</figcaption>
+        <div class="stage-frame">
+          <video controls playsinline preload="none" loading="lazy" width="1280" height="720" poster="/media/pain-poster.jpg" title="Dramatization of SOC alert fatigue" aria-label="Dramatization of SOC alert fatigue. Sound stays off until you press play." aria-describedby="pain-summary">
+            <source src="/media/pocketmind-pain.mp4" type="video/mp4">
+            <a href="/media/pocketmind-pain.mp4">Download the dramatization (MP4)</a>
+          </video>
+        </div>
+      </figure>
+      <p class="stage-summary" id="pain-summary">This is a dramatization of alert fatigue, not a PocketMind measurement. A large share of the day goes to alerts that are not incidents. The <a href="#problem">sourced figures</a> are published survey findings, and the longer discussion is in <a href="/blog/how-to-reduce-soc-alert-fatigue/">How to reduce SOC alert fatigue</a>.</p>
+      <p class="media-file"><a href="/media/pocketmind-pain.mp4" download="pocketmind-pain.mp4">Download the dramatization (MP4)</a></p>
+    </div>
+  </section>
+  <section class="band band-watch" id="in-action" aria-labelledby="in-action-heading">
+    <div class="wrap">
+      <h2 id="in-action-heading">See PocketMind in action</h2>
+      <figure class="stage">
+        <figcaption id="demo-caption">Early access: a recording of the Windows desktop app as it works today.</figcaption>
+        <div class="stage-frame">
+          <video controls playsinline preload="none" loading="lazy" width="1280" height="720" poster="/media/demo-poster.jpg" title="PocketMind early-access demo" aria-label="PocketMind early-access demo, about four minutes. Sound stays off until you press play." aria-describedby="demo-summary">
+            <source src="/media/pocketmind-demo.mp4" type="video/mp4">
+            <a href="/media/pocketmind-demo.mp4">Download the early-access demo (MP4)</a>
+          </video>
+        </div>
+      </figure>
+      <p class="stage-summary" id="demo-summary">PocketMind is an early-access hybrid AI SOC assistant and a Windows desktop app. It answers from the company’s own knowledge base with citations, sums up logs you upload and shows the lines behind its verdict, and asks before it deletes or runs a command. Hybrid mode is the default. It is not a SIEM, an EDR, or a certified service.</p>
+      <p class="media-file"><a href="/media/pocketmind-demo.mp4" download="pocketmind-demo.mp4">Download the early-access demo (MP4)</a></p>
     </div>
   </section>
   <section class="band" id="problem" aria-labelledby="problem-heading">
@@ -895,16 +966,21 @@ async function writePage(rel, html) {
   await writeFile(file, html);
 }
 
+async function copyInto(fromDir, toDir) {
+  await mkdir(toDir, { recursive: true });
+  for (const name of await readdir(fromDir)) {
+    const from = path.join(fromDir, name);
+    const info = await stat(from);
+    if (info.isDirectory()) await copyInto(from, path.join(toDir, name));
+    else await copyFile(from, path.join(toDir, name));
+  }
+}
+
 async function main() {
   const articles = await loadArticles();
   await rm(DOCS, { recursive: true, force: true });
   await mkdir(DOCS, { recursive: true });
-  const staticDir = path.join(ROOT, "static");
-  for (const name of await readdir(staticDir)) {
-    const from = path.join(staticDir, name);
-    const info = await stat(from);
-    if (info.isFile()) await copyFile(from, path.join(DOCS, name));
-  }
+  await copyInto(path.join(ROOT, "static"), DOCS);
 
   const css = await readFile(path.join(ROOT, "src", "styles.css"));
   const cssName = `site.${createHash("sha256").update(css).digest("hex").slice(0, 8)}.css`;
@@ -946,6 +1022,7 @@ async function main() {
       },
       appNode(),
       faqNode(homeFaq),
+      ...homeVideos.map(videoNode),
     ]),
     body: homeBody(),
   });
@@ -1341,6 +1418,14 @@ PocketMind does not have SOC 2 or HIPAA certification. There is no public pricin
 
 ## Articles
 ${articles.map((article) => `- [${article.title}](${SITE}${article.path}): ${article.description}`).join("\n")}
+
+## Video
+${homeVideos
+  .map(
+    (video) =>
+      `- [${video.name}](${SITE}/media/${video.file}): ${video.description} Poster: ${SITE}/media/${video.poster}. Duration ${video.duration}. Uploaded ${video.uploadDate}.`,
+  )
+  .join("\n")}
 
 ## Also
 - [Blog](${SITE}/blog/)
