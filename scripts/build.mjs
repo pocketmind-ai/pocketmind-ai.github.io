@@ -478,7 +478,7 @@ function homeBody() {
       <figure class="stage">
         <figcaption id="pain-caption"><span class="label-dramatization">Dramatization</span> A one-minute piece about a shift spent on alerts that are not incidents.</figcaption>
         <div class="stage-frame">
-          <video controls playsinline preload="none" loading="lazy" width="1280" height="720" poster="/media/pain-poster.jpg" title="Dramatization of SOC alert fatigue" aria-label="Dramatization of SOC alert fatigue. Sound stays off until you press play." aria-describedby="pain-summary">
+          <video id="pain-video" controls muted playsinline preload="none" loading="lazy" width="1280" height="720" poster="/media/pain-poster.jpg" title="Dramatization of SOC alert fatigue" aria-label="Dramatization of SOC alert fatigue. Plays muted until you unmute." aria-describedby="pain-summary">
             <source src="/media/pocketmind-pain.mp4" type="video/mp4">
             <a href="/media/pocketmind-pain.mp4">Download the dramatization (MP4)</a>
           </video>
@@ -494,7 +494,7 @@ function homeBody() {
       <figure class="stage">
         <figcaption id="demo-caption">Early access: a recording of the Windows desktop app as it works today.</figcaption>
         <div class="stage-frame">
-          <video controls playsinline preload="none" loading="lazy" width="1280" height="720" poster="/media/demo-poster.jpg" title="PocketMind early-access demo" aria-label="PocketMind early-access demo, about four minutes. Sound stays off until you press play." aria-describedby="demo-summary">
+          <video id="demo-video" controls muted playsinline preload="none" loading="lazy" width="1280" height="720" poster="/media/demo-poster.jpg" title="PocketMind early-access demo" aria-label="PocketMind early-access demo, about four minutes. Plays muted until you unmute." aria-describedby="demo-summary">
             <source src="/media/pocketmind-demo.mp4" type="video/mp4">
             <a href="/media/pocketmind-demo.mp4">Download the early-access demo (MP4)</a>
           </video>
@@ -987,6 +987,10 @@ async function main() {
   await mkdir(path.join(DOCS, "assets", "fonts"), { recursive: true });
   await writeFile(path.join(DOCS, "assets", cssName), css);
   const cssHref = `/assets/${cssName}`;
+  const playerSource = await readFile(path.join(ROOT, "src", "player.js"));
+  const playerName = `player.${createHash("sha256").update(playerSource).digest("hex").slice(0, 8)}.js`;
+  await writeFile(path.join(DOCS, "assets", playerName), playerSource);
+  const playerHref = `/assets/${playerName}`;
   for (const font of [
     "schibsted-grotesk-latin.woff2",
     "schibsted-grotesk-italic-latin.woff2",
@@ -1025,6 +1029,7 @@ async function main() {
       ...homeVideos.map(videoNode),
     ]),
     body: homeBody(),
+    extraHead: `<script src="${playerHref}" defer></script>`,
   });
 
   const featureDesc =
