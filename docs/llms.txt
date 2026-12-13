@@ -1,0 +1,26 @@
+# PocketMind
+
+> PocketMind is an early-access hybrid AI SOC assistant for small security teams. It is a Windows desktop app with local, hybrid (default), and cloud modes.
+
+PocketMind answers questions from a company’s own knowledge base (policies, playbooks, response procedures) with citations. Upload logs and get a report per file plus a combined report, exported as Markdown, PDF, or JSON. It sums up the logs and shows the lines behind its verdict. Deletes and commands wait for your OK. It shows a warning line about plans that came from log text.
+
+Security controls in the app: a SQLCipher-encrypted local database with the key protected by Windows TPM or DPAPI; API keys stored in Windows Credential Manager and shown only as the last 4 characters; a local model server bound to 127.0.0.1; redaction in app logs; signed hash-chained audit records with a verify tool; admin policy via the Administrators group.
+
+PocketMind does not have SOC 2 or HIPAA certification. There is no public pricing. Early access, DM to try. Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan.
+
+## Product
+- [Home](https://pocketmind-ai.github.io/): What PocketMind is, how it works, and the early-access invitation.
+- [Features](https://pocketmind-ai.github.io/features/): Knowledge-base answers, log reports, agent approval, and model modes.
+- [Security and trust](https://pocketmind-ai.github.io/security/): Controls verified in the app, and the certifications it does not have.
+- [About](https://pocketmind-ai.github.io/about/): Who is building PocketMind.
+
+## Articles
+- [Microsoft Security Copilot Alternatives for Small SOC Teams (2026)](https://pocketmind-ai.github.io/blog/microsoft-security-copilot-alternatives-small-soc-teams/): Looking for a Microsoft Security Copilot alternative? A fair comparison of six AI assistants for small SOC teams, with sourced facts and honest limits.
+- [FortiAI Alternatives: AI Assistants for SOC Teams (2026)](https://pocketmind-ai.github.io/blog/fortiai-alternatives-ai-assistants-soc-teams/): FortiAI alternatives for SOC teams: six AI assistants compared, with what each depends on, what is publicly priced and where each fits a small team.
+- [Charlotte AI vs Purple AI (and Alternatives to Both) for 2026](https://pocketmind-ai.github.io/blog/charlotte-ai-vs-purple-ai-and-alternatives/): CrowdStrike Charlotte AI vs SentinelOne Purple AI, plus four alternatives: what each depends on, what is publicly priced and who it fits.
+- [How to Reduce SOC Alert Fatigue: A Practical Guide for Small Teams](https://pocketmind-ai.github.io/blog/how-to-reduce-soc-alert-fatigue/): What alert fatigue is, what published surveys say, and eight practical steps a small SOC team can take to cut noise, plus where AI helps and where it doesn't.
+- [Is It Safe to Use ChatGPT or Other LLMs on Security Logs?](https://pocketmind-ai.github.io/blog/is-it-safe-to-use-llms-on-security-logs/): How to use ChatGPT or other LLMs on security logs more safely: what to redact, local vs cloud models, prompt injection, human approval and a checklist.
+
+## Also
+- [Blog](https://pocketmind-ai.github.io/blog/)
+- [RSS](https://pocketmind-ai.github.io/feed.xml)
