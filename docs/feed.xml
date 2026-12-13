@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>PocketMind</title>
+    <link>https://pocketmind-ai.github.io/blog/</link>
+    <description>Guides for small SOC teams: AI assistant comparisons, alert fatigue, and using LLMs on security logs.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 13 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <atom:link href="https://pocketmind-ai.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Microsoft Security Copilot Alternatives for Small SOC Teams (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/microsoft-security-copilot-alternatives-small-soc-teams/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/microsoft-security-copilot-alternatives-small-soc-teams/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Looking for a Microsoft Security Copilot alternative? A fair comparison of six AI assistants for small SOC teams, with sourced facts and honest limits.</description>
+    </item>
+    <item>
+      <title>FortiAI Alternatives: AI Assistants for SOC Teams (2026)</title>
+      <link>https://pocketmind-ai.github.io/blog/fortiai-alternatives-ai-assistants-soc-teams/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/fortiai-alternatives-ai-assistants-soc-teams/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>FortiAI alternatives for SOC teams: six AI assistants compared, with what each depends on, what is publicly priced and where each fits a small team.</description>
+    </item>
+    <item>
+      <title>Charlotte AI vs Purple AI (and Alternatives to Both) for 2026</title>
+      <link>https://pocketmind-ai.github.io/blog/charlotte-ai-vs-purple-ai-and-alternatives/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/charlotte-ai-vs-purple-ai-and-alternatives/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>CrowdStrike Charlotte AI vs SentinelOne Purple AI, plus four alternatives: what each depends on, what is publicly priced and who it fits.</description>
+    </item>
+    <item>
+      <title>How to Reduce SOC Alert Fatigue: A Practical Guide for Small Teams</title>
+      <link>https://pocketmind-ai.github.io/blog/how-to-reduce-soc-alert-fatigue/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/how-to-reduce-soc-alert-fatigue/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>What alert fatigue is, what published surveys say, and eight practical steps a small SOC team can take to cut noise, plus where AI helps and where it doesn't.</description>
+    </item>
+    <item>
+      <title>Is It Safe to Use ChatGPT or Other LLMs on Security Logs?</title>
+      <link>https://pocketmind-ai.github.io/blog/is-it-safe-to-use-llms-on-security-logs/</link>
+      <guid isPermaLink="true">https://pocketmind-ai.github.io/blog/is-it-safe-to-use-llms-on-security-logs/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>How to use ChatGPT or other LLMs on security logs more safely: what to redact, local vs cloud models, prompt injection, human approval and a checklist.</description>
+    </item>
+  </channel>
+</rss>

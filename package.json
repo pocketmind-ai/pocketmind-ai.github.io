@@ -1,0 +1,16 @@
+{
+  "name": "pocketmind-site",
+  "private": true,
+  "type": "module",
+  "description": "Static site build for the PocketMind website. Output is committed in /docs for GitHub Pages.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "marked": "^15.0.12"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
