@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using ChatGPT for SOC Analysis Without Mixing Contracts (2026)</title>
+  <meta name="description" content="A SOC case-note workflow for ChatGPT that follows OpenAI consumer, business, and API training defaults, including Temporary Chat and retention.">
+  <link rel="canonical" href="https://pocketmind-ai.github.io/blog/using-chatgpt-for-soc-analysis/">
+  <link rel="alternate" hreflang="en" href="https://pocketmind-ai.github.io/blog/using-chatgpt-for-soc-analysis/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="PocketMind">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Using ChatGPT for SOC Analysis Without Mixing Contracts (2026)">
+  <meta property="og:description" content="A SOC case-note workflow for ChatGPT that follows OpenAI consumer, business, and API training defaults, including Temporary Chat and retention.">
+  <meta property="og:url" content="https://pocketmind-ai.github.io/blog/using-chatgpt-for-soc-analysis/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://pocketmind-ai.github.io/assets/og/using-chatgpt-for-soc-analysis.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketMind mark on a light background. Article: Using ChatGPT for SOC Analysis Without Mixing Contracts (2026)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Using ChatGPT for SOC Analysis Without Mixing Contracts (2026)">
+  <meta name="twitter:description" content="A SOC case-note workflow for ChatGPT that follows OpenAI consumer, business, and API training defaults, including Temporary Chat and retention.">
+  <meta name="twitter:image" content="https://pocketmind-ai.github.io/assets/og/using-chatgpt-for-soc-analysis.png">
+  <meta name="twitter:image:alt" content="PocketMind mark on a light background. Article: Using ChatGPT for SOC Analysis Without Mixing Contracts (2026)">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.707dbd26.css">
+  <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="https://pocketmind-ai.github.io/feed.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pocketmind-ai.github.io/#org","name":"PocketMind","url":"https://pocketmind-ai.github.io/","logo":{"@type":"ImageObject","url":"https://pocketmind-ai.github.io/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.linkedin.com/company/135146995/","https://x.com/noumanshakeil","https://www.youtube.com/@PocketMindHybridAI","https://bsky.app/profile/noumanshakeel.bsky.social"],"founder":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pocketmind-ai.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pocketmind-ai.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Using ChatGPT for SOC Analysis Without Mixing Contracts (2026)","item":"https://pocketmind-ai.github.io/blog/using-chatgpt-for-soc-analysis/"}]},{"@type":"BlogPosting","headline":"Using ChatGPT for SOC Analysis Without Mixing Contracts (2026)","description":"A SOC case-note workflow for ChatGPT that follows OpenAI consumer, business, and API training defaults, including Temporary Chat and retention.","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":1499,"keywords":"llm, security, data","articleSection":"data-handling","url":"https://pocketmind-ai.github.io/blog/using-chatgpt-for-soc-analysis/","mainEntityOfPage":"https://pocketmind-ai.github.io/blog/using-chatgpt-for-soc-analysis/","image":"https://pocketmind-ai.github.io/assets/og/using-chatgpt-for-soc-analysis.png","author":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"},"publisher":{"@id":"https://pocketmind-ai.github.io/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the consumer privacy policy cover ChatGPT Business?","acceptedAnswer":{"@type":"Answer","text":"OpenAI says the consumer policy does not apply to business or API content. Use the Enterprise privacy page for Business, Enterprise, Healthcare, Edu, Teachers, and the API."}},{"@type":"Question","name":"Is Temporary Chat used to improve models?","acceptedAnswer":{"@type":"Answer","text":"OpenAI says Temporary Chat does not appear in history and is not used to improve models. It is still a consumer feature. It does not convert the session into a business contract."}},{"@type":"Question","name":"What is the API training default?","acceptedAnswer":{"@type":"Answer","text":"By default, OpenAI does not train on API Platform data after 1 March 2023 unless you opt in. Inputs and outputs may be retained up to 30 days for abuse monitoring unless zero data retention is approved for eligible endpoints."}},{"@type":"Question","name":"When are deleted consumer chats removed?","acceptedAnswer":{"@type":"Answer","text":"The consumer policy says deleted conversations are removed within 30 days, unless they are retained longer or were already de-identified for training."}},{"@type":"Question","name":"Where is the broader pasting checklist?","acceptedAnswer":{"@type":"Answer","text":"It is in is it safe to use LLMs on security logs. This article is the OpenAI case-note workflow, split by consumer, business, and API. PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on LinkedIn or X. Last reviewed: 13 December 2026. OpenAI’s policy pages change. Follow the two links before you paste a ticket."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/mark-160.png" srcset="/assets/mark-160.png 160w, /assets/mark-320.png 320w" sizes="36px" width="36" height="36" alt="">
+        <span>PocketMind</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul><li><a href="/features/">Features</a></li><li><a href="/security/">Security</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/about/">About</a></li></ul>
+      </nav>
+      <a class="button header-cta" href="https://www.linkedin.com/company/135146995/">15-minute demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>Using ChatGPT for SOC Analysis Without Mixing Contracts (2026)</li></ol></nav>
+      <h1>Using ChatGPT for SOC Analysis Without Mixing Contracts (2026)</h1>
+      <p class="meta-row">
+        <span>By <a rel="author" href="/about/">Muhammad Nouman Shakeel</a></span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <span>7 min read</span>
+      </p>
+      <ul class="tags"><li><a class="tag" href="/blog/tag/llm/">llm</a></li><li><a class="tag" href="/blog/tag/security/">security</a></li><li><a class="tag" href="/blog/tag/data/">data</a></li></ul>
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol><li><a href="#what-do-you-write-in-the-ticket-before-any-chat-window-opens">What do you write in the ticket before any chat window opens?</a></li><li><a href="#which-openai-document-covers-the-window-you-have-open">Which OpenAI document covers the window you have open?</a></li><li><a href="#what-does-the-consumer-policy-allow-including-temporary-chat">What does the consumer policy allow, including Temporary Chat?</a></li><li><a href="#what-is-the-default-on-business-enterprise-and-the-api">What is the default on Business, Enterprise, and the API?</a></li><li><a href="#how-do-you-put-the-model-s-words-back-into-the-case-note">How do you put the model’s words back into the case note?</a></li><li><a href="#what-should-the-campus-write-at-the-top-of-the-procedure">What should the campus write at the top of the procedure?</a></li><li><a href="#faq">FAQ</a><ol><li><a href="#does-the-consumer-privacy-policy-cover-chatgpt-business">Does the consumer privacy policy cover ChatGPT Business?</a></li><li><a href="#is-temporary-chat-used-to-improve-models">Is Temporary Chat used to improve models?</a></li><li><a href="#what-is-the-api-training-default">What is the API training default?</a></li><li><a href="#when-are-deleted-consumer-chats-removed">When are deleted consumer chats removed?</a></li><li><a href="#where-is-the-broader-pasting-checklist">Where is the broader pasting checklist?</a></li></ol></li></ol></nav>
+    <article class="prose">
+      <p class="short-answer"><strong>Short answer:</strong> Write the case note in your own ticket first, then pick the OpenAI surface whose published training rule matches what you are about to paste. The consumer privacy policy may use content to train models unless you opt out, and it does not apply to business or API content. ChatGPT Business, Enterprise, and the API default to no training on that business data after 1 March 2023 unless you opt in. API inputs and outputs may still be kept up to 30 days for abuse monitoring unless zero data retention is approved. As of Dec 2026, those are OpenAI’s pages, not a general safety checklist.</p>
+<p><em>By Muhammad Nouman Shakeel, a BSAI student at NUST SEECS in Pakistan, building PocketMind. I am not a SOC analyst and not a lawyer. I have no affiliation with OpenAI. A checklist for pasting logs into models in general already exists. This note is the case-note workflow split by OpenAI’s own product lines.</em></p>
+<h2 id="what-do-you-write-in-the-ticket-before-any-chat-window-opens">What do you write in the ticket before any chat window opens?</h2>
+<p>You write what a person observed, in the system the campus already trusts, before a model phrases it. Picture a campus IT office handling a lab server that staff use for a research course. The ticket says which host, which account, when the login looked wrong, and which lines the on-call person already read. I am describing a workflow, not a campus I work for. The ticket is the record. ChatGPT is a drafting surface you might use on a slice of that record after you know which contract applies.</p>
+<p>The general questions about redaction, prompt injection, and approval live in <a href="/blog/is-it-safe-to-use-llms-on-security-logs/">is it safe to use LLMs on security logs</a>. I am not repeating that checklist here. If the slice you want to paste still has a hostname or a secret, decide that in the ticket, under the campus rule, and only then choose a chat product. Claude’s consumer-versus-commercial split is a different vendor and a different note, <a href="/blog/claude-for-security-log-analysis/">Claude for security log analysis</a>.</p>
+<h2 id="which-openai-document-covers-the-window-you-have-open">Which OpenAI document covers the window you have open?</h2>
+<p>The consumer privacy policy covers consumer ChatGPT. It does not apply to business or API content. As of Dec 2026, that boundary is how OpenAI’s <a href="https://openai.com/policies/row-privacy-policy/">privacy policy</a> introduces itself. The business and API rules are on the page titled Enterprise privacy, <a href="https://openai.com/policies/api-data-usage-policies/">API data usage policies</a>, which shows an update date of 8 January 2026 on the page I am using.</p>
+<p>A personal login the student worker opened on a phone is the consumer document. A ChatGPT Business or Enterprise workspace the campus bought is the other document. An API key in a script the campus security tooling calls is the other document as well. Three windows can look similar. The workflow breaks if the paste happens in the personal login because it was the icon on the taskbar.</p>
+<h2 id="what-does-the-consumer-policy-allow-including-temporary-chat">What does the consumer policy allow, including Temporary Chat?</h2>
+<p>Content may be used to train models unless you opt out. Temporary Chat does not appear in history and is not used to improve models. Deleted conversations are removed within 30 days, unless they are retained longer or were already de-identified for training. Those are the consumer sentences I would print next to a personal account. Opting out is a setting the person has to turn on. It is not the default the policy describes. Temporary Chat is a narrower session: useful when the draft should not sit in history and should not be used to improve models, and still a consumer session under the consumer policy.</p>
+<p>For the lab-server ticket, a student worker using a personal account should assume training use until the opt-out is actually set, and should still keep the original lines in the campus ticket. Deletion starts a clock of up to 30 days on OpenAI’s side, with the exceptions the policy names. I would not describe a deleted consumer chat as gone the moment the button is pressed.</p>
+<h2 id="what-is-the-default-on-business-enterprise-and-the-api">What is the default on Business, Enterprise, and the API?</h2>
+<p>By default, OpenAI does not train on business data from ChatGPT Business, Enterprise, Healthcare, Edu, Teachers, and the API Platform after 1 March 2023, unless you opt in. You own inputs and outputs where the law allows. API inputs and outputs may be retained up to 30 days for abuse monitoring, unless zero data retention is approved for eligible endpoints. That approval is not the default. The campus workflow should name the API case: abuse-monitoring retention up to 30 days, and zero data retention only when it has been approved for that endpoint.</p>
+<p>OpenAI’s page says certain business offerings completed a SOC 2 audit. That sentence is about OpenAI.</p>
+<p>Edu and Teachers are named in the same default. A campus that has one of those plans should confirm the workspace in use is actually that plan. A personal account on the same person’s laptop does not inherit the campus plan because the person is enrolled.</p>
+<p>How consumer Copilot and Microsoft 365 Copilot differ from ChatGPT consumer and business, as data boundaries, is in <a href="/blog/microsoft-copilot-vs-chatgpt-for-security-teams/">Microsoft Copilot vs ChatGPT for security teams</a>. Use that note when the other tab is Microsoft. Stay on this note when every tab is OpenAI.</p>
+<h2 id="how-do-you-put-the-model-s-words-back-into-the-case-note">How do you put the model’s words back into the case note?</h2>
+<p>You paste them in as a draft, labeled as a draft, underneath the lines a person already collected. The workflow I would tape to the campus monitor is short.</p>
+<ol>
+<li>Finish the observation in the ticket.</li>
+<li>Name the OpenAI surface in the ticket: consumer, Business or Enterprise or Edu, or API.</li>
+<li>Apply that surface’s training rule from the two pages above. Consumer: training unless opted out, with Temporary Chat as the session that is not used to improve models. Business and API: no training by default after 1 March 2023 unless someone opted in. API: plan on up to 30 days of abuse-monitoring retention unless zero data retention is approved.</li>
+<li>Send only the slice that matches the choice you just wrote down.</li>
+<li>Bring the wording back into the ticket as a draft. Keep the original lines above it so the next person can see what was observed and what was phrased by the model.</li>
+</ol>
+<p>A fluent paragraph still sits under the lines a person collected, so the next shift can see what was observed. The model can help phrase the impact. The lines stay in the ticket.</p>
+<p>If the campus wants a desktop assistant for its own lab procedures and uploaded files, PocketMind is an early-access hybrid AI SOC assistant for small teams. It is a Windows desktop app. Modes are local, hybrid, and cloud, and hybrid is the default. Answers from policies, playbooks, and response procedures come back with citations. There is no public pricing. It does not have SOC 2 or HIPAA certification. Controls are on the <a href="/security/">security page</a>. It is not ChatGPT, and this workflow is still the one to follow when the window on screen is OpenAI’s.</p>
+<h2 id="what-should-the-campus-write-at-the-top-of-the-procedure">What should the campus write at the top of the procedure?</h2>
+<p>Write the three product names and the default that belongs to each, with the two OpenAI links, and write which campus roles are allowed to open which login. A procedure that says “use ChatGPT carefully” will be followed as whatever icon is pinned. A procedure that says “lab-server text goes to the Edu workspace, not the personal app, and the API job uses the key the security admin owns” can be checked. Review it when OpenAI updates the Enterprise privacy page. The copy I used shows 8 January 2026.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="does-the-consumer-privacy-policy-cover-chatgpt-business">Does the consumer privacy policy cover ChatGPT Business?</h3>
+<p>OpenAI says the consumer policy does not apply to business or API content. Use the Enterprise privacy page for Business, Enterprise, Healthcare, Edu, Teachers, and the API.</p>
+<h3 id="is-temporary-chat-used-to-improve-models">Is Temporary Chat used to improve models?</h3>
+<p>OpenAI says Temporary Chat does not appear in history and is not used to improve models. It is still a consumer feature. It does not convert the session into a business contract.</p>
+<h3 id="what-is-the-api-training-default">What is the API training default?</h3>
+<p>By default, OpenAI does not train on API Platform data after 1 March 2023 unless you opt in. Inputs and outputs may be retained up to 30 days for abuse monitoring unless zero data retention is approved for eligible endpoints.</p>
+<h3 id="when-are-deleted-consumer-chats-removed">When are deleted consumer chats removed?</h3>
+<p>The consumer policy says deleted conversations are removed within 30 days, unless they are retained longer or were already de-identified for training.</p>
+<h3 id="where-is-the-broader-pasting-checklist">Where is the broader pasting checklist?</h3>
+<p>It is in <a href="/blog/is-it-safe-to-use-llms-on-security-logs/">is it safe to use LLMs on security logs</a>. This article is the OpenAI case-note workflow, split by consumer, business, and API.</p>
+<p>PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on <a href="https://www.linkedin.com/company/135146995/">LinkedIn</a> or <a href="https://x.com/noumanshakeil">X</a>.</p>
+<p><em>Last reviewed: 13 December 2026. OpenAI’s policy pages change. Follow the two links before you paste a ticket.</em></p>
+
+      <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul><li><a href="/blog/claude-for-security-log-analysis/">Claude for Security Log Analysis and Anthropic's Terms (2026)</a></li><li><a href="/blog/perplexity-for-threat-intelligence/">Perplexity for Threat Intelligence, Not for Your Logs</a></li><li><a href="/blog/paste-security-logs-into-deepseek/">Is It Safe to Paste Security Logs into DeepSeek?</a></li></ul>
+  </aside>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>PocketMind</h2>
+        <p>An early-access hybrid AI SOC assistant for small security teams. Windows desktop app. Hybrid mode is the default.</p>
+        <p>Early access, DM to try. No public pricing. No SOC 2 or HIPAA certification.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>From the blog</h2>
+        <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-shift-handover/">SOC Shift Handover: The First Five Minutes</a></li><li><a href="/blog/">All articles</a></li></ul>
+        <h2>Find us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/135146995/">LinkedIn</a></li>
+          <li><a href="https://x.com/noumanshakeil">X</a></li>
+          <li><a href="https://www.youtube.com/@PocketMindHybridAI">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/noumanshakeel.bsky.social">Bluesky</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="colophon">Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan. Type set in Schibsted Grotesk. This site stores nothing and uses no analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

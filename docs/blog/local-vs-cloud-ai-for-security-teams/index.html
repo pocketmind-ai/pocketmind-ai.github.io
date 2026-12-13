@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local vs Cloud AI for Security Teams</title>
+  <meta name="description" content="Pick local, hybrid, or cloud AI by data class before security text goes to a model.">
+  <link rel="canonical" href="https://pocketmind-ai.github.io/blog/local-vs-cloud-ai-for-security-teams/">
+  <link rel="alternate" hreflang="en" href="https://pocketmind-ai.github.io/blog/local-vs-cloud-ai-for-security-teams/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="PocketMind">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Local vs Cloud AI for Security Teams">
+  <meta property="og:description" content="Pick local, hybrid, or cloud AI by data class before security text goes to a model.">
+  <meta property="og:url" content="https://pocketmind-ai.github.io/blog/local-vs-cloud-ai-for-security-teams/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://pocketmind-ai.github.io/assets/og/local-vs-cloud-ai-for-security-teams.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketMind mark on a light background. Article: Local vs Cloud AI for Security Teams">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Local vs Cloud AI for Security Teams">
+  <meta name="twitter:description" content="Pick local, hybrid, or cloud AI by data class before security text goes to a model.">
+  <meta name="twitter:image" content="https://pocketmind-ai.github.io/assets/og/local-vs-cloud-ai-for-security-teams.png">
+  <meta name="twitter:image:alt" content="PocketMind mark on a light background. Article: Local vs Cloud AI for Security Teams">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.707dbd26.css">
+  <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="https://pocketmind-ai.github.io/feed.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pocketmind-ai.github.io/#org","name":"PocketMind","url":"https://pocketmind-ai.github.io/","logo":{"@type":"ImageObject","url":"https://pocketmind-ai.github.io/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.linkedin.com/company/135146995/","https://x.com/noumanshakeil","https://www.youtube.com/@PocketMindHybridAI","https://bsky.app/profile/noumanshakeel.bsky.social"],"founder":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pocketmind-ai.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pocketmind-ai.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Local vs Cloud AI for Security Teams","item":"https://pocketmind-ai.github.io/blog/local-vs-cloud-ai-for-security-teams/"}]},{"@type":"BlogPosting","headline":"Local vs Cloud AI for Security Teams","description":"Pick local, hybrid, or cloud AI by data class before security text goes to a model.","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":1375,"keywords":"llm, security, data","articleSection":"practice","url":"https://pocketmind-ai.github.io/blog/local-vs-cloud-ai-for-security-teams/","mainEntityOfPage":"https://pocketmind-ai.github.io/blog/local-vs-cloud-ai-for-security-teams/","image":"https://pocketmind-ai.github.io/assets/og/local-vs-cloud-ai-for-security-teams.png","author":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"},"publisher":{"@id":"https://pocketmind-ai.github.io/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does local mode keep the prompt on the PC?","acceptedAnswer":{"@type":"Answer","text":"Local mode means the model runs on your Windows PC, and the local model server is bound to 127.0.0.1. Secrets still do not belong in the prompt. The PC still needs disk encryption and a locked session."}},{"@type":"Question","name":"What if the text is not classified yet?","acceptedAnswer":{"@type":"Answer","text":"Use local mode until someone classifies it. Hybrid means a cloud model is available. Availability is not a classification."}},{"@type":"Question","name":"Can the firm redact after the answer arrives?","acceptedAnswer":{"@type":"Answer","text":"Redact before you send. Replacing a name after the reply does not change what already left the machine."}},{"@type":"Question","name":"Does hybrid choose the path?","acceptedAnswer":{"@type":"Answer","text":"You choose the path from the card. If a matter title is pasted while a cloud model is selected, the matter title leaves. The app does not apply the table for you. PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on LinkedIn or X. Last reviewed: 13 December 2026."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/mark-160.png" srcset="/assets/mark-160.png 160w, /assets/mark-320.png 320w" sizes="36px" width="36" height="36" alt="">
+        <span>PocketMind</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul><li><a href="/features/">Features</a></li><li><a href="/security/">Security</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/about/">About</a></li></ul>
+      </nav>
+      <a class="button header-cta" href="https://www.linkedin.com/company/135146995/">15-minute demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>Local vs Cloud AI for Security Teams</li></ol></nav>
+      <h1>Local vs Cloud AI for Security Teams</h1>
+      <p class="meta-row">
+        <span>By <a rel="author" href="/about/">Muhammad Nouman Shakeel</a></span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <span>7 min read</span>
+      </p>
+      <ul class="tags"><li><a class="tag" href="/blog/tag/llm/">llm</a></li><li><a class="tag" href="/blog/tag/security/">security</a></li><li><a class="tag" href="/blog/tag/data/">data</a></li></ul>
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol><li><a href="#which-data-class-is-the-question-actually-about">Which data class is the question actually about?</a></li><li><a href="#when-can-the-text-go-to-a-cloud-model">When can the text go to a cloud model?</a></li><li><a href="#when-should-the-model-run-on-the-pc">When should the model run on the PC?</a></li><li><a href="#what-does-hybrid-mode-decide-and-what-does-it-leave-to-you">What does hybrid mode decide, and what does it leave to you?</a></li><li><a href="#faq">FAQ</a><ol><li><a href="#does-local-mode-keep-the-prompt-on-the-pc">Does local mode keep the prompt on the PC?</a></li><li><a href="#what-if-the-text-is-not-classified-yet">What if the text is not classified yet?</a></li><li><a href="#can-the-firm-redact-after-the-answer-arrives">Can the firm redact after the answer arrives?</a></li><li><a href="#does-hybrid-choose-the-path">Does hybrid choose the path?</a></li></ol></li></ol></nav>
+    <article class="prose">
+      <p class="short-answer"><strong>Short answer:</strong> Choose the model location from the data class in the prompt, not from a general preference for &quot;local&quot; or &quot;cloud.&quot; Public technique questions can go to a cloud model. Matter names, host names, and privileged text stay on a machine you control. Hybrid, which is PocketMind&#39;s default, makes both available, so the class decision is still yours on each question.</p>
+<p><em>By Muhammad Nouman Shakeel, a BSAI student at NUST SEECS in Pakistan, building PocketMind. I am a student, not a SOC analyst. I am not a lawyer. This is a sorting habit for prompts, not legal advice for a firm.</em></p>
+<h2 id="which-data-class-is-the-question-actually-about">Which data class is the question actually about?</h2>
+<p>Sort the text you are about to send before you sort the products. A small law firm with two people covering IT can live with four classes. The class is about the text in this prompt, not about the seriousness of the case.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th scope="col">Class</th>
+<th scope="col">What is in the prompt</th>
+<th scope="col">A workable location</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Public technique</td>
+<td>A general question, with no firm names, no host names, no matter titles</td>
+<td>A cloud model is a reasonable place</td>
+</tr>
+<tr>
+<td>Redacted excerpt</td>
+<td>Log or document text with names and addresses replaced by placeholders</td>
+<td>Cloud only after the firm has agreed that this redacted form may leave</td>
+</tr>
+<tr>
+<td>Identifiers</td>
+<td>Staff names, party names, matter titles, internal host names, ticket narratives</td>
+<td>On the firm&#39;s PC, in local mode</td>
+</tr>
+<tr>
+<td>Secrets and privileged content</td>
+<td>Passwords, tokens, privileged legal content, anything the firm would not put in email</td>
+<td>Do not put it in a prompt at all</td>
+</tr>
+</tbody></table></div>
+<p>The mistake is to classify the project and then reuse that classification for every question. &quot;We are working on a matter&quot; does not make a question about a public attack technique into privileged text. It also does not make a pasted host name into a public technique question. Look at the characters in the box.</p>
+<p>Write the class on the ticket when you keep the answer. &quot;Class: public technique. Cloud. No firm data in the prompt.&quot; Two people can keep the table on a card next to the machine. The card is the rule. A mode menu is useful after the card has been read.</p>
+<h2 id="when-can-the-text-go-to-a-cloud-model">When can the text go to a cloud model?</h2>
+<p>When the prompt contains nothing the firm would regret seeing in another company&#39;s systems. Public technique questions are the clean case. &quot;What does a pass-the-ticket pattern look like, in general?&quot; has no party name and no host. A cloud model is a reasonable place to ask it. You still read that provider&#39;s terms, because &quot;reasonable&quot; is not a retention period.</p>
+<p>Redacted excerpts are the conditional case. The firm agrees, in writing, which placeholders are enough, and which matters are excluded even after redaction. A matter under a protective order may be excluded even when the names are gone, because the facts are still recognizable. That agreement is the firm&#39;s, and someone at the firm has to own it. I am not supplying it.</p>
+<p>Consumer chat products and business products often follow different terms. Those differences are easy to blur on a busy afternoon. <a href="/blog/using-chatgpt-for-soc-analysis/">Using ChatGPT for SOC analysis</a> separates consumer, business, and API defaults using OpenAI&#39;s own pages. <a href="/blog/paste-security-logs-into-claude/">Pasting security logs into Claude</a> does the same split for Anthropic. Use those when the cloud model you picked is one of those products. The broader paste checklist is in <a href="/blog/is-it-safe-to-use-llms-on-security-logs/">is it safe to use LLMs on security logs</a>.</p>
+<p>A cloud model that has already received the text cannot be unsorted later. Redact first, then send. Replacing a name after the reply arrives does not change what left the machine.</p>
+<h2 id="when-should-the-model-run-on-the-pc">When should the model run on the PC?</h2>
+<p>When the prompt contains identifiers or anything that sits next to a matter. Party names, the name of a custodian, an internal host name from the firm&#39;s domain, a ticket that quotes an email subject: those stay on the PC. Run the model there, in local mode, or leave the model out of that question.</p>
+<p>Local mode, in the product I am building, means the model runs on your Windows PC. The local model server is bound to 127.0.0.1. That is a statement about where the process listens. It is not a statement that the PC is safe. The firm still owes the machine disk encryption, a locked session, and an account model that does not share one Windows login among the whole office. The local database notes, including SQLCipher and a key protected by Windows TPM or DPAPI, are on the <a href="/security/#s-1">security page</a>.</p>
+<p>A self-hosted model is also not a license term. People conflate &quot;we run the weights&quot; with &quot;the license says the vendor cannot see this.&quot; Those are different sentences. The Llama 4 license and acceptable-use policy are not a control over your prompt path. That distinction is in <a href="/blog/llama-local-models-for-a-soc/">Llama, local models, and a SOC</a>.</p>
+<p>Secrets and privileged content stay out of the prompt even on the PC. A local model still stores a conversation somewhere if the app stores conversations. If the text should not be in a ticket, it should not be in a chat box. Refer to the secret by location: &quot;the key is in the firm&#39;s vault, item named X.&quot; Ask the question without the secret&#39;s value.</p>
+<h2 id="what-does-hybrid-mode-decide-and-what-does-it-leave-to-you">What does hybrid mode decide, and what does it leave to you?</h2>
+<p>Hybrid means both a local model and a cloud model are available. In PocketMind, hybrid is the default. Availability is not a routing policy. Text sent to the cloud model leaves the machine. Text handled by the local model stays on the path you configured for that PC. Which question takes which path is the data-class decision from the table.</p>
+<p>PocketMind is an early-access hybrid AI SOC assistant for small teams, and it is a Windows desktop app. The three modes — local, hybrid, and cloud — are described on the <a href="/features/#modes">modes section of the features page</a>. Cloud mode means a cloud model writes the answers, so the provider&#39;s terms apply to what you send. There is no public pricing. The app does not have SOC 2 or HIPAA certification. A firm contract that requires a named certification is not met by this app. The data-class table still applies to whatever tool the firm does use.</p>
+<p>Hybrid does not review the prompt and refuse the wrong class. If you paste a matter title while a cloud model is selected, the matter title leaves. The mode menu is a switch you set. The card next to the machine is the rule for how you set it.</p>
+<p>A practical pairing for the firm:</p>
+<ul>
+<li>Public technique questions, cloud mode, prompt read back once to confirm it is empty of names.</li>
+<li>Questions about the firm&#39;s own playbooks where the playbook text includes internal host names, local mode.</li>
+<li>Anything you have not classified, local mode, until someone classifies it.</li>
+<li>Secrets, neither mode. Leave them out of the prompt.</li>
+</ul>
+<p>Hybrid as the default means both paths are available before you have classified the prompt. Set the mode from the card, then paste. The card is the decision.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="does-local-mode-keep-the-prompt-on-the-pc">Does local mode keep the prompt on the PC?</h3>
+<p>Local mode means the model runs on your Windows PC, and the local model server is bound to 127.0.0.1. Secrets still do not belong in the prompt. The PC still needs disk encryption and a locked session.</p>
+<h3 id="what-if-the-text-is-not-classified-yet">What if the text is not classified yet?</h3>
+<p>Use local mode until someone classifies it. Hybrid means a cloud model is available. Availability is not a classification.</p>
+<h3 id="can-the-firm-redact-after-the-answer-arrives">Can the firm redact after the answer arrives?</h3>
+<p>Redact before you send. Replacing a name after the reply does not change what already left the machine.</p>
+<h3 id="does-hybrid-choose-the-path">Does hybrid choose the path?</h3>
+<p>You choose the path from the card. If a matter title is pasted while a cloud model is selected, the matter title leaves. The app does not apply the table for you.</p>
+<p>PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on <a href="https://www.linkedin.com/company/135146995/">LinkedIn</a> or <a href="https://x.com/noumanshakeil">X</a>.</p>
+<p><em>Last reviewed: 13 December 2026.</em></p>
+
+      <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul><li><a href="/blog/prompt-injection-in-security-logs/">Prompt Injection in Security Logs</a></li><li><a href="/blog/paste-security-logs-into-deepseek/">Is It Safe to Paste Security Logs into DeepSeek?</a></li><li><a href="/blog/perplexity-for-threat-intelligence/">Perplexity for Threat Intelligence, Not for Your Logs</a></li></ul>
+  </aside>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>PocketMind</h2>
+        <p>An early-access hybrid AI SOC assistant for small security teams. Windows desktop app. Hybrid mode is the default.</p>
+        <p>Early access, DM to try. No public pricing. No SOC 2 or HIPAA certification.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>From the blog</h2>
+        <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-shift-handover/">SOC Shift Handover: The First Five Minutes</a></li><li><a href="/blog/">All articles</a></li></ul>
+        <h2>Find us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/135146995/">LinkedIn</a></li>
+          <li><a href="https://x.com/noumanshakeil">X</a></li>
+          <li><a href="https://www.youtube.com/@PocketMindHybridAI">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/noumanshakeel.bsky.social">Bluesky</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="colophon">Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan. Type set in Schibsted Grotesk. This site stores nothing and uses no analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

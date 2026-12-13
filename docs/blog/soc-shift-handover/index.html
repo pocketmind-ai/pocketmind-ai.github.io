@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOC Shift Handover: The First Five Minutes</title>
+  <meta name="description" content="What the next SOC shift needs in five minutes, with a handover note a small team can copy.">
+  <link rel="canonical" href="https://pocketmind-ai.github.io/blog/soc-shift-handover/">
+  <link rel="alternate" hreflang="en" href="https://pocketmind-ai.github.io/blog/soc-shift-handover/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="PocketMind">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="SOC Shift Handover: The First Five Minutes">
+  <meta property="og:description" content="What the next SOC shift needs in five minutes, with a handover note a small team can copy.">
+  <meta property="og:url" content="https://pocketmind-ai.github.io/blog/soc-shift-handover/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://pocketmind-ai.github.io/assets/og/soc-shift-handover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketMind mark on a light background. Article: SOC Shift Handover: The First Five Minutes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SOC Shift Handover: The First Five Minutes">
+  <meta name="twitter:description" content="What the next SOC shift needs in five minutes, with a handover note a small team can copy.">
+  <meta name="twitter:image" content="https://pocketmind-ai.github.io/assets/og/soc-shift-handover.png">
+  <meta name="twitter:image:alt" content="PocketMind mark on a light background. Article: SOC Shift Handover: The First Five Minutes">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.707dbd26.css">
+  <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="https://pocketmind-ai.github.io/feed.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pocketmind-ai.github.io/#org","name":"PocketMind","url":"https://pocketmind-ai.github.io/","logo":{"@type":"ImageObject","url":"https://pocketmind-ai.github.io/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.linkedin.com/company/135146995/","https://x.com/noumanshakeil","https://www.youtube.com/@PocketMindHybridAI","https://bsky.app/profile/noumanshakeel.bsky.social"],"founder":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pocketmind-ai.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pocketmind-ai.github.io/blog/"},{"@type":"ListItem","position":3,"name":"SOC Shift Handover: The First Five Minutes","item":"https://pocketmind-ai.github.io/blog/soc-shift-handover/"}]},{"@type":"BlogPosting","headline":"SOC Shift Handover: The First Five Minutes","description":"What the next SOC shift needs in five minutes, with a handover note a small team can copy.","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":1451,"keywords":"soc, productivity, practice","articleSection":"practice","url":"https://pocketmind-ai.github.io/blog/soc-shift-handover/","mainEntityOfPage":"https://pocketmind-ai.github.io/blog/soc-shift-handover/","image":"https://pocketmind-ai.github.io/assets/og/soc-shift-handover.png","author":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"},"publisher":{"@id":"https://pocketmind-ai.github.io/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where should the note live?","acceptedAnswer":{"@type":"Answer","text":"In the same ticket system as the cases, as a comment on a standing handover ticket or as the top comment on the most urgent open ticket, with links to the others. Pick one place. Chat can announce that the note exists."}},{"@type":"Question","name":"What if the incoming person is late?","acceptedAnswer":{"@type":"Answer","text":"The note still gets written at the end of the outgoing shift. Lateness changes when it is read. It does not change the due time on the next action. If a due time will pass while nobody is present, the outgoing person either completes the action, with the approver, or writes that it will pass unattended."}},{"@type":"Question","name":"How detailed should \"already changed\" be?","acceptedAnswer":{"@type":"Answer","text":"One line per change: what, which system, who approved, whether it is still in effect. The timeline can hold the longer history. The handover holds the warning not to undo it."}},{"@type":"Question","name":"Can an assistant write the handover?","acceptedAnswer":{"@type":"Answer","text":"It can draft from the tickets and the logs you give it. The outgoing person checks the next action, the due time, and the \"already changed\" lines before the note is the note. Those three are decisions. A draft that invents a due time is worse than a late template. PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on LinkedIn or X. Last reviewed: 13 December 2026."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/mark-160.png" srcset="/assets/mark-160.png 160w, /assets/mark-320.png 320w" sizes="36px" width="36" height="36" alt="">
+        <span>PocketMind</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul><li><a href="/features/">Features</a></li><li><a href="/security/">Security</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/about/">About</a></li></ul>
+      </nav>
+      <a class="button header-cta" href="https://www.linkedin.com/company/135146995/">15-minute demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>SOC Shift Handover: The First Five Minutes</li></ol></nav>
+      <h1>SOC Shift Handover: The First Five Minutes</h1>
+      <p class="meta-row">
+        <span>By <a rel="author" href="/about/">Muhammad Nouman Shakeel</a></span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <span>7 min read</span>
+      </p>
+      <ul class="tags"><li><a class="tag" href="/blog/tag/soc/">soc</a></li><li><a class="tag" href="/blog/tag/productivity/">productivity</a></li><li><a class="tag" href="/blog/tag/practice/">practice</a></li></ul>
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol><li><a href="#what-does-the-next-person-need-in-the-first-five-minutes">What does the next person need in the first five minutes?</a></li><li><a href="#what-does-a-handover-note-look-like-when-the-shift-was-busy">What does a handover note look like when the shift was busy?</a></li><li><a href="#what-do-you-leave-out-of-the-note-on-purpose">What do you leave out of the note on purpose?</a></li><li><a href="#how-do-you-hand-over-a-quiet-shift-without-inventing-work">How do you hand over a quiet shift without inventing work?</a></li><li><a href="#faq">FAQ</a><ol><li><a href="#where-should-the-note-live">Where should the note live?</a></li><li><a href="#what-if-the-incoming-person-is-late">What if the incoming person is late?</a></li><li><a href="#how-detailed-should-already-changed-be">How detailed should &quot;already changed&quot; be?</a></li><li><a href="#can-an-assistant-write-the-handover">Can an assistant write the handover?</a></li></ol></li></ol></nav>
+    <article class="prose">
+      <p class="short-answer"><strong>Short answer:</strong> The next person needs the open tickets, the owner of each, the next action and its time, and anything already changed on a system. They need that in the first five minutes, in one note, in the same place every day. A story of the shift can wait. The open decisions cannot.</p>
+<p><em>By Muhammad Nouman Shakeel, a BSAI student at NUST SEECS in Pakistan, building PocketMind. I am a student, not a SOC analyst. The note below is a template for a small game studio. The names are roles I made up so the fields have something to sit on.</em></p>
+<h2 id="what-does-the-next-person-need-in-the-first-five-minutes">What does the next person need in the first five minutes?</h2>
+<p>They need to know what can still hurt the studio before they finish their coffee, and what they must not undo.</p>
+<p>Five items, in this order:</p>
+<ol>
+<li>Open tickets, each with an owner after the handover. &quot;Owner: incoming&quot; is a real owner. &quot;Someone should look&quot; is not.</li>
+<li>The next action on each open ticket, and the clock time it is due. A next action without a time slides into the next shift as well.</li>
+<li>Changes already made: accounts disabled, machines isolated, rules turned off for the day. The incoming person must not &quot;clean up&quot; a change they did not know about.</li>
+<li>What is quiet on purpose. Closed items the outgoing person expects the next person to leave closed, with the reason in one line.</li>
+<li>Who is reachable. The producer, the build engineer, the person who can approve a disable if the due time passes.</li>
+</ol>
+<p>If a full incident timeline exists, the note links to it. The note does not retell it. How that timeline keeps observed times separate from guesses is in <a href="/blog/security-incident-timeline/">how to write a security incident timeline</a>. The handover carries decisions. The timeline carries history.</p>
+<p>Five minutes is literal. If the incoming person cannot find these five items in five minutes, the note is too long, in the wrong channel, or both. Chat scroll is the wrong channel. A ticket comment, or a single daily note linked from the queue, is the channel. The studio picks one and stops using the other for decisions.</p>
+<h2 id="what-does-a-handover-note-look-like-when-the-shift-was-busy">What does a handover note look like when the shift was busy?</h2>
+<p>Copy this shape. The studio in the example has a day shift and an evening shift, two people total, and a build server that publishers can reach.</p>
+<pre><code>Handover: 13 Dec 2026, day shift to evening shift
+Outgoing: day. Incoming owner of anything still open: evening.
+
+OPEN
+- Ticket 441. Host build-02. Account ci-publisher.
+  Observed: 07:12, login from the studio VPN pool. Source: VPN console.
+  Waiting on: the producer, to say whether a publisher push was scheduled.
+  Next action: if the producer has not confirmed by 17:00, disable ci-publisher.
+  Who may approve that disable: the build engineer, phone on the contact card.
+  Already changed: nothing. The account is still active.
+
+LEAVE CLOSED
+- Ticket 438. Artist VPN from a trip the producer already confirmed.
+  Closed as a benign true positive. Reopen only if a new host appears.
+
+IN PROGRESS ELSEWHERE
+- No isolates. No accounts disabled. No detection rules turned off today.
+
+REACHABLE
+- Producer until 18:00. Build engineer all evening.
+</code></pre>
+<p>The incoming person reads OPEN first and touches ticket 441 before they read the studio chat. LEAVE CLOSED is there so they do not spend the first hour re-investigating a trip that was already confirmed. IN PROGRESS ELSEWHERE is there so they do not reverse a disable that is not in this example today, and so they notice on a future day when it is not empty. REACHABLE is there so the 17:00 action has a person attached.</p>
+<p>Pair &quot;observed&quot; with a source. If you have no source, the line is a question, not a fact. The timeline article is the long version of that rule. Type &quot;already changed: nothing&quot; when it is true. An empty section gets misunderstood. One next action per ticket. The evening person needs 17:00, not a paragraph about how hectic the day felt.</p>
+<p>A manager update is a different script, and it refuses to invent impact. That script is in <a href="/blog/brief-a-manager-during-an-incident/">how to brief a manager during an incident</a>. Do not load speculation into the handover to cover a boss.</p>
+<h2 id="what-do-you-leave-out-of-the-note-on-purpose">What do you leave out of the note on purpose?</h2>
+<p>Leave out anything that will tempt the next person to treat a guess as a task.</p>
+<ul>
+<li>Theories about who &quot;must have&quot; shared the publisher password. If you did not observe it, it is not a next action.</li>
+<li>A ranked essay on every alert that fired and was closed as noise. Point at the queue&#39;s saved view if they want volume. The vocabulary for those closures is in <a href="/blog/what-is-a-false-positive-in-a-soc/">what a false positive is in a SOC</a>, and it does not need to be re-argued at handover.</li>
+<li>Jokes and frustration from chat. They feel like context. They read like conclusions.</li>
+<li>Copies of raw logs. Link the search or attach the export. A handover that pastes a thousand lines hides the 17:00.</li>
+<li>Promises the outgoing person cannot keep. &quot;I&#39;ll stay online&quot; belongs in REACHABLE with an end time, or it does not belong.</li>
+</ul>
+<p>Leave a second version out of chat. One line is enough: &quot;Handover is on ticket 441.&quot; Two versions diverge, and the incoming person will follow the worse one.</p>
+<p>PocketMind can sit beside this, not inside it. It is an early-access Windows desktop app. You can upload logs and get a report per file plus a combined report, and you might attach that report to the ticket. The handover still has to name the owner and the next action in the note itself. A report does not know that the producer has until 17:00. What the report includes is on the <a href="/features/#logs">features page</a>.</p>
+<h2 id="how-do-you-hand-over-a-quiet-shift-without-inventing-work">How do you hand over a quiet shift without inventing work?</h2>
+<p>You hand over the same five headings, with OPEN empty and the emptiness written down.</p>
+<pre><code>Handover: 14 Dec 2026, evening shift to day shift
+OPEN
+- None.
+
+LEAVE CLOSED
+- 441 disabled at 17:06 after no producer confirmation. Build engineer approved.
+  Account is still disabled. Day shift talks to the producer before enabling.
+
+IN PROGRESS ELSEWHERE
+- ci-publisher disabled. Nothing isolated.
+
+REACHABLE
+- Build engineer from 09:00.
+</code></pre>
+<p>A quiet shift is not a missing note. A missing note looks the same as a lost note. The incoming person cannot tell &quot;nothing happened&quot; from &quot;the handover was forgotten,&quot; and they will spend the five minutes reconstructing your shift from chat. The empty OPEN section is the reconstruction, already done.</p>
+<p>If you watched something and decided not to ticket it, say so in one line under LEAVE CLOSED or under a WATCHED heading: what you saw, the source, and why you left it. &quot;Watched a failed login on the art share at 21:10, single failure, no ticket&quot; gives the next person a thread if the same account fails again. Silence about it forces them to discover it as if it were new.</p>
+<p>Write the note before the outgoing person stands up. The five minutes belong to the incoming person, so the writing belongs at the end of the outgoing shift. Keep the headings. Fill the lines.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="where-should-the-note-live">Where should the note live?</h3>
+<p>In the same ticket system as the cases, as a comment on a standing handover ticket or as the top comment on the most urgent open ticket, with links to the others. Pick one place. Chat can announce that the note exists.</p>
+<h3 id="what-if-the-incoming-person-is-late">What if the incoming person is late?</h3>
+<p>The note still gets written at the end of the outgoing shift. Lateness changes when it is read. It does not change the due time on the next action. If a due time will pass while nobody is present, the outgoing person either completes the action, with the approver, or writes that it will pass unattended.</p>
+<h3 id="how-detailed-should-already-changed-be">How detailed should &quot;already changed&quot; be?</h3>
+<p>One line per change: what, which system, who approved, whether it is still in effect. The timeline can hold the longer history. The handover holds the warning not to undo it.</p>
+<h3 id="can-an-assistant-write-the-handover">Can an assistant write the handover?</h3>
+<p>It can draft from the tickets and the logs you give it. The outgoing person checks the next action, the due time, and the &quot;already changed&quot; lines before the note is the note. Those three are decisions. A draft that invents a due time is worse than a late template.</p>
+<p>PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on <a href="https://www.linkedin.com/company/135146995/">LinkedIn</a> or <a href="https://x.com/noumanshakeil">X</a>.</p>
+<p><em>Last reviewed: 13 December 2026.</em></p>
+
+      <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li></ul>
+  </aside>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>PocketMind</h2>
+        <p>An early-access hybrid AI SOC assistant for small security teams. Windows desktop app. Hybrid mode is the default.</p>
+        <p>Early access, DM to try. No public pricing. No SOC 2 or HIPAA certification.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>From the blog</h2>
+        <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-shift-handover/">SOC Shift Handover: The First Five Minutes</a></li><li><a href="/blog/">All articles</a></li></ul>
+        <h2>Find us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/135146995/">LinkedIn</a></li>
+          <li><a href="https://x.com/noumanshakeil">X</a></li>
+          <li><a href="https://www.youtube.com/@PocketMindHybridAI">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/noumanshakeel.bsky.social">Bluesky</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="colophon">Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan. Type set in Schibsted Grotesk. This site stores nothing and uses no analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

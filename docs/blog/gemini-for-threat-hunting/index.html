@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini for Threat Hunting Without Pasting Internal Logs (2026)</title>
+  <meta name="description" content="Threat-hunting questions for Gemini Apps that stay on public techniques, plus retention rules and how that differs from Gemini in Google SecOps.">
+  <link rel="canonical" href="https://pocketmind-ai.github.io/blog/gemini-for-threat-hunting/">
+  <link rel="alternate" hreflang="en" href="https://pocketmind-ai.github.io/blog/gemini-for-threat-hunting/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="PocketMind">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Gemini for Threat Hunting Without Pasting Internal Logs (2026)">
+  <meta property="og:description" content="Threat-hunting questions for Gemini Apps that stay on public techniques, plus retention rules and how that differs from Gemini in Google SecOps.">
+  <meta property="og:url" content="https://pocketmind-ai.github.io/blog/gemini-for-threat-hunting/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://pocketmind-ai.github.io/assets/og/gemini-for-threat-hunting.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketMind mark on a light background. Article: Gemini for Threat Hunting Without Pasting Internal Logs (2026)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gemini for Threat Hunting Without Pasting Internal Logs (2026)">
+  <meta name="twitter:description" content="Threat-hunting questions for Gemini Apps that stay on public techniques, plus retention rules and how that differs from Gemini in Google SecOps.">
+  <meta name="twitter:image" content="https://pocketmind-ai.github.io/assets/og/gemini-for-threat-hunting.png">
+  <meta name="twitter:image:alt" content="PocketMind mark on a light background. Article: Gemini for Threat Hunting Without Pasting Internal Logs (2026)">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.707dbd26.css">
+  <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="https://pocketmind-ai.github.io/feed.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pocketmind-ai.github.io/#org","name":"PocketMind","url":"https://pocketmind-ai.github.io/","logo":{"@type":"ImageObject","url":"https://pocketmind-ai.github.io/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.linkedin.com/company/135146995/","https://x.com/noumanshakeil","https://www.youtube.com/@PocketMindHybridAI","https://bsky.app/profile/noumanshakeel.bsky.social"],"founder":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pocketmind-ai.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pocketmind-ai.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Gemini for Threat Hunting Without Pasting Internal Logs (2026)","item":"https://pocketmind-ai.github.io/blog/gemini-for-threat-hunting/"}]},{"@type":"BlogPosting","headline":"Gemini for Threat Hunting Without Pasting Internal Logs (2026)","description":"Threat-hunting questions for Gemini Apps that stay on public techniques, plus retention rules and how that differs from Gemini in Google SecOps.","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":1411,"keywords":"llm, security, data","articleSection":"data-handling","url":"https://pocketmind-ai.github.io/blog/gemini-for-threat-hunting/","mainEntityOfPage":"https://pocketmind-ai.github.io/blog/gemini-for-threat-hunting/","image":"https://pocketmind-ai.github.io/assets/og/gemini-for-threat-hunting.png","author":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"},"publisher":{"@id":"https://pocketmind-ai.github.io/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are Gemini Apps and Gemini in Google SecOps the same feature?","acceptedAnswer":{"@type":"Answer","text":"The Privacy Hub describes Gemini Apps. The Security Operations page describes Gemini inside that platform, listed under Enterprise and Enterprise Plus on the feature split I read, and absent from the Standard list I read."}},{"@type":"Question","name":"What is the default history period?","acceptedAnswer":{"@type":"Answer","text":"Auto-delete defaults to 18 months. The settings named on the Privacy Hub are 3 months, 36 months, or indefinite, along with that default."}},{"@type":"Question","name":"Do human-reviewed chats follow a history deletion?","acceptedAnswer":{"@type":"Answer","text":"The Privacy Hub says human-reviewed chats can be kept up to 3 years and are not deleted with history."}},{"@type":"Question","name":"If history is off, is the chat unsaved?","acceptedAnswer":{"@type":"Answer","text":"Future chats may still be saved for about 2 months for response and protection purposes, including human review. Training can be turned off separately. Temporary chats are not used to train models."}},{"@type":"Question","name":"Can these hunting prompts include a city’s log file if the file is small?","acceptedAnswer":{"@type":"Answer","text":"The prompts in this article are built so they do not need internal logs. A log file belongs in the system contracted to hold it. Small does not change the Privacy Hub’s retention sentences. PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on LinkedIn or X. Last reviewed: 13 December 2026. The Privacy Hub and the SecOps pricing page are the sources. Read both before a hunt prompt includes anything that is not already public."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/mark-160.png" srcset="/assets/mark-160.png 160w, /assets/mark-320.png 320w" sizes="36px" width="36" height="36" alt="">
+        <span>PocketMind</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul><li><a href="/features/">Features</a></li><li><a href="/security/">Security</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/about/">About</a></li></ul>
+      </nav>
+      <a class="button header-cta" href="https://www.linkedin.com/company/135146995/">15-minute demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>Gemini for Threat Hunting Without Pasting Internal Logs (2026)</li></ol></nav>
+      <h1>Gemini for Threat Hunting Without Pasting Internal Logs (2026)</h1>
+      <p class="meta-row">
+        <span>By <a rel="author" href="/about/">Muhammad Nouman Shakeel</a></span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <span>7 min read</span>
+      </p>
+      <ul class="tags"><li><a class="tag" href="/blog/tag/llm/">llm</a></li><li><a class="tag" href="/blog/tag/security/">security</a></li><li><a class="tag" href="/blog/tag/data/">data</a></li></ul>
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol><li><a href="#which-hunting-questions-can-stay-on-public-write-ups">Which hunting questions can stay on public write-ups?</a></li><li><a href="#what-would-make-the-same-session-the-wrong-place-for-the-hunt">What would make the same session the wrong place for the hunt?</a></li><li><a href="#how-long-can-gemini-apps-keep-a-chat">How long can Gemini Apps keep a chat?</a></li><li><a href="#what-remains-if-training-is-off-or-if-history-is-off">What remains if training is off, or if history is off?</a></li><li><a href="#how-is-gemini-inside-google-secops-a-different-product">How is Gemini inside Google SecOps a different product?</a></li><li><a href="#what-does-the-hunter-do-with-the-answer-after-the-chat-closes">What does the hunter do with the answer after the chat closes?</a></li><li><a href="#faq">FAQ</a><ol><li><a href="#are-gemini-apps-and-gemini-in-google-secops-the-same-feature">Are Gemini Apps and Gemini in Google SecOps the same feature?</a></li><li><a href="#what-is-the-default-history-period">What is the default history period?</a></li><li><a href="#do-human-reviewed-chats-follow-a-history-deletion">Do human-reviewed chats follow a history deletion?</a></li><li><a href="#if-history-is-off-is-the-chat-unsaved">If history is off, is the chat unsaved?</a></li><li><a href="#can-these-hunting-prompts-include-a-city-s-log-file-if-the-file-is-small">Can these hunting prompts include a city’s log file if the file is small?</a></li></ol></li></ol></nav>
+    <article class="prose">
+      <p class="short-answer"><strong>Short answer:</strong> Gemini Apps can help a hunter turn public technique descriptions into questions the hunter will answer on city systems. The prompts below do not need internal logs. Gemini Apps privacy is a different document from Gemini inside Google Security Operations: default history auto-delete is 18 months, human-reviewed chats can be kept up to 3 years, and turning history or training off does not erase every later use the Privacy Hub describes. As of Dec 2026, keep those products apart.</p>
+<p><em>By Muhammad Nouman Shakeel, a BSAI student at NUST SEECS in Pakistan, building PocketMind. I am not a SOC analyst and I have no affiliation with Google. I am not a lawyer. The hunting prompts here are questions about public technique knowledge. They are not a request to upload a city’s logs.</em></p>
+<h2 id="which-hunting-questions-can-stay-on-public-write-ups">Which hunting questions can stay on public write-ups?</h2>
+<p>Questions that ask for observables, blanks, and local checks, with no host names and no log lines in the prompt. A city IT team hunting after a public advisory can ask Gemini Apps things like these.</p>
+<ul>
+<li>“Using only public descriptions of this technique, list the observable types a hunter would look for, and leave host names, accounts, and addresses as blanks I will fill on our own systems.”</li>
+<li>“Turn the public remediation steps in this advisory into questions I should answer from an asset list I will not paste here.”</li>
+<li>“At a high level, what is the difference between hunting for a new scheduled task and hunting for a new service, and what would I verify locally for each, without any internal names?”</li>
+</ul>
+<p>Those three are the shape I would allow in Gemini Apps. The hunter pastes the public advisory text if the advisory is already public, or names the technique in ordinary language. The hunter does not paste the city’s firewall export, the directory of staff accounts, or a ticket that names a school, a water plant, or a police workstation. City IT in this note is an illustration. I do not work for a city, and I am not reporting an incident.</p>
+<p>The point of the answer is a list the hunter runs at home in the city’s own tools. If Gemini Apps returns a confident story about a host the hunter never named, throw that story out. The prompt asked for blanks.</p>
+<h2 id="what-would-make-the-same-session-the-wrong-place-for-the-hunt">What would make the same session the wrong place for the hunt?</h2>
+<p>Any prompt that needs the city’s internal records to be true. “Which of our VPN users touched this file server last night” requires logs. “Is 10.1.8.20 ours” requires an inventory. “Summarize this alert export” is the export. Those questions belong in the system that already holds the telemetry, or in a product contracted for that telemetry. They do not become Gemini Apps questions because the wording is polite.</p>
+<p>A narrower note about pasting a log line into Gemini Apps, including history and human review, is <a href="/blog/paste-security-logs-into-gemini/">paste security logs into Gemini</a>. Read that before anyone “just tries one line.” This article is the set of hunts that can be asked without the line.</p>
+<h2 id="how-long-can-gemini-apps-keep-a-chat">How long can Gemini Apps keep a chat?</h2>
+<p>Signed-in Gemini Apps default to auto-delete at 18 months. You can set 3 months, 36 months, or indefinite. Human-reviewed chats can be kept up to 3 years, and they are not deleted when you delete history. As of Dec 2026, those periods are on Google’s <a href="https://support.google.com/gemini/answer/13594961?hl=en">Gemini Apps Privacy Hub</a>. A city hunter who deletes the chat after the advisory is processed has not, on this page, deleted a copy a human reviewer kept. The 3-year figure is the one to tell the privacy officer, next to the 18-month default, because they answer different questions.</p>
+<p>Temporary chats are not used to train models. That is a separate switch from history length. Use it when the hunter wants the public-technique question excluded from training under the Privacy Hub’s temporary-chat sentence. It does not move the session into Google SecOps.</p>
+<h2 id="what-remains-if-training-is-off-or-if-history-is-off">What remains if training is off, or if history is off?</h2>
+<p>Google can still use the chats to respond and to protect Google, its users, and the public, including through human reviewers. You can turn off the use of chat content to train generative models. The Privacy Hub says that choice does not stop the response and protection uses, and those uses can include human reviewers. If history is off, future chats may still be saved for about 2 months for those purposes.</p>
+<p>For city IT, the settings page is not a switch that makes an internal log appropriate to paste. Turning training off, turning history off, and using a temporary chat each change a specific use the Privacy Hub names. None of them is described as “this chat never leaves the browser.” The hunter’s protection is the prompt that never contained the internal log.</p>
+<h2 id="how-is-gemini-inside-google-secops-a-different-product">How is Gemini inside Google SecOps a different product?</h2>
+<p>It is the Gemini listed on Google Security Operations, not the Gemini Apps chat the Privacy Hub describes. As of Dec 2026, <a href="https://cloud.google.com/security/products/security-operations">Google Security Operations</a> describes a cloud-native SIEM, SOAR, and threat intelligence platform. Gemini there covers natural language search, investigative chat, case summaries, recommended response, and help creating detections and playbooks. On the pricing description I read, Gemini in security operations is listed under Enterprise, and therefore under Enterprise Plus. It is not in the Standard feature list I read. Packages are priced on ingestion, the page says contact sales, and price numbers are not listed. The platform is not limited to Google Cloud workloads. Custom detections can use YARA-L.</p>
+<p>A city with Gemini Apps, and without Security Operations Enterprise, is in the Apps product. One year of telemetry retention is part of the SecOps pricing description, and Standard lists 12 months of hot retention. Those figures belong to Security Operations. Gemini Apps retention is the Privacy Hub schedule above. Alternatives when SecOps is the wrong package are in <a href="/blog/google-secops-gemini-alternatives-small-teams/">Google SecOps Gemini alternatives</a>. A capacity comparison with Microsoft’s assistant is in <a href="/blog/google-secops-gemini-vs-security-copilot/">Google SecOps Gemini vs Security Copilot</a>.</p>
+<h2 id="what-does-the-hunter-do-with-the-answer-after-the-chat-closes">What does the hunter do with the answer after the chat closes?</h2>
+<p>The hunter runs the blanks against city systems and writes the result in the city’s ticket, with the time and the query the city’s own tools executed. The Gemini Apps paragraph can sit underneath as a draft of questions, labeled as a draft. It should not replace the ticket. If the city also keeps a folder of hunt procedures and wants to ask questions against that folder later, PocketMind is an early-access hybrid AI SOC assistant for small teams, a Windows desktop app. Answers can come from policies, playbooks, and response procedures, with citations. Modes are local, hybrid, and cloud, with hybrid as the default. There is no public pricing. It does not have SOC 2 or HIPAA certification. That knowledge-base behavior is on the <a href="/features/#knowledge">features page</a>. It is not Gemini Apps and it is not Google SecOps.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="are-gemini-apps-and-gemini-in-google-secops-the-same-feature">Are Gemini Apps and Gemini in Google SecOps the same feature?</h3>
+<p>The Privacy Hub describes Gemini Apps. The Security Operations page describes Gemini inside that platform, listed under Enterprise and Enterprise Plus on the feature split I read, and absent from the Standard list I read.</p>
+<h3 id="what-is-the-default-history-period">What is the default history period?</h3>
+<p>Auto-delete defaults to 18 months. The settings named on the Privacy Hub are 3 months, 36 months, or indefinite, along with that default.</p>
+<h3 id="do-human-reviewed-chats-follow-a-history-deletion">Do human-reviewed chats follow a history deletion?</h3>
+<p>The Privacy Hub says human-reviewed chats can be kept up to 3 years and are not deleted with history.</p>
+<h3 id="if-history-is-off-is-the-chat-unsaved">If history is off, is the chat unsaved?</h3>
+<p>Future chats may still be saved for about 2 months for response and protection purposes, including human review. Training can be turned off separately. Temporary chats are not used to train models.</p>
+<h3 id="can-these-hunting-prompts-include-a-city-s-log-file-if-the-file-is-small">Can these hunting prompts include a city’s log file if the file is small?</h3>
+<p>The prompts in this article are built so they do not need internal logs. A log file belongs in the system contracted to hold it. Small does not change the Privacy Hub’s retention sentences.</p>
+<p>PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on <a href="https://www.linkedin.com/company/135146995/">LinkedIn</a> or <a href="https://x.com/noumanshakeil">X</a>.</p>
+<p><em>Last reviewed: 13 December 2026. The Privacy Hub and the SecOps pricing page are the sources. Read both before a hunt prompt includes anything that is not already public.</em></p>
+
+      <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul><li><a href="/blog/llama-local-models-for-a-soc/">Llama Local Models for a SOC: What the License Does Not Control</a></li><li><a href="/blog/paste-security-logs-into-microsoft-copilot/">Is It Safe to Paste Security Logs into Microsoft Copilot?</a></li><li><a href="/blog/paste-security-logs-into-claude/">Is It Safe to Paste Security Logs into Claude?</a></li></ul>
+  </aside>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>PocketMind</h2>
+        <p>An early-access hybrid AI SOC assistant for small security teams. Windows desktop app. Hybrid mode is the default.</p>
+        <p>Early access, DM to try. No public pricing. No SOC 2 or HIPAA certification.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>From the blog</h2>
+        <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-shift-handover/">SOC Shift Handover: The First Five Minutes</a></li><li><a href="/blog/">All articles</a></li></ul>
+        <h2>Find us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/135146995/">LinkedIn</a></li>
+          <li><a href="https://x.com/noumanshakeil">X</a></li>
+          <li><a href="https://www.youtube.com/@PocketMindHybridAI">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/noumanshakeel.bsky.social">Bluesky</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="colophon">Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan. Type set in Schibsted Grotesk. This site stores nothing and uses no analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

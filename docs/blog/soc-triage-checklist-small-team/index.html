@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A SOC Triage Checklist for a Small Team</title>
+  <meta name="description" content="A per-alert triage checklist for a small team. The alert-fatigue program lives in a separate article.">
+  <link rel="canonical" href="https://pocketmind-ai.github.io/blog/soc-triage-checklist-small-team/">
+  <link rel="alternate" hreflang="en" href="https://pocketmind-ai.github.io/blog/soc-triage-checklist-small-team/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="PocketMind">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="A SOC Triage Checklist for a Small Team">
+  <meta property="og:description" content="A per-alert triage checklist for a small team. The alert-fatigue program lives in a separate article.">
+  <meta property="og:url" content="https://pocketmind-ai.github.io/blog/soc-triage-checklist-small-team/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://pocketmind-ai.github.io/assets/og/soc-triage-checklist-small-team.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketMind mark on a light background. Article: A SOC Triage Checklist for a Small Team">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A SOC Triage Checklist for a Small Team">
+  <meta name="twitter:description" content="A per-alert triage checklist for a small team. The alert-fatigue program lives in a separate article.">
+  <meta name="twitter:image" content="https://pocketmind-ai.github.io/assets/og/soc-triage-checklist-small-team.png">
+  <meta name="twitter:image:alt" content="PocketMind mark on a light background. Article: A SOC Triage Checklist for a Small Team">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.707dbd26.css">
+  <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="https://pocketmind-ai.github.io/feed.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pocketmind-ai.github.io/#org","name":"PocketMind","url":"https://pocketmind-ai.github.io/","logo":{"@type":"ImageObject","url":"https://pocketmind-ai.github.io/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.linkedin.com/company/135146995/","https://x.com/noumanshakeil","https://www.youtube.com/@PocketMindHybridAI","https://bsky.app/profile/noumanshakeel.bsky.social"],"founder":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pocketmind-ai.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pocketmind-ai.github.io/blog/"},{"@type":"ListItem","position":3,"name":"A SOC Triage Checklist for a Small Team","item":"https://pocketmind-ai.github.io/blog/soc-triage-checklist-small-team/"}]},{"@type":"BlogPosting","headline":"A SOC Triage Checklist for a Small Team","description":"A per-alert triage checklist for a small team. The alert-fatigue program lives in a separate article.","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":1341,"keywords":"soc, cybersecurity, practice","articleSection":"practice","url":"https://pocketmind-ai.github.io/blog/soc-triage-checklist-small-team/","mainEntityOfPage":"https://pocketmind-ai.github.io/blog/soc-triage-checklist-small-team/","image":"https://pocketmind-ai.github.io/assets/og/soc-triage-checklist-small-team.png","author":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"},"publisher":{"@id":"https://pocketmind-ai.github.io/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this checklist the same as an alert-fatigue plan?","acceptedAnswer":{"@type":"Answer","text":"No. This card is the first pass on one alert. The fatigue article is the separate program for reducing how many alerts need that pass. Use the card now. Use the program when you can change the rules."}},{"@type":"Question","name":"What if I only have thirty seconds?","acceptedAnswer":{"@type":"Answer","text":"Write the asset, the account, the source, and either \"escalate\" or \"look again\" with a time. A close needs the reason. If you cannot write the reason, you are not in a thirty-second close. You are in an escalation."}},{"@type":"Question","name":"Can I skip the checklist for alerts I have seen before?","acceptedAnswer":{"@type":"Answer","text":"You can link the earlier ticket if that ticket has the same asset, rule, and a written reason that still applies. The link is the checklist, shortened. A memory of yesterday is not a link."}},{"@type":"Question","name":"Who disables the account?","acceptedAnswer":{"@type":"Answer","text":"The person the hospital already named, under the rule it already wrote. If that name is missing, escalate the question. A triage card does not invent a new authority to cut off a clinician."}},{"@type":"Question","name":"Should I paste the alert into a chat to finish faster?","acceptedAnswer":{"@type":"Answer","text":"Not with \u003cclinician-id and not into a personal account. The card is fast because the fields are few, not because a model has them. If a tool is allowed, it still does not replace the six lines in the ticket. PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on LinkedIn or X. Last reviewed: 13 December 2026."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/mark-160.png" srcset="/assets/mark-160.png 160w, /assets/mark-320.png 320w" sizes="36px" width="36" height="36" alt="">
+        <span>PocketMind</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul><li><a href="/features/">Features</a></li><li><a href="/security/">Security</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/about/">About</a></li></ul>
+      </nav>
+      <a class="button header-cta" href="https://www.linkedin.com/company/135146995/">15-minute demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>A SOC Triage Checklist for a Small Team</li></ol></nav>
+      <h1>A SOC Triage Checklist for a Small Team</h1>
+      <p class="meta-row">
+        <span>By <a rel="author" href="/about/">Muhammad Nouman Shakeel</a></span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <span>7 min read</span>
+      </p>
+      <ul class="tags"><li><a class="tag" href="/blog/tag/soc/">soc</a></li><li><a class="tag" href="/blog/tag/cybersecurity/">cybersecurity</a></li><li><a class="tag" href="/blog/tag/practice/">practice</a></li></ul>
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol><li><a href="#what-is-in-front-of-you-when-the-checklist-starts">What is in front of you when the checklist starts?</a></li><li><a href="#what-do-you-record-before-you-decide">What do you record before you decide?</a></li><li><a href="#what-is-a-close-and-what-is-an-escalation">What is a close, and what is an escalation?</a></li><li><a href="#how-is-this-different-from-an-alert-fatigue-program">How is this different from an alert-fatigue program?</a></li><li><a href="#what-if-the-hospital-needs-a-certified-vendor">What if the hospital needs a certified vendor?</a></li><li><a href="#faq">FAQ</a><ol><li><a href="#is-this-checklist-the-same-as-an-alert-fatigue-plan">Is this checklist the same as an alert-fatigue plan?</a></li><li><a href="#what-if-i-only-have-thirty-seconds">What if I only have thirty seconds?</a></li><li><a href="#can-i-skip-the-checklist-for-alerts-i-have-seen-before">Can I skip the checklist for alerts I have seen before?</a></li><li><a href="#who-disables-the-account">Who disables the account?</a></li><li><a href="#should-i-paste-the-alert-into-a-chat-to-finish-faster">Should I paste the alert into a chat to finish faster?</a></li></ol></li></ol></nav>
+    <article class="prose">
+      <p class="short-answer"><strong>Short answer:</strong> Triage is the first pass on the single alert in front of you. A small team needs a card they can finish before the next page arrives: clocks, asset, the rule&#39;s claim, two fields you opened, whether you have seen this pair today, a decision, and a reason. That card is not a program for shrinking the queue over a month. The program lives in a separate article. This one stays on one alert, using a community hospital&#39;s IT desk as the example.</p>
+<p><em>By Muhammad Nouman Shakeel, a BSAI student at NUST SEECS in Pakistan, building PocketMind. I am a student, not a SOC analyst, and I am not a clinician. The alert below is hypothetical. It is not a patient record, and it is not a claim about any hospital&#39;s tools.</em></p>
+<h2 id="what-is-in-front-of-you-when-the-checklist-starts">What is in front of you when the checklist starts?</h2>
+<p>Two people cover IT for a community hospital. One of them has the queue for the morning. The screen shows one alert, and the pager is already moving.</p>
+<blockquote>
+<p>07:41 local. Rule: repeated failed logons. Asset: <code>vpn-gateway</code>. Account: <code>&lt;clinician-id&gt;</code>. Count: 12 failures, then no success in this alert. Source: <code>&lt;external-address&gt;</code>.</p>
+</blockquote>
+<p>The checklist starts when that box is the only box you are allowed to think about. You do not retune the rule in this pass. You do not open a project to replace the VPN. You do not paste <code>&lt;clinician-id&gt;</code> into a personal chat to see what a model says. You fill the card. Then you either close, set a time to look again, or escalate.</p>
+<p>Patient charts are not in this alert. If a later click would open a chart, stop and use the hospital&#39;s access process. This card is about the VPN event. A community hospital that must use a certified vendor for systems that hold health data should keep that requirement. I come back to it at the end, because an assistant does not erase it.</p>
+<h2 id="what-do-you-record-before-you-decide">What do you record before you decide?</h2>
+<p>Write these on the ticket, in this order. If a line is unknown, write &quot;unknown.&quot; Do not leave it blank. Blank looks like you forgot. &quot;Unknown&quot; looks like you looked.</p>
+<ol>
+<li><strong>Alert time and event time.</strong> 07:41 is when the rule fired. The failures may have started earlier. Copy the earliest and latest failure times from the alert if it shows them. If it shows only 07:41, write &quot;event times not in the alert.&quot; <a href="/blog/soc-shift-handover/">Shift handover</a> is easier when those two clocks are separate.</li>
+<li><strong>Asset and why it matters.</strong> <code>vpn-gateway</code> is how clinicians reach internal systems. Say that in one line. A failed logon on a guest kiosk would get a different sentence. The sentence is the hospital&#39;s context, which the rule does not know.</li>
+<li><strong>The rule&#39;s claim, copied.</strong> &quot;Repeated failed logons&quot; is the claim. Do not upgrade it to &quot;password spraying&quot; in this box. Upgrades go in the conclusion, after evidence, and only if you mean them.</li>
+<li><strong>Two fields you opened.</strong> For this alert, a fair pair is the account name and the source address, each copied. If you cannot name two fields, the first pass has not started. Opening the alert title is not opening a field.</li>
+<li><strong>Seen today.</strong> Have you already closed this account, or this source, against this rule since midnight? If yes, link that ticket. Twelve failures might be the same phone on a bad password, already noted at 06:10. Linking is the work. A new essay is not.</li>
+<li><strong>What you did not open.</strong> One line. &quot;Did not open the clinician&#39;s mailbox. Did not pull a full authentication report.&quot; That line stops the next person from assuming you did.</li>
+</ol>
+<p>The card is done when those six lines exist. Feeling informed without the source address written down is how two people duplicate the same alert.</p>
+<h2 id="what-is-a-close-and-what-is-an-escalation">What is a close, and what is an escalation?</h2>
+<p>Pick one of three outcomes. Write the word at the top of the note so the other person can scan.</p>
+<p><strong>Close.</strong> You can point at a reason the hospital already accepts. Example: the source is the clinician&#39;s known home range, the pattern matches a documented bad password, and a success from that source exists just outside this alert. Without that success event, you do not have this close. Use the words in <a href="/blog/what-is-a-false-positive-in-a-soc/">what a false positive is in a SOC</a> on purpose. A real failed logon can still be benign.</p>
+<p><strong>Look again.</strong> Set a clock and a name. &quot;If no success and no further failures by 09:00, escalate.&quot; An open ticket with no time is a close you were afraid to write.</p>
+<p><strong>Escalate.</strong> The source is unfamiliar, or you cannot explain the count on the VPN. Name the on-call lead or the identity owner, and include the six lines. Do not demand that <code>&lt;clinician-id&gt;</code> be disabled unless the hospital&#39;s rule already says who may do that. If the card does not name that person, escalate the question.</p>
+<p>Pick a number of minutes your two people can keep, write it on the card, and stop the first pass when it rings. The outcome is close, look again, or escalate.</p>
+<h2 id="how-is-this-different-from-an-alert-fatigue-program">How is this different from an alert-fatigue program?</h2>
+<p><a href="/blog/how-to-reduce-soc-alert-fatigue/">How to reduce SOC alert fatigue</a> is the separate program for the queue over weeks. This card does not repeat it. Do not retune &quot;repeated failed logons&quot; while the 07:41 alert is open. Write &quot;rule felt noisy&quot; for the lead to read later. If a one-page note already says how this hospital treats VPN failures, the close quotes it. If not, add &quot;need a VPN-failure page&quot; to that later list. Writing the page is <a href="/blog/how-to-write-an-incident-response-playbook/">how to write an incident response playbook</a>. A link to an earlier ticket counts only if that ticket has the six lines.</p>
+<h2 id="what-if-the-hospital-needs-a-certified-vendor">What if the hospital needs a certified vendor?</h2>
+<p>Many hospitals require a vendor with a named certification before that vendor may hold health data. PocketMind does not have SOC 2 or HIPAA certification. If the hospital&#39;s rule is a certified vendor, PocketMind is not that vendor. The checklist in this article does not depend on it. The <a href="/security/#s-8">security page</a> states the certification gap in one place so a buyer does not have to infer it.</p>
+<p>An assistant still does not close the alert. The six lines stay in the ticket system. Health-record text does not go into a prompt. I am not describing a hospital deployment, and there is no public pricing.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-this-checklist-the-same-as-an-alert-fatigue-plan">Is this checklist the same as an alert-fatigue plan?</h3>
+<p>No. This card is the first pass on one alert. The fatigue article is the separate program for reducing how many alerts need that pass. Use the card now. Use the program when you can change the rules.</p>
+<h3 id="what-if-i-only-have-thirty-seconds">What if I only have thirty seconds?</h3>
+<p>Write the asset, the account, the source, and either &quot;escalate&quot; or &quot;look again&quot; with a time. A close needs the reason. If you cannot write the reason, you are not in a thirty-second close. You are in an escalation.</p>
+<h3 id="can-i-skip-the-checklist-for-alerts-i-have-seen-before">Can I skip the checklist for alerts I have seen before?</h3>
+<p>You can link the earlier ticket if that ticket has the same asset, rule, and a written reason that still applies. The link is the checklist, shortened. A memory of yesterday is not a link.</p>
+<h3 id="who-disables-the-account">Who disables the account?</h3>
+<p>The person the hospital already named, under the rule it already wrote. If that name is missing, escalate the question. A triage card does not invent a new authority to cut off a clinician.</p>
+<h3 id="should-i-paste-the-alert-into-a-chat-to-finish-faster">Should I paste the alert into a chat to finish faster?</h3>
+<p>Not with <code>&lt;clinician-id&gt;</code> and not into a personal account. The card is fast because the fields are few, not because a model has them. If a tool is allowed, it still does not replace the six lines in the ticket.</p>
+<p>PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on <a href="https://www.linkedin.com/company/135146995/">LinkedIn</a> or <a href="https://x.com/noumanshakeil">X</a>.</p>
+<p><em>Last reviewed: 13 December 2026.</em></p>
+
+      <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul><li><a href="/blog/how-to-write-an-incident-response-playbook/">How to Write an Incident Response Playbook a Small Team Will Open</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-tools-for-a-small-team/">SOC Tools for a 1-3 Person Team</a></li></ul>
+  </aside>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>PocketMind</h2>
+        <p>An early-access hybrid AI SOC assistant for small security teams. Windows desktop app. Hybrid mode is the default.</p>
+        <p>Early access, DM to try. No public pricing. No SOC 2 or HIPAA certification.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>From the blog</h2>
+        <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-shift-handover/">SOC Shift Handover: The First Five Minutes</a></li><li><a href="/blog/">All articles</a></li></ul>
+        <h2>Find us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/135146995/">LinkedIn</a></li>
+          <li><a href="https://x.com/noumanshakeil">X</a></li>
+          <li><a href="https://www.youtube.com/@PocketMindHybridAI">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/noumanshakeel.bsky.social">Bluesky</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="colophon">Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan. Type set in Schibsted Grotesk. This site stores nothing and uses no analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

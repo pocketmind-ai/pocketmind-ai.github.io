@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is It Safe to Paste Security Logs into Gemini?</title>
+  <meta name="description" content="Gemini Apps history defaults to 18 months, human review can last 3 years, and SecOps is a different product.">
+  <link rel="canonical" href="https://pocketmind-ai.github.io/blog/paste-security-logs-into-gemini/">
+  <link rel="alternate" hreflang="en" href="https://pocketmind-ai.github.io/blog/paste-security-logs-into-gemini/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="PocketMind">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Is It Safe to Paste Security Logs into Gemini?">
+  <meta property="og:description" content="Gemini Apps history defaults to 18 months, human review can last 3 years, and SecOps is a different product.">
+  <meta property="og:url" content="https://pocketmind-ai.github.io/blog/paste-security-logs-into-gemini/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://pocketmind-ai.github.io/assets/og/paste-security-logs-into-gemini.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketMind mark on a light background. Article: Is It Safe to Paste Security Logs into Gemini?">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Is It Safe to Paste Security Logs into Gemini?">
+  <meta name="twitter:description" content="Gemini Apps history defaults to 18 months, human review can last 3 years, and SecOps is a different product.">
+  <meta name="twitter:image" content="https://pocketmind-ai.github.io/assets/og/paste-security-logs-into-gemini.png">
+  <meta name="twitter:image:alt" content="PocketMind mark on a light background. Article: Is It Safe to Paste Security Logs into Gemini?">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.707dbd26.css">
+  <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="https://pocketmind-ai.github.io/feed.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pocketmind-ai.github.io/#org","name":"PocketMind","url":"https://pocketmind-ai.github.io/","logo":{"@type":"ImageObject","url":"https://pocketmind-ai.github.io/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.linkedin.com/company/135146995/","https://x.com/noumanshakeil","https://www.youtube.com/@PocketMindHybridAI","https://bsky.app/profile/noumanshakeel.bsky.social"],"founder":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pocketmind-ai.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pocketmind-ai.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Is It Safe to Paste Security Logs into Gemini?","item":"https://pocketmind-ai.github.io/blog/paste-security-logs-into-gemini/"}]},{"@type":"BlogPosting","headline":"Is It Safe to Paste Security Logs into Gemini?","description":"Gemini Apps history defaults to 18 months, human review can last 3 years, and SecOps is a different product.","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":1176,"keywords":"llm, security, data","articleSection":"data-handling","url":"https://pocketmind-ai.github.io/blog/paste-security-logs-into-gemini/","mainEntityOfPage":"https://pocketmind-ai.github.io/blog/paste-security-logs-into-gemini/","image":"https://pocketmind-ai.github.io/assets/og/paste-security-logs-into-gemini.png","author":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"},"publisher":{"@id":"https://pocketmind-ai.github.io/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Gemini in Google Security Operations the same as Gemini Apps?","acceptedAnswer":{"@type":"Answer","text":"They are different products. Gemini Apps history and human-review rules come from the Privacy Hub. SecOps is a SIEM and SOAR product with its own Gemini features and its own retention description. Do not quote one product's clock for the other."}},{"@type":"Question","name":"What is the default history period in Gemini Apps?","acceptedAnswer":{"@type":"Answer","text":"Eighteen months, as of Dec 2026 on the Privacy Hub. You can set 3 months, 36 months, or indefinite. That default is auto-delete of history, not the human-review keep."}},{"@type":"Question","name":"If I delete history, is a human-reviewed chat gone?","acceptedAnswer":{"@type":"Answer","text":"The Privacy Hub says human-reviewed chats can be kept up to 3 years and are not deleted with history. Deleting history addresses the history copy."}},{"@type":"Question","name":"Does turning off training stop all use of the chat?","acceptedAnswer":{"@type":"Answer","text":"It turns off use of chat content to train generative models. Google still uses chats to respond and to protect Google, users, and the public, including human reviewers. If history is off, future chats may still be saved about 2 months for those purposes."}},{"@type":"Question","name":"Are temporary chats used to train models?","acceptedAnswer":{"@type":"Answer","text":"The Privacy Hub says they are not used to train models. I am not claiming a broader exemption than that sentence. PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on LinkedIn or X. Last reviewed: 13 December 2026. The Privacy Hub and the SecOps product page are the sources."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/mark-160.png" srcset="/assets/mark-160.png 160w, /assets/mark-320.png 320w" sizes="36px" width="36" height="36" alt="">
+        <span>PocketMind</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul><li><a href="/features/">Features</a></li><li><a href="/security/">Security</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/about/">About</a></li></ul>
+      </nav>
+      <a class="button header-cta" href="https://www.linkedin.com/company/135146995/">15-minute demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>Is It Safe to Paste Security Logs into Gemini?</li></ol></nav>
+      <h1>Is It Safe to Paste Security Logs into Gemini?</h1>
+      <p class="meta-row">
+        <span>By <a rel="author" href="/about/">Muhammad Nouman Shakeel</a></span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <span>6 min read</span>
+      </p>
+      <ul class="tags"><li><a class="tag" href="/blog/tag/llm/">llm</a></li><li><a class="tag" href="/blog/tag/security/">security</a></li><li><a class="tag" href="/blog/tag/data/">data</a></li></ul>
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol><li><a href="#which-gemini-product-is-the-browser-tab">Which Gemini product is the browser tab?</a></li><li><a href="#what-does-an-18-month-history-default-mean-for-a-school-log-line">What does an 18-month history default mean for a school log line?</a></li><li><a href="#how-long-can-a-human-reviewed-chat-be-kept">How long can a human-reviewed chat be kept?</a></li><li><a href="#what-does-turning-off-training-leave-in-place">What does turning off training leave in place?</a></li><li><a href="#what-are-temporary-chats-for">What are temporary chats for?</a></li><li><a href="#why-is-google-security-operations-a-different-decision">Why is Google Security Operations a different decision?</a></li><li><a href="#faq">FAQ</a><ol><li><a href="#is-gemini-in-google-security-operations-the-same-as-gemini-apps">Is Gemini in Google Security Operations the same as Gemini Apps?</a></li><li><a href="#what-is-the-default-history-period-in-gemini-apps">What is the default history period in Gemini Apps?</a></li><li><a href="#if-i-delete-history-is-a-human-reviewed-chat-gone">If I delete history, is a human-reviewed chat gone?</a></li><li><a href="#does-turning-off-training-stop-all-use-of-the-chat">Does turning off training stop all use of the chat?</a></li><li><a href="#are-temporary-chats-used-to-train-models">Are temporary chats used to train models?</a></li></ol></li></ol></nav>
+    <article class="prose">
+      <p class="short-answer"><strong>Short answer:</strong> It depends which Gemini you opened. Gemini Apps, the signed-in chat, is a consumer-style assistant with its own history rules. As of Dec 2026 the Privacy Hub says history auto-deletes at 18 months by default, human-reviewed chats can be kept up to 3 years and are not removed when you delete history, and you can turn off training on chat content without turning off use for responses and safety, including human reviewers. Google Security Operations is a different product. Pasting a school log into Gemini Apps is not the same act as sending telemetry to SecOps.</p>
+<p><em>By Muhammad Nouman Shakeel, a BSAI student at NUST SEECS in Pakistan, building PocketMind. I am a student, not a SOC analyst, and I am not a lawyer. Gemini Apps facts are from Google&#39;s Privacy Hub, and SecOps facts are from Google&#39;s product pages, as of Dec 2026. I have no affiliation with Google. The log line is hypothetical.</em></p>
+<h2 id="which-gemini-product-is-the-browser-tab">Which Gemini product is the browser tab?</h2>
+<p>A school-district technician is on a personal Google account between classes. A lab machine blocked a DNS lookup. They paste this line into the Gemini chat they use for lesson plans:</p>
+<blockquote>
+<p>2026-10-14T13:02:44Z host=<code>lab-pc-14</code> account=<code>&lt;student-account&gt;</code> action=<code>dns-deny</code> query=<code>blocked.example</code> src=<code>&lt;lab-subnet&gt;</code></p>
+</blockquote>
+<p>The tab is Gemini Apps. The <a href="https://support.google.com/gemini/answer/13594961?hl=en">Gemini Apps Privacy Hub</a> is the document for that tab, for signed-in users, as of Dec 2026. Google Security Operations is a cloud security product with its own Gemini features. The district in this example is not being described as a SecOps customer. The technician did not open a SIEM. They opened a chat.</p>
+<p><code>lab-pc-14</code>, <code>&lt;student-account&gt;</code>, <code>blocked.example</code>, and <code>&lt;lab-subnet&gt;</code> become chat content if the paste goes through. Public hunting questions are a different use, in <a href="/blog/gemini-for-threat-hunting/">Gemini for threat hunting</a>. SecOps packages are in <a href="/blog/google-secops-gemini-alternatives-small-teams/">Google SecOps Gemini alternatives</a>. Another vendor&#39;s single line is in <a href="/blog/paste-security-logs-into-claude/">pasting logs into Claude</a>.</p>
+<h2 id="what-does-an-18-month-history-default-mean-for-a-school-log-line">What does an 18-month history default mean for a school log line?</h2>
+<p>The Privacy Hub says Gemini Apps history auto-deletes after 18 months by default. You can change that to 3 months, 36 months, or indefinite.</p>
+<p>Unless they delete the chat or had already picked another period, the line can remain until that auto-delete. Eighteen months is longer than a school year, and a personal Google account is not the district&#39;s tenant. If they never open settings, assume 18 months. Auto-delete is only the history clock. Human review and history-off have their own, below. The controls apply to the account that holds the history.</p>
+<h2 id="how-long-can-a-human-reviewed-chat-be-kept">How long can a human-reviewed chat be kept?</h2>
+<p>The Privacy Hub says chats that are reviewed by humans can be kept for up to 3 years. Those chats are not deleted when you delete history.</p>
+<p>I am not saying this DNS line will be selected. If it is, the keep is up to 3 years and it survives history deletion. &quot;We deleted it&quot; needs a follow-up: deleted from history, or also outside the human-review keep. <code>&lt;student-account&gt;</code> next to <code>lab-pc-14</code> is a weak thing to leave on a three-year clock. I am not giving legal advice on student-data rules. The clock is long enough that &quot;it was only a deny&quot; is a weak reason to paste.</p>
+<h2 id="what-does-turning-off-training-leave-in-place">What does turning off training leave in place?</h2>
+<p>You can turn off the use of Gemini Apps chat content to train generative models. The Privacy Hub says that even after you do, Google still uses chats to respond to you and to protect Google, its users, and the public. That use includes human reviewers.</p>
+<p>The training toggle is one control. Response, protection, and human review remain. If history is off, future chats may still be saved for about 2 months for those purposes. That is shorter than 18 months and shorter than 3 years, and it is still a copy of a student-linked line. Settings do not change what <code>&lt;student-account&gt;</code> is.</p>
+<h2 id="what-are-temporary-chats-for">What are temporary chats for?</h2>
+<p>The Privacy Hub says temporary chats are not used to train models.</p>
+<p>I am not claiming temporary chats skip respond-and-protect use or human review. Those exemptions are not in the sentence I have. A temporary chat is still a transmission of <code>lab-pc-14</code> and <code>&lt;student-account&gt;</code>. If the district has said no, ask what a DNS deny means in general, with no host and no student token. A temporary chat does not turn Gemini Apps into Security Operations.</p>
+<h2 id="why-is-google-security-operations-a-different-decision">Why is Google Security Operations a different decision?</h2>
+<p><a href="https://cloud.google.com/security/products/security-operations">Google Security Operations</a> is a cloud-native SIEM, SOAR, and threat-intel product. Google describes Gemini there for natural-language search, investigative chat, case summaries, recommended response, and help creating detections and playbooks. Pricing on that product is tied to ingestion, and the pricing description I read includes one year of telemetry retention. Package names on the page include Standard, Enterprise, and Enterprise Plus. Gemini in security operations is listed under Enterprise, and therefore Enterprise Plus, not in the Standard feature list I read.</p>
+<p>The one-year telemetry figure is a SecOps pricing description. It is not the 18-month Apps default and not the 3-year human-review keep. Pasting <code>lab-pc-14</code> into Gemini Apps starts an Apps chat. Buying SecOps later would be a different contract. Read the provider&#39;s terms for the product you actually use, which is also the reminder on the <a href="/security/#s-9">security page</a>.</p>
+<p>PocketMind is not Gemini and not SecOps. It is an early-access Windows desktop assistant. Modes are local, hybrid, and cloud, with hybrid as the default. It has no SOC 2 or HIPAA certification. There is no public pricing. A school should not describe it as a student-data platform.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-gemini-in-google-security-operations-the-same-as-gemini-apps">Is Gemini in Google Security Operations the same as Gemini Apps?</h3>
+<p>They are different products. Gemini Apps history and human-review rules come from the Privacy Hub. SecOps is a SIEM and SOAR product with its own Gemini features and its own retention description. Do not quote one product&#39;s clock for the other.</p>
+<h3 id="what-is-the-default-history-period-in-gemini-apps">What is the default history period in Gemini Apps?</h3>
+<p>Eighteen months, as of Dec 2026 on the Privacy Hub. You can set 3 months, 36 months, or indefinite. That default is auto-delete of history, not the human-review keep.</p>
+<h3 id="if-i-delete-history-is-a-human-reviewed-chat-gone">If I delete history, is a human-reviewed chat gone?</h3>
+<p>The Privacy Hub says human-reviewed chats can be kept up to 3 years and are not deleted with history. Deleting history addresses the history copy.</p>
+<h3 id="does-turning-off-training-stop-all-use-of-the-chat">Does turning off training stop all use of the chat?</h3>
+<p>It turns off use of chat content to train generative models. Google still uses chats to respond and to protect Google, users, and the public, including human reviewers. If history is off, future chats may still be saved about 2 months for those purposes.</p>
+<h3 id="are-temporary-chats-used-to-train-models">Are temporary chats used to train models?</h3>
+<p>The Privacy Hub says they are not used to train models. I am not claiming a broader exemption than that sentence.</p>
+<p>PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on <a href="https://www.linkedin.com/company/135146995/">LinkedIn</a> or <a href="https://x.com/noumanshakeil">X</a>.</p>
+<p><em>Last reviewed: 13 December 2026. The Privacy Hub and the SecOps product page are the sources.</em></p>
+
+      <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul><li><a href="/blog/paste-security-logs-into-deepseek/">Is It Safe to Paste Security Logs into DeepSeek?</a></li><li><a href="/blog/gemini-for-threat-hunting/">Gemini for Threat Hunting Without Pasting Internal Logs (2026)</a></li><li><a href="/blog/claude-for-security-log-analysis/">Claude for Security Log Analysis and Anthropic's Terms (2026)</a></li></ul>
+  </aside>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>PocketMind</h2>
+        <p>An early-access hybrid AI SOC assistant for small security teams. Windows desktop app. Hybrid mode is the default.</p>
+        <p>Early access, DM to try. No public pricing. No SOC 2 or HIPAA certification.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>From the blog</h2>
+        <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-shift-handover/">SOC Shift Handover: The First Five Minutes</a></li><li><a href="/blog/">All articles</a></li></ul>
+        <h2>Find us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/135146995/">LinkedIn</a></li>
+          <li><a href="https://x.com/noumanshakeil">X</a></li>
+          <li><a href="https://www.youtube.com/@PocketMindHybridAI">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/noumanshakeel.bsky.social">Bluesky</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="colophon">Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan. Type set in Schibsted Grotesk. This site stores nothing and uses no analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

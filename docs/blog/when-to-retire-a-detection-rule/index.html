@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When to Retire a Detection Rule</title>
+  <meta name="description" content="Write a decision before you turn a detection rule off, including what you will miss.">
+  <link rel="canonical" href="https://pocketmind-ai.github.io/blog/when-to-retire-a-detection-rule/">
+  <link rel="alternate" hreflang="en" href="https://pocketmind-ai.github.io/blog/when-to-retire-a-detection-rule/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="PocketMind">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="When to Retire a Detection Rule">
+  <meta property="og:description" content="Write a decision before you turn a detection rule off, including what you will miss.">
+  <meta property="og:url" content="https://pocketmind-ai.github.io/blog/when-to-retire-a-detection-rule/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://pocketmind-ai.github.io/assets/og/when-to-retire-a-detection-rule.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketMind mark on a light background. Article: When to Retire a Detection Rule">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="When to Retire a Detection Rule">
+  <meta name="twitter:description" content="Write a decision before you turn a detection rule off, including what you will miss.">
+  <meta name="twitter:image" content="https://pocketmind-ai.github.io/assets/og/when-to-retire-a-detection-rule.png">
+  <meta name="twitter:image:alt" content="PocketMind mark on a light background. Article: When to Retire a Detection Rule">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.707dbd26.css">
+  <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="https://pocketmind-ai.github.io/feed.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pocketmind-ai.github.io/#org","name":"PocketMind","url":"https://pocketmind-ai.github.io/","logo":{"@type":"ImageObject","url":"https://pocketmind-ai.github.io/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.linkedin.com/company/135146995/","https://x.com/noumanshakeil","https://www.youtube.com/@PocketMindHybridAI","https://bsky.app/profile/noumanshakeel.bsky.social"],"founder":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pocketmind-ai.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pocketmind-ai.github.io/blog/"},{"@type":"ListItem","position":3,"name":"When to Retire a Detection Rule","item":"https://pocketmind-ai.github.io/blog/when-to-retire-a-detection-rule/"}]},{"@type":"BlogPosting","headline":"When to Retire a Detection Rule","description":"Write a decision before you turn a detection rule off, including what you will miss.","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":1487,"keywords":"soc, cybersecurity, practice","articleSection":"practice","url":"https://pocketmind-ai.github.io/blog/when-to-retire-a-detection-rule/","mainEntityOfPage":"https://pocketmind-ai.github.io/blog/when-to-retire-a-detection-rule/","image":"https://pocketmind-ai.github.io/assets/og/when-to-retire-a-detection-rule.png","author":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"},"publisher":{"@id":"https://pocketmind-ai.github.io/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can we turn a rule off for the weekend and decide later?","acceptedAnswer":{"@type":"Answer","text":"You can disable it for a named window if the page says when it returns, and someone is responsible for the return. A weekend disable with no return date is a retirement that did not want to use the word. Write the end time."}},{"@type":"Question","name":"What if the rule is from a vendor content pack?","acceptedAnswer":{"@type":"Answer","text":"You still write the page. Note the pack and version, and note that you departed from the default. After the next pack update, check that your disable survived. Updates are a common way a retired rule returns unnamed."}},{"@type":"Question","name":"Is a high false-positive count enough reason?","acceptedAnswer":{"@type":"Answer","text":"It is a reason to start the fatigue article's tuning work, and a reason to fill the miss field if tuning cannot separate the known-good from the condition you still care about. The count, from your own queue, belongs in the period field. The count is not the decision. The miss is the decision."}},{"@type":"Question","name":"Who can turn it back on?","acceptedAnswer":{"@type":"Answer","text":"The same roles that agreed to turn it off. If the \"turn back on if\" condition has occurred, either on-call person restores it, tells the other, and dates the page. Leave the old tickets in place. They are the queue behind the period field. PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on LinkedIn or X. Last reviewed: 13 December 2026."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/mark-160.png" srcset="/assets/mark-160.png 160w, /assets/mark-320.png 320w" sizes="36px" width="36" height="36" alt="">
+        <span>PocketMind</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul><li><a href="/features/">Features</a></li><li><a href="/security/">Security</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/about/">About</a></li></ul>
+      </nav>
+      <a class="button header-cta" href="https://www.linkedin.com/company/135146995/">15-minute demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>When to Retire a Detection Rule</li></ol></nav>
+      <h1>When to Retire a Detection Rule</h1>
+      <p class="meta-row">
+        <span>By <a rel="author" href="/about/">Muhammad Nouman Shakeel</a></span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <span>7 min read</span>
+      </p>
+      <ul class="tags"><li><a class="tag" href="/blog/tag/soc/">soc</a></li><li><a class="tag" href="/blog/tag/cybersecurity/">cybersecurity</a></li><li><a class="tag" href="/blog/tag/practice/">practice</a></li></ul>
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol><li><a href="#what-do-you-write-before-the-rule-is-turned-off">What do you write before the rule is turned off?</a></li><li><a href="#who-agrees-and-what-are-they-agreeing-to">Who agrees, and what are they agreeing to?</a></li><li><a href="#how-is-retirement-different-from-tuning">How is retirement different from tuning?</a></li><li><a href="#what-do-you-keep-so-the-rule-can-be-turned-back-on">What do you keep so the rule can be turned back on?</a></li><li><a href="#faq">FAQ</a><ol><li><a href="#can-we-turn-a-rule-off-for-the-weekend-and-decide-later">Can we turn a rule off for the weekend and decide later?</a></li><li><a href="#what-if-the-rule-is-from-a-vendor-content-pack">What if the rule is from a vendor content pack?</a></li><li><a href="#is-a-high-false-positive-count-enough-reason">Is a high false-positive count enough reason?</a></li><li><a href="#who-can-turn-it-back-on">Who can turn it back on?</a></li></ol></li></ol></nav>
+    <article class="prose">
+      <p class="short-answer"><strong>Short answer:</strong> Turn a detection rule off only after a short written decision: what the rule was for, why it is being retired, what you will no longer see, who agreed, and what would make you turn it back on. Tuning keeps a rule and changes its conditions. Retirement removes its voice. Those are different papers, and retirement is the one this article is for.</p>
+<p><em>By Muhammad Nouman Shakeel, a BSAI student at NUST SEECS in Pakistan, building PocketMind. I am a student, not a SOC analyst. I am not walking through a tuning program. That program already exists in <a href="/blog/how-to-reduce-soc-alert-fatigue/">how to reduce SOC alert fatigue</a>. This is the page you write when the decision in front of you is to turn the rule off.</em></p>
+<h2 id="what-do-you-write-before-the-rule-is-turned-off">What do you write before the rule is turned off?</h2>
+<p>You write a decision the next hire can read without asking you. A small SaaS company, two engineers who also watch the alerts, can keep it to one screen. Fill it before anyone clicks the control that disables the rule.</p>
+<pre><code>Rule:
+  Name in the console, plus one sentence on what it claims to catch.
+Why retire:
+  One of: the asset is gone, the condition cannot occur, a better rule
+  covers the same condition, or every firing in a named period was the
+  same known-good activity and we are choosing silence.
+What we will miss:
+  The honest version. &quot;We will not see this pattern at all.&quot;
+Period you looked at:
+  Dates, and where the count came from (our queue, not a slide).
+Who agrees:
+  Both names, if two people will be on call.
+Turn back on if:
+  A concrete condition. &quot;If the backup job&#39;s account changes.&quot;
+Date turned off:
+  Filled in when you do it, not before.
+</code></pre>
+<p>The &quot;what we will miss&quot; field is the one people soften. Softening is the failure. If the rule was the only way you would see a new country on an admin login, write that. If you are comfortable missing it because the admin accounts are gone, write that the accounts are gone. A future engineer should be able to disagree with your comfort. They cannot disagree with a blank.</p>
+<p>&quot;The firings we closed were the backup job&quot; needs a period and a source in your own queue. If you did not look, you cannot fill the field. Skipping the look is how a rule dies because it was annoying on a Friday.</p>
+<p>Keep the text of the rule, or an export of its logic, attached to the decision. A name with no logic cannot be turned back on faithfully. You would be recreating from memory, which is a new rule that happens to share a title.</p>
+<h2 id="who-agrees-and-what-are-they-agreeing-to">Who agrees, and what are they agreeing to?</h2>
+<p>Both people who can be woken by this system agree, when the company is that small. They are agreeing to stop receiving this signal, and to accept the miss they just wrote down.</p>
+<p>Agreement is a name and a date on the decision page, not a mood in a meeting. If one person is out, the rule stays on until they have read the &quot;what we will miss&quot; sentence. A rule that only annoys the person who is in the room today may be the rule the other person uses as a backstop. You will not discover that by disabling it while they are on a flight.</p>
+<p>The decision names one rule. A second rule needs a second page. If a content pack supplied the rule, note the pack and version, and note that you departed from its default, so a later update does not turn the rule back on with no story. If the two of you disagree, leave the rule on until the miss field is one both can accept.</p>
+<h2 id="how-is-retirement-different-from-tuning">How is retirement different from tuning?</h2>
+<p>Tuning keeps the rule in service and changes when it speaks. Retirement turns the voice off. If you still want the rule to speak for some hosts, some accounts, or some hours, you are tuning, and the decision page in this article is the wrong tool.</p>
+<p>The fatigue article covers the work of tuning: thresholds, exceptions for known-good systems, and a record of who approved the change. I am pointing at it so this page does not become a second, worse copy. Use it when the backup job should be quiet and a similar job on an unexpected host should still page someone. That is an exception inside a living rule. Write the exception where your console records exceptions, and keep the rule.</p>
+<p>Use retirement when one of these is true:</p>
+<ul>
+<li>The system the rule watches has been removed. A rule about a datacenter you left will only ever see leftovers and parser mistakes.</li>
+<li>Another rule now covers the same condition, and you can say so by naming it. &quot;Covered by&quot; requires the other rule&#39;s name on the page. A hope that &quot;the new platform sees this&quot; is not coverage.</li>
+<li>The condition cannot happen anymore because you removed the protocol, the account type, or the integration. Say what you removed.</li>
+<li>You have decided the signal is not worth the miss, with your eyes open, for a period you named. This is the dangerous one, and it is allowed when the miss field is specific and both names are on the page.</li>
+</ul>
+<p>A string of benign true positives is not automatically a retirement. The rule may be right about the condition and the activity may be allowed. The words for that distinction are in <a href="/blog/what-is-a-false-positive-in-a-soc/">what a false positive is</a>. Retiring a rule because allowed activity looks like the condition will also hide unallowed activity that looks the same. That trade is exactly what the miss field is for. If you cannot write the trade, you are not ready to turn the rule off.</p>
+<p>Volume alone is a reason to tune, using the fatigue article. Come back here when the remaining honest choice is silence.</p>
+<h2 id="what-do-you-keep-so-the-rule-can-be-turned-back-on">What do you keep so the rule can be turned back on?</h2>
+<p>Keep the decision page, the rule text, and a reminder that will actually be seen.</p>
+<p>Put a line in the on-call doc: &quot;Rule X is off. Decision page: link. Turn back on if: the condition you wrote.&quot; A reminder that lives only in the closed ticket will not be found. How a page should look if a model will retrieve it is in <a href="/blog/how-to-write-an-incident-response-playbook/">how to write a playbook</a> and <a href="/blog/playbooks-with-ai-rag-safely/">playbooks with retrieval</a>.</p>
+<p>Once a quarter, the owner reads the &quot;turn back on if&quot; line and asks whether the condition has come true. If it has, turn the rule back on or write a new decision to keep it off, with a new date. A retirement with no re-read is a forgotten hole. The quarterly read is short because the page is short.</p>
+<p>Prefer a disable that leaves the logic in the console. If the only control deletes it, the saved text is the rule, stored with the decision.</p>
+<p>PocketMind does not turn rules off. If the decision page is in your knowledge base, an answer about why rule X is quiet can cite that page, and you still open the page. That behavior is on the <a href="/features/#knowledge">features page</a>. The click that disables the rule remains yours. Add one handover line the same day, so the other shift does not treat the silence as a broken collector.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-we-turn-a-rule-off-for-the-weekend-and-decide-later">Can we turn a rule off for the weekend and decide later?</h3>
+<p>You can disable it for a named window if the page says when it returns, and someone is responsible for the return. A weekend disable with no return date is a retirement that did not want to use the word. Write the end time.</p>
+<h3 id="what-if-the-rule-is-from-a-vendor-content-pack">What if the rule is from a vendor content pack?</h3>
+<p>You still write the page. Note the pack and version, and note that you departed from the default. After the next pack update, check that your disable survived. Updates are a common way a retired rule returns unnamed.</p>
+<h3 id="is-a-high-false-positive-count-enough-reason">Is a high false-positive count enough reason?</h3>
+<p>It is a reason to start the fatigue article&#39;s tuning work, and a reason to fill the miss field if tuning cannot separate the known-good from the condition you still care about. The count, from your own queue, belongs in the period field. The count is not the decision. The miss is the decision.</p>
+<h3 id="who-can-turn-it-back-on">Who can turn it back on?</h3>
+<p>The same roles that agreed to turn it off. If the &quot;turn back on if&quot; condition has occurred, either on-call person restores it, tells the other, and dates the page. Leave the old tickets in place. They are the queue behind the period field.</p>
+<p>PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on <a href="https://www.linkedin.com/company/135146995/">LinkedIn</a> or <a href="https://x.com/noumanshakeil">X</a>.</p>
+<p><em>Last reviewed: 13 December 2026.</em></p>
+
+      <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/soc-triage-checklist-small-team/">A SOC Triage Checklist for a Small Team</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li></ul>
+  </aside>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>PocketMind</h2>
+        <p>An early-access hybrid AI SOC assistant for small security teams. Windows desktop app. Hybrid mode is the default.</p>
+        <p>Early access, DM to try. No public pricing. No SOC 2 or HIPAA certification.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>From the blog</h2>
+        <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-shift-handover/">SOC Shift Handover: The First Five Minutes</a></li><li><a href="/blog/">All articles</a></li></ul>
+        <h2>Find us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/135146995/">LinkedIn</a></li>
+          <li><a href="https://x.com/noumanshakeil">X</a></li>
+          <li><a href="https://www.youtube.com/@PocketMindHybridAI">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/noumanshakeel.bsky.social">Bluesky</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="colophon">Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan. Type set in Schibsted Grotesk. This site stores nothing and uses no analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

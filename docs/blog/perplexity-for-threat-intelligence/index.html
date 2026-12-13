@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perplexity for Threat Intelligence, Not for Your Logs</title>
+  <meta name="description" content="Perplexity fits cited public threat research. This note uses the API privacy page and skips consumer retention.">
+  <link rel="canonical" href="https://pocketmind-ai.github.io/blog/perplexity-for-threat-intelligence/">
+  <link rel="alternate" hreflang="en" href="https://pocketmind-ai.github.io/blog/perplexity-for-threat-intelligence/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="PocketMind">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Perplexity for Threat Intelligence, Not for Your Logs">
+  <meta property="og:description" content="Perplexity fits cited public threat research. This note uses the API privacy page and skips consumer retention.">
+  <meta property="og:url" content="https://pocketmind-ai.github.io/blog/perplexity-for-threat-intelligence/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://pocketmind-ai.github.io/assets/og/perplexity-for-threat-intelligence.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketMind mark on a light background. Article: Perplexity for Threat Intelligence, Not for Your Logs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Perplexity for Threat Intelligence, Not for Your Logs">
+  <meta name="twitter:description" content="Perplexity fits cited public threat research. This note uses the API privacy page and skips consumer retention.">
+  <meta name="twitter:image" content="https://pocketmind-ai.github.io/assets/og/perplexity-for-threat-intelligence.png">
+  <meta name="twitter:image:alt" content="PocketMind mark on a light background. Article: Perplexity for Threat Intelligence, Not for Your Logs">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.707dbd26.css">
+  <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="https://pocketmind-ai.github.io/feed.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pocketmind-ai.github.io/#org","name":"PocketMind","url":"https://pocketmind-ai.github.io/","logo":{"@type":"ImageObject","url":"https://pocketmind-ai.github.io/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.linkedin.com/company/135146995/","https://x.com/noumanshakeil","https://www.youtube.com/@PocketMindHybridAI","https://bsky.app/profile/noumanshakeel.bsky.social"],"founder":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pocketmind-ai.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pocketmind-ai.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Perplexity for Threat Intelligence, Not for Your Logs","item":"https://pocketmind-ai.github.io/blog/perplexity-for-threat-intelligence/"}]},{"@type":"BlogPosting","headline":"Perplexity for Threat Intelligence, Not for Your Logs","description":"Perplexity fits cited public threat research. This note uses the API privacy page and skips consumer retention.","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":1463,"keywords":"llm, security, data","articleSection":"data-handling","url":"https://pocketmind-ai.github.io/blog/perplexity-for-threat-intelligence/","mainEntityOfPage":"https://pocketmind-ai.github.io/blog/perplexity-for-threat-intelligence/","image":"https://pocketmind-ai.github.io/assets/og/perplexity-for-threat-intelligence.png","author":{"@type":"Person","name":"Muhammad Nouman Shakeel","url":"https://pocketmind-ai.github.io/about/"},"publisher":{"@id":"https://pocketmind-ai.github.io/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I paste a firewall log into Perplexity to explain an alert?","acceptedAnswer":{"@type":"Answer","text":"That is a log-analysis task. This note treats Perplexity as cited public web research. Keep host names, accounts, and matter ids in the matter file. Ask Perplexity about the public advisory, with the URL."}},{"@type":"Question","name":"Does the API train on what I send?","acceptedAnswer":{"@type":"Answer","text":"As of Dec 2026 the API privacy page says Customer Content is not used to train models by default. Check whether your account has opted into something else. Third-party model terms apply when the route is a third-party model."}},{"@type":"Question","name":"Is zero data retention automatic?","acceptedAnswer":{"@type":"Answer","text":"It is not the default. Eligible accounts can get it under a written agreement. The Embeddings API has zero data retention by default. Not every model supports zero data retention."}},{"@type":"Question","name":"What is the consumer chat retention period?","acceptedAnswer":{"@type":"Answer","text":"I am not stating one. Consumer chat was a different document, and it is not summarized here. Identify whether you are on the API or in consumer chat before you rely on this page."}},{"@type":"Question","name":"Perplexity has SOC 2. Does that cover my other tools?","acceptedAnswer":{"@type":"Answer","text":"The API privacy page's SOC 2 Type II statement is about Perplexity. It does not transfer to PocketMind or to any other product. PocketMind does not have SOC 2 certification. PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on LinkedIn or X. Last reviewed: 13 December 2026. The API privacy page is the source for the Perplexity sentences."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/mark-160.png" srcset="/assets/mark-160.png 160w, /assets/mark-320.png 320w" sizes="36px" width="36" height="36" alt="">
+        <span>PocketMind</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul><li><a href="/features/">Features</a></li><li><a href="/security/">Security</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/about/">About</a></li></ul>
+      </nav>
+      <a class="button header-cta" href="https://www.linkedin.com/company/135146995/">15-minute demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>Perplexity for Threat Intelligence, Not for Your Logs</li></ol></nav>
+      <h1>Perplexity for Threat Intelligence, Not for Your Logs</h1>
+      <p class="meta-row">
+        <span>By <a rel="author" href="/about/">Muhammad Nouman Shakeel</a></span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <span>7 min read</span>
+      </p>
+      <ul class="tags"><li><a class="tag" href="/blog/tag/llm/">llm</a></li><li><a class="tag" href="/blog/tag/security/">security</a></li><li><a class="tag" href="/blog/tag/data/">data</a></li></ul>
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol><li><a href="#what-question-belongs-in-perplexity">What question belongs in Perplexity?</a></li><li><a href="#what-question-does-not-belong-there">What question does not belong there?</a></li><li><a href="#what-does-the-api-privacy-page-say-about-training">What does the API privacy page say about training?</a></li><li><a href="#is-zero-data-retention-the-default-on-that-api">Is zero data retention the default on that API?</a></li><li><a href="#why-is-the-consumer-chat-product-outside-this-note">Why is the consumer chat product outside this note?</a></li><li><a href="#how-should-a-law-firm-keep-the-citation-and-drop-the-client-name">How should a law firm keep the citation and drop the client name?</a></li><li><a href="#faq">FAQ</a><ol><li><a href="#can-i-paste-a-firewall-log-into-perplexity-to-explain-an-alert">Can I paste a firewall log into Perplexity to explain an alert?</a></li><li><a href="#does-the-api-train-on-what-i-send">Does the API train on what I send?</a></li><li><a href="#is-zero-data-retention-automatic">Is zero data retention automatic?</a></li><li><a href="#what-is-the-consumer-chat-retention-period">What is the consumer chat retention period?</a></li><li><a href="#perplexity-has-soc-2-does-that-cover-my-other-tools">Perplexity has SOC 2. Does that cover my other tools?</a></li></ol></li></ol></nav>
+    <article class="prose">
+      <p class="short-answer"><strong>Short answer:</strong> Perplexity is useful when the question is about public web material and the answer comes back with citations you can open. It is the wrong box for a client&#39;s log line. As of Dec 2026, Perplexity&#39;s API privacy page says Customer Content is not used to train models by default, and zero data retention is not the default. Zero data retention is available to eligible accounts under a written agreement. The Embeddings API has zero data retention by default. Consumer-chat retention is a different document. I did not summarize it here, and I am not stating a retention period for the consumer product.</p>
+<p><em>By Muhammad Nouman Shakeel, a BSAI student at NUST SEECS in Pakistan, building PocketMind. I am a student, not a SOC analyst, and I am not a lawyer. The Perplexity facts are from the API privacy page linked below, as of Dec 2026. I have no affiliation with Perplexity.</em></p>
+<h2 id="what-question-belongs-in-perplexity">What question belongs in Perplexity?</h2>
+<p>A law firm associate is helping the security lead understand a public advisory before a client call. The good question looks like this:</p>
+<blockquote>
+<p>Summarize the vendor advisory at this public URL. List the product names it states, the versions it states, and the workaround it states. Cite the sentences.</p>
+</blockquote>
+<p>That question is public web research. The value is the citation. The associate opens the cited page and checks that the version numbers were not smoothed into a cleaner story. If the citation does not open, the summary does not go into the client memo. This is the same discipline as refusing an indicator nobody can point at a line for, which is the point of <a href="/blog/stop-ai-inventing-indicators/">stopping invented indicators</a>.</p>
+<p>Threat intelligence in a small firm is often this shape: a public CVE entry, a vendor PDF, a researcher’s write-up. A tool that fetches those pages and shows the links can save the hour you would spend on twenty tabs. The memo should still quote the advisory, with the URL, and name Perplexity as a finding aid if your matter notes require that. The advisory remains the source.</p>
+<h2 id="what-question-does-not-belong-there">What question does not belong there?</h2>
+<p>The same associate, an hour later, has a line from a client&#39;s file server investigation. Hypothetical, and already too specific:</p>
+<blockquote>
+<p>2026-10-02T11:08:44Z matter=<code>&lt;client-matter&gt;</code> host=<code>&lt;file-server&gt;</code> account=<code>&lt;staff-id&gt;</code> process=<code>&lt;sync-tool&gt;</code> outcome=locked count=40</p>
+</blockquote>
+<p>That line is not a public advisory. It ties a matter number to a host and a person. Putting it in a research product so the model can &quot;explain the lockout&quot; mixes a web search with client content. Perplexity&#39;s job in this note is the cited public page. The lockout belongs in the firm&#39;s ticket system and in whatever log handler the engagement letter allows.</p>
+<p>You can still ask a public question beside the ticket: what does this vendor&#39;s documentation say a lockout event means, without the host name and without the matter id. Write the public question in one window. Keep the client line in the matter file. If you cannot separate them, you are not ready to ask.</p>
+<p>Hunting with public technique notes, and the retention story of a different assistant, is covered in <a href="/blog/gemini-for-threat-hunting/">Gemini for threat hunting</a>. A provider whose own policy names storage in China is a different risk write-up: <a href="/blog/deepseek-for-cybersecurity-risks/">DeepSeek for cybersecurity risks</a>.</p>
+<h2 id="what-does-the-api-privacy-page-say-about-training">What does the API privacy page say about training?</h2>
+<p>As of Dec 2026, Perplexity&#39;s <a href="https://docs.perplexity.ai/docs/resources/privacy-security">API privacy and security page</a> says the API does not use Customer Content to train models by default.</p>
+<p>&quot;By default&quot; means the training statement is the starting point for API Customer Content, not a description of every Perplexity surface. If the firm opts into something the page treats as optional, re-read the page. I am not listing opt-in programs beyond that.</p>
+<p>The page also says usage metadata is collected. A matter id in the prompt is Customer Content. A public URL still produces whatever metadata the API records. I am not inventing the field list. Third-party model terms apply when the route is another provider&#39;s model. The Perplexity page is not a substitute for that provider&#39;s page.</p>
+<p>The same page says Perplexity has a SOC 2 Type II report. That sentence is about Perplexity. PocketMind does not have SOC 2 certification. Do not paste Perplexity&#39;s report into a questionnaire about a different vendor.</p>
+<h2 id="is-zero-data-retention-the-default-on-that-api">Is zero data retention the default on that API?</h2>
+<p>Zero data retention is not the default, on the API privacy page as of Dec 2026. It is available to eligible accounts under a written agreement. Eligibility and the agreement are doing the work. A credit card on file is not the agreement. If the firm needs zero data retention, ask Perplexity and keep the written answer with the engagement.</p>
+<p>The Embeddings API is the exception stated on the page: it has zero data retention by default. Embeddings are not the chat completion you use to summarize an advisory. If someone says &quot;Perplexity is zero retention,&quot; ask which API. The embeddings default does not move the other APIs onto that default.</p>
+<p>Not every model supports zero data retention. An agreement that names one model does not cover a different model id. Put the model id in the matter note. None of this makes <code>&lt;client-matter&gt;</code> or <code>&lt;file-server&gt;</code> a good prompt. The control for those fields is not sending them.</p>
+<h2 id="why-is-the-consumer-chat-product-outside-this-note">Why is the consumer chat product outside this note?</h2>
+<p>Perplexity also offers a consumer chat product. Its retention terms were a different document from the API privacy page. I did not summarize that document here. I am not stating a retention period for the consumer product, because I will not fill a gap with a number.</p>
+<p>A browser chat on a personal login is not described by this API section. The API key is the API page. The chat box may be the other contract. Until the firm opens that document, use the API path this note describes, or use none of it for firm work. I will not guess that the consumer product is similar.</p>
+<h2 id="how-should-a-law-firm-keep-the-citation-and-drop-the-client-name">How should a law firm keep the citation and drop the client name?</h2>
+<p>Use a two-column habit.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th scope="col">In the Perplexity prompt</th>
+<th scope="col">Left in the matter file</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Public advisory URL</td>
+<td>Client name and matter number</td>
+</tr>
+<tr>
+<td>Product names as the advisory prints them</td>
+<td>Host names, accounts, internal process paths</td>
+</tr>
+<tr>
+<td>The question &quot;what versions does this page list?&quot;</td>
+<td>The conclusion about this client&#39;s server</td>
+</tr>
+</tbody></table></div>
+<p>When the answer returns, open each citation and copy the version string from the vendor page. The client sentence names the advisory URL. If a citation contradicts the vendor, quote both. Do not average them. Usage metadata still exists on a public-URL call. A matter id does not need to be in that call.</p>
+<p>Internal playbooks are a different store. PocketMind is an early-access Windows desktop app that answers from policies, playbooks, and response procedures, with a citation to the passage. It is not a web crawler, and I am not claiming it searches the public internet. There is no public pricing. It does not have SOC 2 or HIPAA certification. When a cloud model is selected, text goes to that provider. The <a href="/security/#s-9">security page</a> says to read those terms before you send logs.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-i-paste-a-firewall-log-into-perplexity-to-explain-an-alert">Can I paste a firewall log into Perplexity to explain an alert?</h3>
+<p>That is a log-analysis task. This note treats Perplexity as cited public web research. Keep host names, accounts, and matter ids in the matter file. Ask Perplexity about the public advisory, with the URL.</p>
+<h3 id="does-the-api-train-on-what-i-send">Does the API train on what I send?</h3>
+<p>As of Dec 2026 the API privacy page says Customer Content is not used to train models by default. Check whether your account has opted into something else. Third-party model terms apply when the route is a third-party model.</p>
+<h3 id="is-zero-data-retention-automatic">Is zero data retention automatic?</h3>
+<p>It is not the default. Eligible accounts can get it under a written agreement. The Embeddings API has zero data retention by default. Not every model supports zero data retention.</p>
+<h3 id="what-is-the-consumer-chat-retention-period">What is the consumer chat retention period?</h3>
+<p>I am not stating one. Consumer chat was a different document, and it is not summarized here. Identify whether you are on the API or in consumer chat before you rely on this page.</p>
+<h3 id="perplexity-has-soc-2-does-that-cover-my-other-tools">Perplexity has SOC 2. Does that cover my other tools?</h3>
+<p>The API privacy page&#39;s SOC 2 Type II statement is about Perplexity. It does not transfer to PocketMind or to any other product. PocketMind does not have SOC 2 certification.</p>
+<p>PocketMind is in early access. DM us to try it, or ask for a 15-minute demo, on <a href="https://www.linkedin.com/company/135146995/">LinkedIn</a> or <a href="https://x.com/noumanshakeil">X</a>.</p>
+<p><em>Last reviewed: 13 December 2026. The API privacy page is the source for the Perplexity sentences.</em></p>
+
+      <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul><li><a href="/blog/paste-security-logs-into-gemini/">Is It Safe to Paste Security Logs into Gemini?</a></li><li><a href="/blog/gemini-for-threat-hunting/">Gemini for Threat Hunting Without Pasting Internal Logs (2026)</a></li><li><a href="/blog/paste-security-logs-into-deepseek/">Is It Safe to Paste Security Logs into DeepSeek?</a></li></ul>
+  </aside>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>PocketMind</h2>
+        <p>An early-access hybrid AI SOC assistant for small security teams. Windows desktop app. Hybrid mode is the default.</p>
+        <p>Early access, DM to try. No public pricing. No SOC 2 or HIPAA certification.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>From the blog</h2>
+        <ul><li><a href="/blog/stop-ai-inventing-indicators/">Stop an AI from Inventing Indicators</a></li><li><a href="/blog/what-is-a-false-positive-in-a-soc/">What Is a False Positive in a SOC?</a></li><li><a href="/blog/brief-a-manager-during-an-incident/">How to Brief a Manager During an Incident</a></li><li><a href="/blog/when-to-retire-a-detection-rule/">When to Retire a Detection Rule</a></li><li><a href="/blog/security-incident-timeline/">How to Write a Security Incident Timeline</a></li><li><a href="/blog/soc-shift-handover/">SOC Shift Handover: The First Five Minutes</a></li><li><a href="/blog/">All articles</a></li></ul>
+        <h2>Find us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/135146995/">LinkedIn</a></li>
+          <li><a href="https://x.com/noumanshakeil">X</a></li>
+          <li><a href="https://www.youtube.com/@PocketMindHybridAI">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/noumanshakeel.bsky.social">Bluesky</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="colophon">Built by Muhammad Nouman Shakeel, a BSAI student at NUST SEECS, Pakistan. Type set in Schibsted Grotesk. This site stores nothing and uses no analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

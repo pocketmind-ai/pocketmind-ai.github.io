@@ -59,7 +59,9 @@ function resolveLocal(fromFile, href) {
 }
 
 const files = await walk(DOCS);
-const htmlFiles = files.filter((file) => file.endsWith(".html"));
+const htmlFiles = files.filter(
+  (file) => file.endsWith(".html") && path.basename(file) !== "googlef095766a7564e4b7.html",
+);
 const textFiles = files.filter((file) => /\.(html|xml|txt|webmanifest)$/.test(file));
 const errors = [];
 
@@ -133,7 +135,16 @@ for (const file of htmlFiles) {
   }
 }
 
-const required = ["robots.txt", "sitemap.xml", "llms.txt", "feed.xml", ".nojekyll", "404.html", "favicon.ico"];
+const required = [
+  "robots.txt",
+  "sitemap.xml",
+  "llms.txt",
+  "feed.xml",
+  ".nojekyll",
+  "404.html",
+  "favicon.ico",
+  "googlef095766a7564e4b7.html",
+];
 for (const name of required) {
   try {
     await stat(path.join(DOCS, name));
@@ -150,8 +161,10 @@ if (!robots.includes("Sitemap:")) errors.push("robots.txt has no sitemap");
 for (const bot of ["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]) {
   if (!robots.includes(bot)) errors.push(`robots.txt does not name ${bot}`);
 }
-const articleLinks = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]).filter((loc) => loc.includes("/blog/") && !loc.includes("/tag/"));
-if (articleLinks.length < 5) errors.push(`sitemap has ${articleLinks.length} article URLs`);
+const articleLinks = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map((match) => match[1])
+  .filter((loc) => /\/blog\/[^/]+\/$/.test(new URL(loc).pathname));
+if (articleLinks.length < 55) errors.push(`sitemap has ${articleLinks.length} article URLs, expected at least 55`);
 for (const loc of articleLinks) {
   if (!llms.includes(loc)) errors.push(`llms.txt missing ${loc}`);
   if (!feed.includes(loc)) errors.push(`feed missing ${loc}`);

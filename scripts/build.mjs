@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, readdir, rm, writeFile, copyFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, writeFile, copyFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { Marked } from "marked";
@@ -274,14 +274,16 @@ function closeBand() {
   </section>`;
 }
 
-function layout({ title, description, path, canonical, ogId, ogAlt, graph, robots = "index, follow", body, articles, cssHref }) {
+function layout({ title, description, path, canonical, ogId, ogAlt, graph, robots = "index, follow", body, articles, cssHref, extraHead = "" }) {
   const nav = NAV.map(([label, href]) => {
     const here = href === "/blog/" ? path.startsWith("/blog") : path === href;
     return `<li><a href="${href}"${here ? ' aria-current="page"' : ""}>${label}</a></li>`;
   }).join("");
   const footerPosts = articles
+    .slice(0, 6)
     .map((article) => `<li><a href="${article.path}">${escapeHtml(article.title)}</a></li>`)
     .join("");
+  const isPost = /^\/blog\/[^/]+\/$/.test(path);
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -299,7 +301,7 @@ function layout({ title, description, path, canonical, ogId, ogAlt, graph, robot
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:type" content="${path.startsWith("/blog/") && path !== "/blog/" ? "article" : "website"}">
+  <meta property="og:type" content="${isPost ? "article" : "website"}">
   <meta property="og:image" content="${SITE}/assets/og/${ogId}.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -316,6 +318,7 @@ function layout({ title, description, path, canonical, ogId, ogAlt, graph, robot
   <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${cssHref}">
   <link rel="alternate" type="application/rss+xml" title="PocketMind blog" href="${SITE}/feed.xml">
+  ${extraHead}
   ${jsonScript({ "@context": "https://schema.org", "@graph": graph })}
 </head>
 <body>
@@ -356,7 +359,7 @@ function layout({ title, description, path, canonical, ogId, ogAlt, graph, robot
       </div>
       <div>
         <h2>From the blog</h2>
-        <ul>${footerPosts}</ul>
+        <ul>${footerPosts}<li><a href="/blog/">All articles</a></li></ul>
         <h2>Find us</h2>
         <ul>
           <li><a href="${LINKEDIN}">LinkedIn</a></li>
@@ -653,29 +656,85 @@ function aboutBody() {
   ${closeBand()}`;
 }
 
-function blogIndexBody(articles, activeTag) {
-  const trail = activeTag
-    ? crumbs([
-        { name: "Home", path: "/" },
-        { name: "Blog", path: "/blog/" },
-        { name: activeTag, path: `/blog/tag/${activeTag}/` },
-      ])
-    : crumbs([
-        { name: "Home", path: "/" },
-        { name: "Blog", path: "/blog/" },
-      ]);
-  const tags = [...new Set(articles.flatMap((article) => article.tags))];
-  const shown = activeTag ? articles.filter((article) => article.tags.includes(activeTag)) : articles;
+const PAGE_SIZE = 12;
+
+const TOPICS = [
+  {
+    id: "assistants",
+    title: "Vendor assistants",
+    blurb: "Alternatives, head-to-head notes, and how a vendor’s own AI is described on its site.",
+    types: new Set(["alternatives", "comparison", "vs-and-alternatives", "how-it-works"]),
+  },
+  {
+    id: "models",
+    title: "Models and data handling",
+    blurb: "General models, and what each vendor publishes about prompts, logs, and training.",
+    types: new Set(["data-handling"]),
+  },
+  {
+    id: "practice",
+    title: "SOC practice",
+    blurb: "Triage, playbooks, handovers, KPIs, and where a person still decides.",
+    types: new Set(["question", "practice"]),
+  },
+];
+
+function pageHref(base, page) {
+  return page <= 1 ? base : `${base}page/${page}/`;
+}
+
+function pagerHtml(base, page, total) {
+  if (total <= 1) return "";
+  const items = [];
+  for (let n = 1; n <= total; n += 1) {
+    const href = pageHref(base, n);
+    items.push(
+      n === page
+        ? `<li><a href="${href}" aria-current="page">${n}</a></li>`
+        : `<li><a href="${href}">${n}</a></li>`,
+    );
+  }
+  const prev = page > 1 ? `<a rel="prev" href="${pageHref(base, page - 1)}">Previous</a>` : "";
+  const next = page < total ? `<a rel="next" href="${pageHref(base, page + 1)}">Next</a>` : "";
+  return `<nav class="pager" aria-label="Pagination">${prev}<ol>${items.join("")}</ol>${next}</nav>`;
+}
+
+function pagerHead(base, page, total) {
+  const links = [];
+  if (page > 1) links.push(`<link rel="prev" href="${SITE}${pageHref(base, page - 1)}">`);
+  if (page < total) links.push(`<link rel="next" href="${SITE}${pageHref(base, page + 1)}">`);
+  return links.join("\n  ");
+}
+
+function topicFor(article) {
+  return TOPICS.find((topic) => topic.types.has(article.type)) || TOPICS[2];
+}
+
+function blogIndexBody(allArticles, { activeTag = "", topic = null, page = 1, base = "/blog/" } = {}) {
+  let pool = allArticles;
+  if (activeTag) pool = allArticles.filter((article) => article.tags.includes(activeTag));
+  if (topic) pool = allArticles.filter((article) => topic.types.has(article.type));
+  const total = Math.max(1, Math.ceil(pool.length / PAGE_SIZE));
+  const shown = pool.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const trailItems = [
+    { name: "Home", path: "/" },
+    { name: "Blog", path: "/blog/" },
+  ];
+  if (topic) trailItems.push({ name: topic.title, path: base });
+  if (activeTag) trailItems.push({ name: activeTag, path: base });
+  const trail = crumbs(trailItems);
+  const tags = [...new Set(allArticles.flatMap((article) => article.tags))].sort();
   const tagLinks = `<ul class="tag-cloud">${tags
     .map((tag) => {
       const current = tag === activeTag ? ' aria-current="page"' : "";
       return `<li><a class="tag" href="/blog/tag/${tag}/"${current}>${escapeHtml(tag)}</a></li>`;
     })
     .join("")}</ul>`;
+  const lead = page === 1 && !activeTag && !topic;
   const list = shown
     .map((article, index) => {
-      const lead = !activeTag && index === 0 ? " lead" : "";
-      return `<li class="${lead.trim()}">
+      const leadClass = lead && index === 0 ? " lead" : "";
+      return `<li class="${leadClass.trim()}">
         <p class="post-kicker"><time datetime="${article.date}">${formatDate(article.date)}</time><span>${article.minutes} min read</span></p>
         <h2><a href="${article.path}">${escapeHtml(article.title)}</a></h2>
         <p>${escapeHtml(article.description)}</p>
@@ -683,31 +742,55 @@ function blogIndexBody(articles, activeTag) {
       </li>`;
     })
     .join("");
-  const heading = activeTag ? `Articles tagged ${activeTag}` : "Notes for small security teams";
-  const answer = activeTag
-    ? `Posts on this blog tagged ${activeTag}. Facts about other products are dated and linked in each article.`
-    : "These articles answer common questions about AI assistants for SOC teams. Comparisons use public vendor pages, and PocketMind’s limits are stated in the piece.";
+  const topicBoard =
+    page === 1 && !activeTag && !topic
+      ? `<ul class="topics">${TOPICS.map((item) => {
+          const count = allArticles.filter((article) => item.types.has(article.type)).length;
+          return `<li><a href="/blog/topic/${item.id}/"><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.blurb)}</p><p class="post-kicker">${count} articles</p></a></li>`;
+        }).join("")}</ul>`
+      : "";
+  let heading = "Notes for small security teams";
+  let answer =
+    "These articles answer common questions about AI assistants for SOC teams. Comparisons use public vendor pages, and PocketMind’s limits are stated in the piece.";
+  if (topic) {
+    heading = topic.title;
+    answer = topic.blurb;
+  } else if (activeTag) {
+    heading = `Articles tagged ${activeTag}`;
+    answer = `Posts on this blog tagged ${activeTag}. Facts about other products are dated and linked in each article.`;
+  }
+  if (page > 1) heading = `${heading}, page ${page}`;
   return `<header class="page-hero">
     <div class="wrap">
       ${trail.html}
       <h1>${escapeHtml(heading)}</h1>
       <p class="answer">${escapeHtml(answer)}</p>
       ${tagLinks}
+      ${topicBoard}
     </div>
   </header>
   <div class="wrap">
-    <ul class="posts">${list || "<li><p>No articles with this tag yet.</p></li>"}</ul>
+    <ul class="posts">${list || "<li><p>No articles in this list yet.</p></li>"}</ul>
+    ${pagerHtml(base, page, total)}
   </div>`;
+}
+
+function mixScore(left, right) {
+  const text = `${left}\n${right}`;
+  let hash = 0;
+  for (let i = 0; i < text.length; i += 1) hash = (hash * 33 + text.charCodeAt(i)) >>> 0;
+  return hash;
 }
 
 function relatedHtml(article, articles) {
   const scored = articles
     .filter((other) => other.slug !== article.slug)
-    .map((other) => ({
-      other,
-      score: other.tags.filter((tag) => article.tags.includes(tag)).length,
-    }))
-    .sort((a, b) => b.score - a.score || a.other.order - b.other.order)
+    .map((other) => {
+      const shared = other.tags.filter((tag) => article.tags.includes(tag)).length;
+      const sameType = other.type === article.type ? 1 : 0;
+      return { other, rank: shared * 10 + sameType, mix: mixScore(article.slug, other.slug) };
+    })
+    .sort((a, b) => b.rank - a.rank || a.mix - b.mix)
     .slice(0, 3);
   if (!scored.length) return "";
   return `<aside class="related" aria-labelledby="related-heading">
@@ -798,7 +881,7 @@ async function loadArticles() {
     if (slugs.has(article.slug)) throw new Error(`Duplicate slug ${article.slug}`);
     slugs.add(article.slug);
   }
-  articles.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.order - b.order));
+  articles.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.order - a.order));
   return articles;
 }
 
@@ -816,6 +899,12 @@ async function main() {
   const articles = await loadArticles();
   await rm(DOCS, { recursive: true, force: true });
   await mkdir(DOCS, { recursive: true });
+  const staticDir = path.join(ROOT, "static");
+  for (const name of await readdir(staticDir)) {
+    const from = path.join(staticDir, name);
+    const info = await stat(from);
+    if (info.isFile()) await copyFile(from, path.join(DOCS, name));
+  }
 
   const css = await readFile(path.join(ROOT, "src", "styles.css"));
   const cssName = `site.${createHash("sha256").update(css).digest("hex").slice(0, 8)}.css`;
@@ -950,21 +1039,20 @@ async function main() {
   });
 
   const blogDesc = "Guides for small SOC teams: AI assistant comparisons, alert fatigue, and using LLMs on security logs.";
-  const blogTrail = crumbs([
-    { name: "Home", path: "/" },
-    { name: "Blog", path: "/blog/" },
-  ]);
-  add({
-    id: "blog",
-    path: "/blog/",
-    title: "Blog · PocketMind",
-    description: blogDesc,
-    ogTitle: "Notes for small security teams",
-    ogAlt: "PocketMind mark on a light background. Blog for small security teams.",
-    lastmod: articles[0]?.date || PUBLISHED,
-    graph: pageGraph([
-      blogTrail.data,
-      {
+  const blogPages = Math.max(1, Math.ceil(articles.length / PAGE_SIZE));
+  for (let page = 1; page <= blogPages; page += 1) {
+    const pathName = pageHref("/blog/", page);
+    const pageDesc =
+      page === 1
+        ? blogDesc
+        : `Page ${page} of the PocketMind blog: vendor AI assistants, model data handling, and SOC practice.`;
+    const trail = crumbs([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog/" },
+    ]);
+    const graph = [trail.data];
+    if (page === 1) {
+      graph.push({
         "@type": "Blog",
         name: "PocketMind blog",
         url: `${SITE}/blog/`,
@@ -975,10 +1063,52 @@ async function main() {
           url: `${SITE}${article.path}`,
           datePublished: article.date,
         })),
-      },
-    ]),
-    body: blogIndexBody(articles),
-  });
+      });
+    }
+    add({
+      id: page === 1 ? "blog" : `blog-page-${page}`,
+      path: pathName,
+      title: page === 1 ? "Blog · PocketMind" : `Blog, page ${page} · PocketMind`,
+      description: pageDesc,
+      ogTitle: page === 1 ? "Notes for small security teams" : `Blog, page ${page}`,
+      ogAlt: "PocketMind mark on a light background. Blog for small security teams.",
+      lastmod: articles[0]?.date || PUBLISHED,
+      graph: pageGraph(graph),
+      body: blogIndexBody(articles, { page, base: "/blog/" }),
+      extraHead: pagerHead("/blog/", page, blogPages),
+    });
+  }
+
+  for (const topic of TOPICS) {
+    const items = articles.filter((article) => topic.types.has(article.type));
+    const total = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+    const base = `/blog/topic/${topic.id}/`;
+    for (let page = 1; page <= total; page += 1) {
+      const pathName = pageHref(base, page);
+      const description =
+        page === 1
+          ? `${topic.title} on the PocketMind blog. ${topic.blurb}`
+          : `${topic.title}, page ${page}. ${topic.blurb}`;
+      add({
+        id: page === 1 ? `topic-${topic.id}` : `topic-${topic.id}-page-${page}`,
+        path: pathName,
+        title: page === 1 ? `${topic.title} · PocketMind blog` : `${topic.title}, page ${page} · PocketMind blog`,
+        description: description.slice(0, 160),
+        ogTitle: topic.title,
+        ogAlt: `PocketMind blog: ${topic.title}.`,
+        lastmod: items[0]?.date || PUBLISHED,
+        graph: pageGraph([
+          crumbs([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog/" },
+            { name: topic.title, path: base },
+          ]).data,
+        ]),
+        body: blogIndexBody(articles, { topic, page, base }),
+        extraHead: pagerHead(base, page, total),
+      });
+    }
+  }
 
   for (const article of articles) {
     const trail = crumbs([
@@ -1025,25 +1155,34 @@ async function main() {
 
   const tags = [...new Set(articles.flatMap((article) => article.tags))].sort();
   for (const tag of tags) {
-    add({
-      id: `tag-${tag}`,
-      path: `/blog/tag/${tag}/`,
-      title: `Articles tagged ${tag} · PocketMind`,
-      description: `PocketMind blog posts tagged ${tag}.`,
-      ogTitle: `Articles tagged ${tag}`,
-      ogAlt: `PocketMind blog posts tagged ${tag}.`,
-      robots: "noindex, follow",
-      lastmod: PUBLISHED,
-      graph: pageGraph([
-        crumbs([
-          { name: "Home", path: "/" },
-          { name: "Blog", path: "/blog/" },
-          { name: tag, path: `/blog/tag/${tag}/` },
-        ]).data,
-      ]),
-      body: blogIndexBody(articles, tag),
-      sitemap: false,
-    });
+    const items = articles.filter((article) => article.tags.includes(tag));
+    const total = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+    const base = `/blog/tag/${tag}/`;
+    for (let page = 1; page <= total; page += 1) {
+      add({
+        id: page === 1 ? `tag-${tag}` : `tag-${tag}-page-${page}`,
+        path: pageHref(base, page),
+        title: page === 1 ? `Articles tagged ${tag} · PocketMind` : `Articles tagged ${tag}, page ${page} · PocketMind`,
+        description:
+          page === 1
+            ? `PocketMind blog posts tagged ${tag}.`
+            : `Page ${page} of PocketMind blog posts tagged ${tag}.`,
+        ogTitle: `Articles tagged ${tag}`,
+        ogAlt: `PocketMind blog posts tagged ${tag}.`,
+        robots: "noindex, follow",
+        lastmod: PUBLISHED,
+        graph: pageGraph([
+          crumbs([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog/" },
+            { name: tag, path: base },
+          ]).data,
+        ]),
+        body: blogIndexBody(articles, { activeTag: tag, page, base }),
+        extraHead: pagerHead(base, page, total),
+        sitemap: false,
+      });
+    }
   }
 
   add({
@@ -1084,6 +1223,7 @@ async function main() {
       body: page.body,
       articles,
       cssHref,
+      extraHead: page.extraHead || "",
     });
     if (page.description.length > 160) {
       console.warn(`Description is ${page.description.length} characters: ${page.path}`);
